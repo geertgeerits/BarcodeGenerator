@@ -1,5 +1,7 @@
 ﻿using System.Web;
 using Solidsoft.Reply.Gs1DigitalLinkLib;
+using TagDataTranslation.DigitalLink;
+using static System.ValueTuple;
 
 namespace BarcodeGenerator
 {
@@ -420,23 +422,7 @@ namespace BarcodeGenerator
         /// <returns></returns>
         public static string FormatGS1DigitalLink(string hostName, string gs1Identifier)
         {
-            // Using the library Solidsoft.Reply.Gs1DigitalLinkLib for formatting the GS1 identifier to a valid GS1 Digital Link
-            // https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
-            Debug.WriteLine($"hostName = {hostName} - gs1Identifier = {gs1Identifier}");
-
-            try
-            {
-                Gs1DigitalLink gs1DigitalLink = gs1Identifier.ToGs1DigitalLink(uriStem: hostName);
-
-                Debug.WriteLine($"Digital Link URI = '{gs1DigitalLink}'");
-                return $"{gs1DigitalLink}";
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex);
-            }
-
-            return gs1Identifier;
+            gs1Identifier = hostName + gs1Identifier;
 
             // Sort the dictionary by key to ensure that the AIs are added in order
             Dictionary<string, string> sortedDicGs1Format = ClassLoadDataFromFile.dicGs1.OrderBy(static kvp => kvp.Key).ToDictionary(static kvp => kvp.Key, static kvp => kvp.Value);
@@ -481,6 +467,74 @@ namespace BarcodeGenerator
                 // Escape the value to ensure it is valid for an URL
                 // (414)9520123456788(254)32a/b -> /414/9520123456788/254/32a/b -> /414/9520123456788/254/32a%2Fb
                 gs1Identifier = gs1Identifier.Replace(kvp.Value, Uri.EscapeDataString(kvp.Value));
+            }
+
+            return gs1Identifier;
+        }
+
+        /// <summary>
+        /// Format the GS1 identifier to a valid GS1 Digital Link using the library Solidsoft.Reply.Gs1DigitalLinkLib
+        /// </summary>
+        /// <param name="gs1Identifier"></param>
+        /// <returns></returns>
+        public static string FormatGS1DigitalLinkSolidsoft(string hostName, string gs1Identifier)
+        {
+            /* Using the library Solidsoft.Reply.Gs1DigitalLinkLib for formatting the GS1 identifier to a valid GS1 Digital Link
+               https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
+               Manual: https://ref.gs1.org/standards/digital-link/uri-syntax/1.7.0/GS1-Digital-Link-Standard-URI-Syntax-i1-7-r-2026-08-06.pdf
+               Examples of GS1 Digital Link URIs
+               Errors: page 41 sample 5,9:  (00)195201234567891232(02)09520123456788(37)25(10)ABC123 -> https://g.be/00/195201234567891232?02=09520123456788&37=25 -> missing AI 10
+                       page 41 sample 5.11: (01)09520123456788(8004)9520614141234567 -> https://g.be/01/09520123456788 -> missing AI 8004
+               https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib/issues/1
+            */
+            Debug.WriteLine($"hostName = {hostName} - gs1Identifier = {gs1Identifier}");
+
+            try
+            {
+                Gs1DigitalLink gs1DigitalLink = gs1Identifier.ToGs1DigitalLink(uriStem: hostName);
+
+                Debug.WriteLine($"Digital Link URI = '{gs1DigitalLink}'");
+                return $"{gs1DigitalLink}";
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+            }
+
+            return gs1Identifier;
+        }
+
+        /// <summary>
+        /// Format the GS1 identifier to a valid GS1 Digital Link using the library TagDataTranslation.DigitalLink
+        /// </summary>
+        /// <param name="gs1Identifier"></param>
+        /// <returns></returns>
+        public static string FormatGS1DigitalLinkTagDataTranslation(string hostName, string gs1Identifier)
+        {
+            /* Using the library TagDataTranslation.DigitalLink for formatting the GS1 identifier to a valid GS1 Digital Link
+               https://github.com/dannyhaak/TagDataTranslation
+            */
+            Debug.WriteLine($"hostName = {hostName} - gs1Identifier = {gs1Identifier}");
+
+            try
+            {
+                //DigitalLinkComponents components = new TagDataTranslation.DigitalLink.DigitalLinkComponents
+                //{
+                //    Domain = hostName,
+                //    PrimaryKey = ("01", "00037000302414"),  // AI 01 = GTIN
+                //    KeyQualifiers = new List<(string, string)>
+                //    {
+                //         ("21", "10419703")  // AI 21 = Serial
+                //    }
+                //};
+
+                string digitalLink = DigitalLinkGenerator.Generate(components);
+                // https://id.gs1.org/01/00037000302414/21/10419703
+                return $"{digitalLink}";
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
             }
 
             return gs1Identifier;

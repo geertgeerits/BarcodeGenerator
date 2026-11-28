@@ -1734,4 +1734,6 @@ https://github.com/Evebury/Evebury.Gs1.DigitalLink
 https://github.com/duruilhan/gs1-digital-link-toolkit
 https://gs1-2027.com/structure-and-parse-gs1-digital-link-uris/
 https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
+https://github.com/dannyhaak/TagDataTranslation
+https://gs1-2027.com/tools-and-libraries-for-working-with-gs1-digital-link/
 */
