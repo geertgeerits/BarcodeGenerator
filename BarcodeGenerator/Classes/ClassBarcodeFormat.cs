@@ -1,7 +1,6 @@
 ﻿using System.Web;
 using Solidsoft.Reply.Gs1DigitalLinkLib;
 using TagDataTranslation.DigitalLink;
-using static System.ValueTuple;
 
 namespace BarcodeGenerator
 {
@@ -416,11 +415,27 @@ namespace BarcodeGenerator
         }
 
         /// <summary>
+        /// For testing different ways to format a GS1 Digital Link
+        /// </summary>
+        /// <param name="hostName"></param>
+        /// <param name="gs1Identifier"></param>
+        /// <returns></returns>
+        public static string FormatGS1DigitalLink(string hostName, string gs1Identifier)
+        {
+            gs1Identifier = FormatGS1DigitalLinkGeert(hostName, gs1Identifier);
+            //gs1Identifier = FormatGS1DigitalLinkSolidsoft(hostName, gs1Identifier);
+            //gs1Identifier = FormatGS1DigitalLinkTagDataTranslation(hostName, gs1Identifier);
+            
+            return gs1Identifier;
+        }
+        
+        
+        /// <summary>
         /// Format the GS1 identifier to a valid GS1 Digital Link
         /// </summary>
         /// <param name="gs1Identifier"></param>
         /// <returns></returns>
-        public static string FormatGS1DigitalLink(string hostName, string gs1Identifier)
+        public static string FormatGS1DigitalLinkGeert(string hostName, string gs1Identifier)
         {
             gs1Identifier = hostName + gs1Identifier;
 
@@ -513,23 +528,27 @@ namespace BarcodeGenerator
         {
             /* Using the library TagDataTranslation.DigitalLink for formatting the GS1 identifier to a valid GS1 Digital Link
                https://github.com/dannyhaak/TagDataTranslation
+               Does not make the GS1 Digital Link when there is no GTIN (01) in the GS1 identifier,
+               but the GS1 Digital Link specification allows for a GS1 Digital Link without a GIN (01).
             */
             Debug.WriteLine($"hostName = {hostName} - gs1Identifier = {gs1Identifier}");
 
             try
             {
-                //DigitalLinkComponents components = new TagDataTranslation.DigitalLink.DigitalLinkComponents
-                //{
-                //    Domain = hostName,
-                //    PrimaryKey = ("01", "00037000302414"),  // AI 01 = GTIN
-                //    KeyQualifiers = new List<(string, string)>
-                //    {
-                //         ("21", "10419703")  // AI 21 = Serial
-                //    }
-                //};
+                DigitalLinkComponents components = new()
+                {
+                    Domain = hostName.Split("://")[1],   // Remove the protocol (http:// or https://) from the host name
+                    Gtin = GetdicGs1Value("01"),
+                    Cpv = GetdicGs1Value("22"),
+                    BatchLot = GetdicGs1Value("10"),
+                    SerialNumber = GetdicGs1Value("21"),
+                    ExpiryDate = GetdicGs1Value("17"),
+
+                    OtherAIs = ClassLoadDataFromFile.dicGs1.Where(kvp => kvp.Key is not "01" and not "22" and not "10" and not "21" and not "17")
+                        .ToDictionary(kvp => kvp.Key, kvp => kvp.Value),
+                };
 
                 string digitalLink = DigitalLinkGenerator.Generate(components);
-                // https://id.gs1.org/01/00037000302414/21/10419703
                 return $"{digitalLink}";
             }
             catch (Exception ex)
