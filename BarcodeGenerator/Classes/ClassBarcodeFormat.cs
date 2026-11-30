@@ -1,6 +1,6 @@
 ﻿using System.Web;
 using Solidsoft.Reply.Gs1DigitalLinkLib;
-using TagDataTranslation.DigitalLink;
+//using TagDataTranslation.DigitalLink;
 
 namespace BarcodeGenerator
 {
@@ -422,8 +422,8 @@ namespace BarcodeGenerator
         /// <returns></returns>
         public static string FormatGS1DigitalLink(string hostName, string gs1Identifier)
         {
-            gs1Identifier = FormatGS1DigitalLinkGeert(hostName, gs1Identifier);
-            //gs1Identifier = FormatGS1DigitalLinkSolidsoft(hostName, gs1Identifier);
+            //gs1Identifier = FormatGS1DigitalLinkGeert(hostName, gs1Identifier);
+            gs1Identifier = FormatGS1DigitalLinkSolidsoft(hostName, gs1Identifier);
             //gs1Identifier = FormatGS1DigitalLinkTagDataTranslation(hostName, gs1Identifier);
             
             return gs1Identifier;
@@ -494,14 +494,9 @@ namespace BarcodeGenerator
         /// <returns></returns>
         public static string FormatGS1DigitalLinkSolidsoft(string hostName, string gs1Identifier)
         {
-            /* Using the library Solidsoft.Reply.Gs1DigitalLinkLib for formatting the GS1 identifier to a valid GS1 Digital Link
-               https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
-               Manual: https://ref.gs1.org/standards/digital-link/uri-syntax/1.7.0/GS1-Digital-Link-Standard-URI-Syntax-i1-7-r-2026-08-06.pdf
-               Examples of GS1 Digital Link URIs
-               Errors: page 41 sample 5,9:  (00)195201234567891232(02)09520123456788(37)25(10)ABC123 -> https://g.be/00/195201234567891232?02=09520123456788&37=25 -> missing AI 10
-                       page 41 sample 5.11: (01)09520123456788(8004)9520614141234567 -> https://g.be/01/09520123456788 -> missing AI 8004
-               https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib/issues/1
-            */
+            // Using the library Solidsoft.Reply.Gs1DigitalLinkLib for formatting the GS1 identifier to a valid GS1 Digital Link
+            // https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
+
             Debug.WriteLine($"hostName = {hostName} - gs1Identifier = {gs1Identifier}");
 
             try
@@ -519,45 +514,45 @@ namespace BarcodeGenerator
             return gs1Identifier;
         }
 
-        /// <summary>
-        /// Format the GS1 identifier to a valid GS1 Digital Link using the library TagDataTranslation.DigitalLink
-        /// </summary>
-        /// <param name="gs1Identifier"></param>
-        /// <returns></returns>
-        public static string FormatGS1DigitalLinkTagDataTranslation(string hostName, string gs1Identifier)
-        {
-            /* Using the library TagDataTranslation.DigitalLink for formatting the GS1 identifier to a valid GS1 Digital Link
-               https://github.com/dannyhaak/TagDataTranslation
-               Does not make the GS1 Digital Link when there is no GTIN (01) in the GS1 identifier,
-               but the GS1 Digital Link specification allows for a GS1 Digital Link without a GIN (01).
-            */
-            Debug.WriteLine($"hostName = {hostName} - gs1Identifier = {gs1Identifier}");
+        ///// <summary>
+        ///// Format the GS1 identifier to a valid GS1 Digital Link using the library TagDataTranslation.DigitalLink
+        ///// </summary>
+        ///// <param name="gs1Identifier"></param>
+        ///// <returns></returns>
+        //public static string FormatGS1DigitalLinkTagDataTranslation(string hostName, string gs1Identifier)
+        //{
+        //    /* Using the library TagDataTranslation.DigitalLink for formatting the GS1 identifier to a valid GS1 Digital Link
+        //       https://github.com/dannyhaak/TagDataTranslation
+        //       Does not make the GS1 Digital Link when there is no GTIN (01) in the GS1 identifier,
+        //       but the GS1 Digital Link specification allows for a GS1 Digital Link without a GIN (01).
+        //    */
+        //    Debug.WriteLine($"hostName = {hostName} - gs1Identifier = {gs1Identifier}");
 
-            try
-            {
-                DigitalLinkComponents components = new()
-                {
-                    Domain = hostName.Split("://")[1],   // Remove the protocol (http:// or https://) from the host name
-                    Gtin = GetdicGs1Value("01"),
-                    Cpv = GetdicGs1Value("22"),
-                    BatchLot = GetdicGs1Value("10"),
-                    SerialNumber = GetdicGs1Value("21"),
-                    ExpiryDate = GetdicGs1Value("17"),
+        //    try
+        //    {
+        //        DigitalLinkComponents components = new()
+        //        {
+        //            Domain = hostName.Split("://")[1],   // Remove the protocol (http:// or https://) from the host name
+        //            Gtin = GetdicGs1Value("01"),
+        //            Cpv = GetdicGs1Value("22"),
+        //            BatchLot = GetdicGs1Value("10"),
+        //            SerialNumber = GetdicGs1Value("21"),
+        //            ExpiryDate = GetdicGs1Value("17"),
 
-                    OtherAIs = ClassLoadDataFromFile.dicGs1.Where(kvp => kvp.Key is not "01" and not "22" and not "10" and not "21" and not "17")
-                        .ToDictionary(kvp => kvp.Key, kvp => kvp.Value),
-                };
+        //            OtherAIs = ClassLoadDataFromFile.dicGs1.Where(kvp => kvp.Key is not "01" and not "22" and not "10" and not "21" and not "17")
+        //                .ToDictionary(kvp => kvp.Key, kvp => kvp.Value),
+        //        };
 
-                string digitalLink = DigitalLinkGenerator.Generate(components);
-                return $"{digitalLink}";
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex);
-            }
+        //        string digitalLink = DigitalLinkGenerator.Generate(components);
+        //        return $"{digitalLink}";
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Debug.WriteLine(ex);
+        //    }
 
-            return gs1Identifier;
-        }
+        //    return gs1Identifier;
+        //}
 
         /// <summary>
         /// Get the value connected to a certain key cAppId in the dictionary dicGs1
@@ -570,3 +565,27 @@ namespace BarcodeGenerator
         }
     }
 }
+
+/*
+Note that the following data attributes are intentionally omitted: 
+■ Extended Packaging URL [ AI (8200) ] is not expected to be used within a GS1 Digital Link URI, 
+as it is an alternate approach to enable extended packaging applications pre-dating the 
+development of the GS1 Digital Link Standard: URI Syntax.  
+■ Identification of a Made-to-order (MtO) trade item (GTIN) [AI (03)] and Highly Individualised 
+Device Registration Identifier (HIDRI) [AI (8014)] are defined for the Master Unique Device 
+Identifier - Device Identifier (M-UDI-DI) restricted application, and as such are not permitted for 
+use in a GS1 Digital Link URI syntax.
+
+Manual: https://ref.gs1.org/standards/digital-link/uri-syntax/1.7.0/GS1-Digital-Link-Standard-URI-Syntax-i1-7-r-2026-08-06.pdf
+
+https://ref.gs1.org/
+https://ref.gs1.org/ai/
+https://ref.gs1.org/standards/digital-link/uri-syntax/
+https://github.com/gs1/DigitalLinkDocs
+https://github.com/Evebury/Evebury.Gs1.DigitalLink
+https://github.com/duruilhan/gs1-digital-link-toolkit
+https://gs1-2027.com/structure-and-parse-gs1-digital-link-uris/
+https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
+https://github.com/dannyhaak/TagDataTranslation
+https://gs1-2027.com/tools-and-libraries-for-working-with-gs1-digital-link/
+*/

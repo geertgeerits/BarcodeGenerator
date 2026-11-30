@@ -1726,14 +1726,11 @@ Device Registration Identifier (HIDRI) [AI (8014)] are defined for the Master Un
 Identifier - Device Identifier (M-UDI-DI) restricted application, and as such are not permitted for 
 use in a GS1 Digital Link URI syntax.
 
+Manual: https://ref.gs1.org/standards/digital-link/uri-syntax/1.7.0/GS1-Digital-Link-Standard-URI-Syntax-i1-7-r-2026-08-06.pdf
+
 https://ref.gs1.org/
 https://ref.gs1.org/ai/
 https://ref.gs1.org/standards/digital-link/uri-syntax/
 https://github.com/gs1/DigitalLinkDocs
-https://github.com/Evebury/Evebury.Gs1.DigitalLink
-https://github.com/duruilhan/gs1-digital-link-toolkit
-https://gs1-2027.com/structure-and-parse-gs1-digital-link-uris/
-https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
-https://github.com/dannyhaak/TagDataTranslation
 https://gs1-2027.com/tools-and-libraries-for-working-with-gs1-digital-link/
 */
