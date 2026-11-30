@@ -503,7 +503,7 @@ namespace BarcodeGenerator
             {
                 Gs1DigitalLink gs1DigitalLink = gs1Identifier.ToGs1DigitalLink(uriStem: hostName);
 
-                Debug.WriteLine($"Digital Link URI = '{gs1DigitalLink}'");
+                Debug.WriteLine($"Digital Link URI = {gs1DigitalLink}");
                 return $"{gs1DigitalLink}";
             }
             catch (Exception ex)
