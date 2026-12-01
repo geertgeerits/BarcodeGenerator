@@ -218,6 +218,28 @@ namespace BarcodeGenerator
                 {
                     return false;
                 }
+
+                // Check if the GMN is a valid GS1 identifier by validating the check digit using the MOD 1021 prime-weighted algorithm method
+                // The GMN must have a valid check digit - (01)00000000000123(8013)1987654Ad4X4bL5ttr2310c2K is valid, (01)00000000000123(8013)ABC is invalid
+                // 1987654Ad4X4bL5ttr2310c2K - is a valid sample GMN (25 characters, the maximum length):
+                // 1987654Ad4X4bL5ttr2310c - GS1 Company Prefix (all digits, at the start), followed by a model reference chosen by the company
+                // 2K - Check character pair, calculated from the preceding 23 characters
+
+                // Take te value without the check characters (the last two characters) and calculate the check characters using the MOD 1021 prime-weighted algorithm method
+                if (cValue.Length > 2)
+                {
+                    string basicGmn = cValue[..^2];
+                    string checkChars = CalculateCheckCharactersModulo1021(basicGmn);
+
+                    Debug.WriteLine($"basicGmn: {basicGmn}, checkChars: {checkChars}, cValue: {cValue}, cValue check chars: {cValue[^2..]}");
+                    Debug.WriteLine($"Full GMN string: {basicGmn}{checkChars}");
+
+                    if (checkChars != cValue[^2..])
+                    {
+                        cErrorMessage = CodeLang.ErrorGS1CheckDigitInvalid_Text;
+                        return false;
+                    }
+                }
             }
 
             // cpid-code 8010 - Component / Part Identifier (CPID) = 1*30YCHAR ; 1-30 characters from 39-character subset
@@ -1717,6 +1739,104 @@ namespace BarcodeGenerator
                 return false;
             }
 
+            return true;
+        }
+
+        /// <summary>3
+        /// Calculate the Modulo 1021 check character pair for a GS1 Global Model Number (GMN / AI 8013)
+        /// </summary>
+        /// <param name="gmnWithoutCheckDigits"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentException"></exception>
+        /// <remarks>
+        /// Example usage:
+        /// <code>
+        /// string basicGmn = "1987654Ad4X4bL"; // Example base string
+        /// string checkChars = CalculateCheckCharactersModulo1021(basicGmn);
+        /// </code>
+        /// </remarks>
+        private static string CalculateCheckCharactersModulo1021(string gmnWithoutCheckDigits)
+        {
+            if (string.IsNullOrEmpty(gmnWithoutCheckDigits))
+            {
+                //throw new ArgumentException("GMN input cannot be empty.");
+            }
+
+            const string Cset82 = "!\"%&'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+
+            // 1. Gather prime weights from right to left (starting at 2)
+            int length = gmnWithoutCheckDigits.Length;
+            int[] primes = GetPrimes(length);
+
+            long sum = 0;
+
+            // 2. Compute the weighted sum
+            for (int i = 0; i < length; i++)
+            {
+                char c = gmnWithoutCheckDigits[i];
+                int assignedValue = Cset82.IndexOf(c);
+
+                if (assignedValue == -1)
+                {
+                    //throw new ArgumentException($"Character '{c}' is not valid under GS1 CSET 82 rules.");
+                }
+
+                // Match left-to-right positions to the right-to-left prime weights
+                int weight = primes[length - 1 - i];
+                sum += (long)assignedValue * weight;
+            }
+
+            // 3. Apply MOD 1021
+            int ck = (int)(sum % 1021);
+
+            // 4. Split reference value into two character mapping keys
+            const string Cset32 = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+            int c1 = ck >> 5;
+            int c2 = ck & 31;
+
+            // 5. Retrieve alphanumeric pair using C1 and C2 positions from CSET 82
+            return $"{Cset32[c1]}{Cset32[c2]}";
+        }
+
+        /// <summary>
+        /// Generates the required count of sequential prime numbers starting from 2.
+        /// </summary>
+        /// <param name="count">The number of prime numbers to generate.</param>
+        /// <returns>An array containing the generated prime numbers.</returns>
+        private static int[] GetPrimes(int count)
+        {
+            var primes = new List<int>();
+            int candidate = 2;
+
+            while (primes.Count < count)
+            {
+                if (IsPrime(candidate))
+                {
+                    primes.Add(candidate);
+                }
+                candidate++;
+            }
+
+            return primes.ToArray();
+        }
+
+        /// <summary>
+        /// Checks if a number is prime. Returns true if the number is prime, false otherwise.
+        /// </summary>
+        /// <param name="number">The number to check for primality.</param>
+        /// <returns>True if the number is prime, false otherwise.</returns>
+        private static bool IsPrime(int number)
+        {
+            if (number < 2) return false;
+            if (number == 2) return true;
+            if (number % 2 == 0) return false;
+
+            int boundary = (int)Math.Floor(Math.Sqrt(number));
+            
+            for (int i = 3; i <= boundary; i += 2)
+            {
+                if (number % i == 0) return false;
+            }
             return true;
         }
     }
