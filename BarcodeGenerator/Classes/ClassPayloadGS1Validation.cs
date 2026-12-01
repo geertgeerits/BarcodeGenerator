@@ -113,6 +113,12 @@ namespace BarcodeGenerator
 
             // Format the GS1 identifier to a valid GS1 Digital Link
             gs1DigitalLink = await ClassBarcodeFormat.FormatGS1DigitalLink(cPayloadTypeURL, gs1DigitalLink);
+
+            if (gs1DigitalLink == "")
+            {
+                _ = editor.Focus();
+                return false;
+            }
             
             editor.Text = gs1DigitalLink;
             return bIsValid;
@@ -1733,4 +1739,5 @@ https://ref.gs1.org/ai/
 https://ref.gs1.org/standards/digital-link/uri-syntax/
 https://github.com/gs1/DigitalLinkDocs
 https://gs1-2027.com/tools-and-libraries-for-working-with-gs1-digital-link/
+https://www.gs1digital.link/digital-link-verification-tool/
 */

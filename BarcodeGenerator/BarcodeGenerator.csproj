@@ -116,6 +116,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.0" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
         <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
         <PackageReference Include="QRCoder" Version="1.9.0" />
@@ -262,6 +263,7 @@
 		<DefaultLanguage>en-US</DefaultLanguage>
 		<GenerateTemporaryStoreCertificate>false</GenerateTemporaryStoreCertificate>
 		<PackageCertificateThumbprint>A2A5128B9B944FFA55672C9F6958E595EFA4432A</PackageCertificateThumbprint>
+		<UserSecretsId>d4cf5b66-4b97-4887-9482-906fca7fd570</UserSecretsId>
 	</PropertyGroup>
 	
 	<!--Buttons do not work after linking is enabled in iOS Release builds #150 - Does not work in xCode 26.1 -->

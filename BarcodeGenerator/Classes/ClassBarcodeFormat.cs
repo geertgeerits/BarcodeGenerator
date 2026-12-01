@@ -499,6 +499,8 @@ namespace BarcodeGenerator
             Debug.WriteLine($"Parameter element: {element}");
 
             // Using the library FeatherQR.GS1 for formatting the GS1 identifier to a valid GS1 Digital Link
+            // False error: (01)00000000000123(8013)ABC -> InvalidCheckDigit at 25
+
             // TryValidate checks lengths, characters, check digits, dates, and AI combinations
             if (!Gs1ElementString.TryFromHri(element, out element, out Gs1Error error)
                 || !Gs1ElementString.TryValidate(element, out error))
