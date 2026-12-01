@@ -1,5 +1,5 @@
-﻿using System.Web;
-using FeatherQR.Gs1;
+﻿using FeatherQR.Gs1;
+using System.Web;
 //using Solidsoft.Reply.Gs1DigitalLinkLib;
 //using TagDataTranslation.DigitalLink;
 
@@ -421,10 +421,10 @@ namespace BarcodeGenerator
         /// <param name="hostName"></param>
         /// <param name="gs1Identifier"></param>
         /// <returns></returns>
-        public static string FormatGS1DigitalLink(string hostName, string gs1Identifier)
+        public static async Task<string> FormatGS1DigitalLink(string hostName, string gs1Identifier)
         {
             //gs1Identifier = FormatGS1DigitalLinkGeert(hostName, gs1Identifier);
-            gs1Identifier = FormatGS1DigitalLinkFeatherQRGS1(hostName, gs1Identifier);
+            gs1Identifier = await FormatGS1DigitalLinkFeatherQRGS1(hostName, gs1Identifier);
             //gs1Identifier = FormatGS1DigitalLinkSolidsoft(hostName, gs1Identifier);
             //gs1Identifier = FormatGS1DigitalLinkTagDataTranslation(hostName, gs1Identifier);
             return gs1Identifier;
@@ -494,9 +494,9 @@ namespace BarcodeGenerator
         /// <param name="hostName"></param>
         /// <param name="element"></param>
         /// <returns></returns>
-        public static string FormatGS1DigitalLinkFeatherQRGS1(string hostName, string element)
+        public static async Task<string> FormatGS1DigitalLinkFeatherQRGS1(string hostName, string element)
         {
-            Debug.WriteLine($"element parameter: {element}");
+            Debug.WriteLine($"Parameter element: {element}");
 
             // Using the library FeatherQR.GS1 for formatting the GS1 identifier to a valid GS1 Digital Link
             // TryValidate checks lengths, characters, check digits, dates, and AI combinations
@@ -504,12 +504,18 @@ namespace BarcodeGenerator
                 || !Gs1ElementString.TryValidate(element, out error))
             {
                 Debug.WriteLine($"{error.Kind} at {error.Offset}");
-                return "";
+                
+                await Application.Current!.Windows[0].Page!.DisplayAlertAsync(
+                    CodeLang.ErrorTitle_Text,
+                    $"{error.Kind} at {error.Offset}",
+                    CodeLang.ButtonClose_Text);
+                
+                return string.Empty;
             }
 
-            //Gs1ElementString.TryToHri(element, out string? hri, out _);
+            Gs1ElementString.TryToHri(element, out string? hri, out _);
             Gs1ElementString.TryToDigitalLink(element, out string? uri, out _);
-            //Gs1ElementString.TryFromDigitalLink(uri, out string? fromUri, out _);
+            Gs1ElementString.TryFromDigitalLink(uri, out string? fromUri, out _);
 
             foreach (Gs1Element item in Gs1ElementString.EnumerateElements(element))
             {
@@ -524,9 +530,9 @@ namespace BarcodeGenerator
             }
 
             Debug.WriteLine($"element: {element}");
-            //Debug.WriteLine($"hri: {hri}");
+            Debug.WriteLine($"hri: {hri}");
             Debug.WriteLine($"uri: {uri}");
-            //Debug.WriteLine($"fromUri: {fromUri}");
+            Debug.WriteLine($"fromUri: {fromUri}");
 
             // Remove the hostname (https://id.gs1.org)
             uri = uri.Split("://id.gs1.org")[1];

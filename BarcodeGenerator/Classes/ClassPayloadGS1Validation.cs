@@ -112,7 +112,7 @@ namespace BarcodeGenerator
             string gs1DigitalLink = ClassBarcodeFormat.OrderGS1DigitalLink();
 
             // Format the GS1 identifier to a valid GS1 Digital Link
-            gs1DigitalLink = ClassBarcodeFormat.FormatGS1DigitalLink(cPayloadTypeURL, gs1DigitalLink);
+            gs1DigitalLink = await ClassBarcodeFormat.FormatGS1DigitalLink(cPayloadTypeURL, gs1DigitalLink);
             
             editor.Text = gs1DigitalLink;
             return bIsValid;
