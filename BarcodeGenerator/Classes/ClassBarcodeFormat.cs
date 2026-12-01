@@ -1,5 +1,6 @@
 ﻿using System.Web;
-using Solidsoft.Reply.Gs1DigitalLinkLib;
+using FeatherQR.Gs1;
+//using Solidsoft.Reply.Gs1DigitalLinkLib;
 //using TagDataTranslation.DigitalLink;
 
 namespace BarcodeGenerator
@@ -423,9 +424,9 @@ namespace BarcodeGenerator
         public static string FormatGS1DigitalLink(string hostName, string gs1Identifier)
         {
             //gs1Identifier = FormatGS1DigitalLinkGeert(hostName, gs1Identifier);
-            gs1Identifier = FormatGS1DigitalLinkSolidsoft(hostName, gs1Identifier);
+            gs1Identifier = FormatGS1DigitalLinkFeatherQRGS1(hostName, gs1Identifier);
+            //gs1Identifier = FormatGS1DigitalLinkSolidsoft(hostName, gs1Identifier);
             //gs1Identifier = FormatGS1DigitalLinkTagDataTranslation(hostName, gs1Identifier);
-            
             return gs1Identifier;
         }
         
@@ -488,31 +489,77 @@ namespace BarcodeGenerator
         }
 
         /// <summary>
-        /// Format the GS1 identifier to a valid GS1 Digital Link using the library Solidsoft.Reply.Gs1DigitalLinkLib
+        /// Format the GS1 identifier to a valid GS1 Digital Link using the library FeatherQR.GS1
         /// </summary>
-        /// <param name="gs1Identifier"></param>
+        /// <param name="hostName"></param>
+        /// <param name="element"></param>
         /// <returns></returns>
-        public static string FormatGS1DigitalLinkSolidsoft(string hostName, string gs1Identifier)
+        public static string FormatGS1DigitalLinkFeatherQRGS1(string hostName, string element)
         {
-            // Using the library Solidsoft.Reply.Gs1DigitalLinkLib for formatting the GS1 identifier to a valid GS1 Digital Link
-            // https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
+            Debug.WriteLine($"element parameter: {element}");
 
-            Debug.WriteLine($"hostName = {hostName} - gs1Identifier = {gs1Identifier}");
-
-            try
+            // Using the library FeatherQR.GS1 for formatting the GS1 identifier to a valid GS1 Digital Link
+            // TryValidate checks lengths, characters, check digits, dates, and AI combinations
+            if (!Gs1ElementString.TryFromHri(element, out element, out Gs1Error error)
+                || !Gs1ElementString.TryValidate(element, out error))
             {
-                Gs1DigitalLink gs1DigitalLink = gs1Identifier.ToGs1DigitalLink(uriStem: hostName);
-
-                Debug.WriteLine($"Digital Link URI = {gs1DigitalLink}");
-                return $"{gs1DigitalLink}";
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex);
+                Debug.WriteLine($"{error.Kind} at {error.Offset}");
+                return "";
             }
 
-            return gs1Identifier;
+            //Gs1ElementString.TryToHri(element, out string? hri, out _);
+            Gs1ElementString.TryToDigitalLink(element, out string? uri, out _);
+            //Gs1ElementString.TryFromDigitalLink(uri, out string? fromUri, out _);
+
+            foreach (Gs1Element item in Gs1ElementString.EnumerateElements(element))
+            {
+                Debug.WriteLine($"{item.Ai} = {item.Value}"); // the first line is 01 = 09520123456788
+            }
+
+            // The conversions have span overloads that do not allocate
+            Span<char> buffer = stackalloc char[128];
+            if (Gs1ElementString.TryToHri(element, buffer, out int charsWritten, out _))
+            {
+                Console.Out.WriteLine(buffer[..charsWritten]);
+            }
+
+            Debug.WriteLine($"element: {element}");
+            //Debug.WriteLine($"hri: {hri}");
+            Debug.WriteLine($"uri: {uri}");
+            //Debug.WriteLine($"fromUri: {fromUri}");
+
+            // Remove the hostname (https://id.gs1.org)
+            uri = uri.Split("://id.gs1.org")[1];
+            
+            return hostName + uri;
         }
+
+        ///// <summary>
+        ///// Format the GS1 identifier to a valid GS1 Digital Link using the library Solidsoft.Reply.Gs1DigitalLinkLib
+        ///// </summary>
+        ///// <param name="gs1Identifier"></param>
+        ///// <returns></returns>
+        //public static string FormatGS1DigitalLinkSolidsoft(string hostName, string gs1Identifier)
+        //{
+        //    // Using the library Solidsoft.Reply.Gs1DigitalLinkLib for formatting the GS1 identifier to a valid GS1 Digital Link
+        //    // https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
+
+        //    Debug.WriteLine($"hostName = {hostName} - gs1Identifier = {gs1Identifier}");
+
+        //    try
+        //    {
+        //        Gs1DigitalLink gs1DigitalLink = gs1Identifier.ToGs1DigitalLink(uriStem: hostName);
+
+        //        Debug.WriteLine($"Digital Link URI = {gs1DigitalLink}");
+        //        return $"{gs1DigitalLink}";
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Debug.WriteLine(ex);
+        //    }
+
+        //    return gs1Identifier;
+        //}
 
         ///// <summary>
         ///// Format the GS1 identifier to a valid GS1 Digital Link using the library TagDataTranslation.DigitalLink
@@ -532,7 +579,7 @@ namespace BarcodeGenerator
         //    {
         //        DigitalLinkComponents components = new()
         //        {
-        //            Domain = hostName.Split("://")[1],   // Remove the protocol (http:// or https://) from the host name
+        //            Domain = hostName.Split("://")[1],   // Remove the protocol (http:// or https://)
         //            Gtin = GetdicGs1Value("01"),
         //            Cpv = GetdicGs1Value("22"),
         //            BatchLot = GetdicGs1Value("10"),

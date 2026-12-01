@@ -128,6 +128,7 @@
 		<PackageReference Include="Sentry.Maui" Version="7.1.0" />
 		<!--<PackageReference Include="ZXingCpp" Version="0.5.3" />-->
 		<!--<PackageReference Include="TagDataTranslation" Version="4.0.0" />-->
+		<PackageReference Include="FeatherQR.GS1" Version="2.0.0-preview.9" />
 
 	</ItemGroup>
 
