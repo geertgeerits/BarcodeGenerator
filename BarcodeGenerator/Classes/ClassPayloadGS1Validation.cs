@@ -73,9 +73,9 @@ namespace BarcodeGenerator
         /// <summary>
         /// Determines whether the specified string is a valid GS1 identifier
         /// </summary>
-        /// <param name="entry"></param>
-        /// <param name="editor"></param>
-        /// <returns></returns>
+        /// <param name="cPayloadTypeURL">The payload type URL.</param>
+        /// <param name="editor">The Editor containing the GS1 identifier string to validate.</param>
+        /// <returns>A task that represents the asynchronous operation. The task result contains true if the GS1 identifier is valid; otherwise, false.</returns>
         public static async Task<bool> IsValidGS1IdentifierAsync(string cPayloadTypeURL, Editor editor)
         {
             bool bIsValid = true;
@@ -228,15 +228,8 @@ namespace BarcodeGenerator
                 // Take te value without the check characters (the last two characters) and calculate the check characters using the MOD 1021 prime-weighted algorithm method
                 if (cValue.Length > 2)
                 {
-                    string basicGmn = cValue[..^2];
-                    string checkChars = CalculateCheckCharactersModulo1021(basicGmn);
-
-                    Debug.WriteLine($"basicGmn: {basicGmn}, checkChars: {checkChars}, cValue: {cValue}, cValue check chars: {cValue[^2..]}");
-                    Debug.WriteLine($"Full GMN string: {basicGmn}{checkChars}");
-
-                    if (checkChars != cValue[^2..])
+                    if (CalculateCheckCharactersModulo1021(cValue) != cValue[^2..])
                     {
-                        cErrorMessage = CodeLang.ErrorGS1CheckDigitInvalid_Text;
                         return false;
                     }
                 }
@@ -733,7 +726,7 @@ namespace BarcodeGenerator
             }
 
             // Validate the GS1 identifier using the ValidateDataAttributeAsync method, which checks the overall structure and format of the GS1 identifier
-            if (!await ValidateDataAttributeAsync(cKey, cValue))
+            if (!await ValidateDataAttributeAsync(editor, cKey, cValue))
             {
                 return false;
             }
@@ -747,9 +740,10 @@ namespace BarcodeGenerator
         /// <param name="dataAttribute"></param>
         /// <param name="value"></param>
         /// <returns></returns>
-        private static async Task<bool> ValidateDataAttributeAsync(string dataAttribute, string value)
+        private static async Task<bool> ValidateDataAttributeAsync(Editor editor, string dataAttribute, string value)
         {
-            // Variable
+            // Variables
+            string gs1Identifier = editor.Text;
             cErrorMessage = CodeLang.ErrorGS1ValueLengthInvalid_Text;
 
             Debug.WriteLine($"Validating data attribute: {dataAttribute} - Value: {value}");
@@ -1126,7 +1120,29 @@ namespace BarcodeGenerator
             }
 
             // 14 DIGIT
-            else if (dataAttribute is "02" or "8001")
+            else if (dataAttribute is "02")
+            {
+                // Pad the 02 to 14 digits and replace only the value belonging to AI 02.
+                if (value.Length < 14)
+                {
+                    value = FillWithLeadingZeros(editor, ref gs1Identifier, dataAttribute, value, 14);
+                }
+
+                if (value.Length > 14)
+                {
+                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 14)}";
+                    return false;
+                }
+
+                // The 02 must have a valid check digit - (00)195201234567891232(02)09520123456788(37)25(10)ABC123 is valid, (02)09520123456789 is invalid
+                if (!ValidateValueCheckDigitModulo10(value, 14))
+                {
+                    return false;
+                }
+            }
+
+            // 14 DIGIT
+            else if (dataAttribute is "8001")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 14)}";
 
@@ -1690,6 +1706,29 @@ namespace BarcodeGenerator
         }
 
         /// <summary>
+        /// Pad the value left with leading zeros
+        /// </summary>
+        /// <param name="editor"></param>
+        /// <param name="gs1Identifier"></param>
+        /// <param name="appID"></param>
+        /// <param name="value"></param>
+        /// <param name="totalLength"></param>
+        /// <returns></returns>
+        private static string FillWithLeadingZeros(Editor editor, ref string gs1Identifier, string appID, string value, int totalLength)
+        {
+            if (value.Length < totalLength)
+            {
+                int valueStart = GetValueStart(gs1Identifier, appID, value);
+                int originalLength = value.Length;
+                value = value.PadLeft(totalLength, '0');
+                gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, value);
+                editor.Text = gs1Identifier;
+            }
+
+            return value;
+        }
+
+        /// <summary>
         /// Calculate the gtin check digit (Modulo10) and validate the value against the check digit
         /// </summary>
         /// <param name="value">The GTIN value to validate.</param>
@@ -1735,7 +1774,7 @@ namespace BarcodeGenerator
             // If the last digit of the valueOriginal is equal to the calculated check digit, the value is valid
             if (valueOriginal[^1] != checkDigit.ToString()[0])
             {
-                cErrorMessage = CodeLang.ErrorGS1CheckDigitInvalid_Text;
+                cErrorMessage = $"{CodeLang.ErrorGS1CheckDigitInvalid_Text}\n{value} + {checkDigit}";
                 return false;
             }
 
@@ -1745,8 +1784,8 @@ namespace BarcodeGenerator
         /// <summary>3
         /// Calculate the Modulo 1021 check character pair for a GS1 Global Model Number (GMN / AI 8013)
         /// </summary>
-        /// <param name="gmnWithoutCheckDigits"></param>
-        /// <returns></returns>
+        /// <param name="gmnWithCheckDigits">The GMN value including the check digits.</param>
+        /// <returns>The calculated check character pair.</returns>
         /// <exception cref="ArgumentException"></exception>
         /// <remarks>
         /// Example usage:
@@ -1755,14 +1794,16 @@ namespace BarcodeGenerator
         /// string checkChars = CalculateCheckCharactersModulo1021(basicGmn);
         /// </code>
         /// </remarks>
-        private static string CalculateCheckCharactersModulo1021(string gmnWithoutCheckDigits)
+        private static string CalculateCheckCharactersModulo1021(string gmnWithCheckDigits)
         {
-            if (string.IsNullOrEmpty(gmnWithoutCheckDigits))
+            if (string.IsNullOrEmpty(gmnWithCheckDigits))
             {
                 //throw new ArgumentException("GMN input cannot be empty.");
             }
 
             const string Cset82 = "!\"%&'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+
+            string gmnWithoutCheckDigits = gmnWithCheckDigits[..^2];
 
             // 1. Gather prime weights from right to left (starting at 2)
             int length = gmnWithoutCheckDigits.Length;
@@ -1794,8 +1835,16 @@ namespace BarcodeGenerator
             int c1 = ck >> 5;
             int c2 = ck & 31;
 
-            // 5. Retrieve alphanumeric pair using C1 and C2 positions from CSET 82
-            return $"{Cset32[c1]}{Cset32[c2]}";
+            string checkChars = $"{Cset32[c1]}{Cset32[c2]}";
+
+            // If the last two characters of the original value are equal to the calculated check characters, the value is valid
+            if (checkChars != gmnWithCheckDigits[^2..])
+            {
+                cErrorMessage = $"{CodeLang.ErrorGS1CheckDigitInvalid_Text}\n{gmnWithoutCheckDigits} + {checkChars}";
+            }
+
+            // 5. Return the calculated check characters
+            return checkChars;
         }
 
         /// <summary>
@@ -1817,7 +1866,7 @@ namespace BarcodeGenerator
                 candidate++;
             }
 
-            return primes.ToArray();
+            return [.. primes];
         }
 
         /// <summary>
