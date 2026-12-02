@@ -1154,4 +1154,7 @@ Microsoft, Microsoft Store, Microsoft Store 로고 및 Windows는 Microsoft Corp
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>길이는 {0}자리여야 합니다.</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>값 또는 검사 문자가 유효하지 않습니다.</value>
+  </data>
 </root>

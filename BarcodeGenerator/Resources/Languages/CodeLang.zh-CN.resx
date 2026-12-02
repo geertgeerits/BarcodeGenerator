@@ -1153,4 +1153,7 @@ Microsoft、Microsoft Store、Microsoft Store 徽标和 Windows 是 Microsoft Co
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>长度必须为 {0} 位数字。</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>数值或校验字符无效。</value>
+  </data>
 </root>

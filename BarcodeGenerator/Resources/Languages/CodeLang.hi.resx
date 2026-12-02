@@ -1150,4 +1150,7 @@ Microsoft, Microsoft Store, Microsoft Store लोगो और Windows, Microso
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>लंबाई {0} अंक होनी चाहिए।</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>मान या चेक कैरेक्टर मान्य नहीं हैं।</value>
+  </data>
 </root>

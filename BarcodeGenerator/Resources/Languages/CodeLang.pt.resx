@@ -1153,4 +1153,7 @@ Para alterar o tamanho do código QR dentro do círculo, ajuste a zona de silên
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>O comprimento deve ser de {0} dígitos.</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>Os caracteres de valor ou de verificação não são válidos.</value>
+  </data>
 </root>

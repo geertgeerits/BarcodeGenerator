@@ -1151,4 +1151,7 @@ Microsoft, Microsoft Store, логотип Microsoft Store та Windows є то�
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>Довжина має становити {0} цифр.</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>Значення або контрольні символи є недійсними.</value>
+  </data>
 </root>

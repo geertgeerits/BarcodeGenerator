@@ -1154,4 +1154,7 @@
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>يجب أن يكون الطول {0} رقمًا.</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>القيمة أو رموز التحقق غير صالحة.</value>
+  </data>
 </root>

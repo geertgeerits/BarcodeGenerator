@@ -1154,4 +1154,7 @@ Microsoft、Microsoft Store、Microsoft Store 標誌和 Windows 是 Microsoft Co
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>長度必須為 {0} 位數。</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>數值或檢查字元無效。</value>
+  </data>
 </root>

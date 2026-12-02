@@ -1153,4 +1153,7 @@ Pas de 'quiet zone' (vrije ruimte) in de instellingen aan om de grootte van de Q
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>De lengte moet {0} cijfers zijn.</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>De waarde- of controletekens zijn niet geldig.</value>
+  </data>
 </root>

@@ -1153,4 +1153,7 @@ A körön belüli QR-kód méretének módosításához állítsa be a „csende
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>A hossznak {0} számjegynek kell lennie.</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>Az érték vagy az ellenőrző karakterek nem érvényesek.</value>
+  </data>
 </root>

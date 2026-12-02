@@ -1153,4 +1153,7 @@ Per modificare le dimensioni del codice QR all'interno del cerchio, regola la zo
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>La lunghezza deve essere di {0} cifre.</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>I caratteri di valore o di controllo non sono validi.</value>
+  </data>
 </root>

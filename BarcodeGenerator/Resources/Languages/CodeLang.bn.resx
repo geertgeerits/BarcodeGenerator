@@ -1151,4 +1151,7 @@ Microsoft, Microsoft Store, Microsoft Store লোগো এবং Windows হ�
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>দৈর্ঘ্যটি {0} অঙ্ক হতে হবে।</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>মান বা চেক ক্যারেক্টারগুলো বৈধ নয়।</value>
+  </data>
 </root>

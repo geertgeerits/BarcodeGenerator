@@ -1153,4 +1153,7 @@
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>Το μήκος πρέπει να είναι {0} ψηφία.</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>Οι χαρακτήρες τιμής ή ελέγχου δεν είναι έγκυροι.</value>
+  </data>
 </root>

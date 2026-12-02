@@ -637,6 +637,7 @@ https://ref.gs1.org/
 https://ref.gs1.org/ai/
 https://ref.gs1.org/standards/digital-link/uri-syntax/
 https://github.com/gs1/DigitalLinkDocs
+https://github.com/guitarrapc/FeatherQR
 https://github.com/Evebury/Evebury.Gs1.DigitalLink
 https://github.com/duruilhan/gs1-digital-link-toolkit
 https://gs1-2027.com/structure-and-parse-gs1-digital-link-uris/

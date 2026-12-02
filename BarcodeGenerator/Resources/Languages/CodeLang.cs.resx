@@ -1153,4 +1153,7 @@ Chcete-li změnit velikost QR kódu uvnitř kruhu, upravte v nastavení tzv. tic
   <data name="ErrorLengthDigits_Text" xml:space="preserve">
     <value>Délka musí být {0} číslic.</value>
   </data>
+  <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
+    <value>Hodnota nebo kontrolní znaky nejsou platné.</value>
+  </data>
 </root>

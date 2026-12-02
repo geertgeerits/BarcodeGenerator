@@ -203,13 +203,13 @@ namespace BarcodeGenerator
                 }
             }
 
-            // gmn-code 8013 - Global Model Number (GMN) = 1*25XCHAR ; 1-25 characters from 82-character subset
+            // gmn-code 8013 - Global Model Number (GMN) = 4DIGIT 1*21XCHAR ; 4 digits 1-21 characters from 82-character subset
             else if (cKey == "8013")
             {
-                // If the GS1 identifier does not have a length of 1-25 characters, return false
-                if (cValue.Length is < 1 or > 25)
+                // If the GS1 identifier does not have a length of 6-25 characters, return false
+                if (cValue.Length is < 6 or > 25)  // GMN must be 6-25 characters long when using the MOD 1021 prime-weighted algorithm method for check digit validation
                 {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 25)}";
+                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 6, 25)}";
                     return false;
                 }
 
@@ -225,10 +225,11 @@ namespace BarcodeGenerator
                 // 1987654Ad4X4bL5ttr2310c - GS1 Company Prefix (all digits, at the start), followed by a model reference chosen by the company
                 // 2K - Check character pair, calculated from the preceding 23 characters
 
-                // Take te value without the check characters (the last two characters) and calculate the check characters using the MOD 1021 prime-weighted algorithm method
+                // Take te value with the check characters (the last two characters) and calculate the check characters using the MOD 1021 prime-weighted algorithm method
                 if (cValue.Length > 2)
                 {
-                    if (CalculateCheckCharactersModulo1021(cValue) != cValue[^2..])
+                    string checkChars = CalculateCheckCharactersModulo1021(cValue);
+                    if (checkChars != cValue[^2..] || string.IsNullOrEmpty(checkChars))
                     {
                         return false;
                     }
@@ -1787,31 +1788,27 @@ namespace BarcodeGenerator
         /// <param name="gmnWithCheckDigits">The GMN value including the check digits.</param>
         /// <returns>The calculated check character pair.</returns>
         /// <exception cref="ArgumentException"></exception>
-        /// <remarks>
-        /// Example usage:
-        /// <code>
-        /// string basicGmn = "1987654Ad4X4bL"; // Example base string
-        /// string checkChars = CalculateCheckCharactersModulo1021(basicGmn);
-        /// </code>
-        /// </remarks>
         private static string CalculateCheckCharactersModulo1021(string gmnWithCheckDigits)
         {
             if (string.IsNullOrEmpty(gmnWithCheckDigits))
             {
-                //throw new ArgumentException("GMN input cannot be empty.");
+                return string.Empty;
             }
 
+            // GS1 CSET 82 character set for GMN validation - Is a little different from the GS1 CSET 82 character set used
+            // for GS1 Digital Link URI encoding, which is a subset of the full GS1 CSET 82 character set.
             const string Cset82 = "!\"%&'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
 
+            // Remove the last two characters (check digits) from the GMN for calculation
             string gmnWithoutCheckDigits = gmnWithCheckDigits[..^2];
 
-            // 1. Gather prime weights from right to left (starting at 2)
+            // Gather prime weights from right to left (starting at 2)
             int length = gmnWithoutCheckDigits.Length;
             int[] primes = GetPrimes(length);
 
             long sum = 0;
 
-            // 2. Compute the weighted sum
+            // Compute the weighted sum
             for (int i = 0; i < length; i++)
             {
                 char c = gmnWithoutCheckDigits[i];
@@ -1827,10 +1824,10 @@ namespace BarcodeGenerator
                 sum += (long)assignedValue * weight;
             }
 
-            // 3. Apply MOD 1021
+            // Apply MOD 1021
             int ck = (int)(sum % 1021);
 
-            // 4. Split reference value into two character mapping keys
+            // Split reference value into two character mapping keys
             const string Cset32 = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
             int c1 = ck >> 5;
             int c2 = ck & 31;
@@ -1840,10 +1837,10 @@ namespace BarcodeGenerator
             // If the last two characters of the original value are equal to the calculated check characters, the value is valid
             if (checkChars != gmnWithCheckDigits[^2..])
             {
-                cErrorMessage = $"{CodeLang.ErrorGS1CheckDigitInvalid_Text}\n{gmnWithoutCheckDigits} + {checkChars}";
+                cErrorMessage = $"{CodeLang.ErrorGS1CheckCharactersInvalid_Text}\n{gmnWithoutCheckDigits} + {checkChars}";
             }
 
-            // 5. Return the calculated check characters
+            // Return the calculated check characters
             return checkChars;
         }
 
