@@ -25,7 +25,7 @@ namespace BarcodeGenerator
         private static readonly string _IBAN_CharacterSet = _DIGIT + _UPPERALPHA;
 
         // Error message for GS1 identifier validation
-        private static string cErrorMessage = string.Empty;
+        public static string cErrorMessage = string.Empty;
 
         /// <summary>
         /// Splits the GS1 identifier into key-value pairs, where the key is surrounded by and left parenthesis and
@@ -156,11 +156,7 @@ namespace BarcodeGenerator
                 // Pad the GTIN to 14 digits and replace only the value belonging to AI 01.
                 if (cValue.Length < 14)
                 {
-                    int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
-                    int originalLength = cValue.Length;
-                    cValue = cValue.PadLeft(14, '0');
-                    gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
-                    editor.Text = gs1Identifier;
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 14);
                 }
 
                 if (cValue.Length > 14)
@@ -170,7 +166,7 @@ namespace BarcodeGenerator
                 }
 
                 // The GTIN must have a valid check digit - (01)09520123456788 is valid, (01)09520123456789 is invalid
-                if (!ValidateValueCheckDigitModulo10(cValue, 14))
+                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, 14))
                 {
                     return false;
                 }
@@ -183,11 +179,7 @@ namespace BarcodeGenerator
                 // and replace the original value with the new value in the editor
                 if (cValue.Length < 18)
                 {
-                    int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
-                    int originalLength = cValue.Length;
-                    cValue = cValue.PadLeft(18, '0');
-                    gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
-                    editor.Text = gs1Identifier;
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 18);
                 }
 
                 if (cValue.Length > 18)
@@ -197,7 +189,7 @@ namespace BarcodeGenerator
                 }
 
                 // The ITIP must have a valid check digit - (8006)095201234567881122 is valid, (8006)095201234567891122 is invalid
-                if (!ValidateValueCheckDigitModulo10(cValue[..14], 14))
+                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue[..14], 14))
                 {
                     return false;
                 }
@@ -228,7 +220,7 @@ namespace BarcodeGenerator
                 // Take te value with the check characters (the last two characters) and calculate the check characters using the MOD 1021 prime-weighted algorithm method
                 if (cValue.Length > 2)
                 {
-                    string checkChars = CalculateCheckCharactersModulo1021(cValue);
+                    string checkChars = ClassPayloadValidation.CalculateCheckCharactersModulo1021(cValue);
                     if (checkChars != cValue[^2..] || string.IsNullOrEmpty(checkChars))
                     {
                         return false;
@@ -260,11 +252,7 @@ namespace BarcodeGenerator
                 // and replace the original value with the new value in the editor
                 if (cValue.Length < 13)
                 {
-                    int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
-                    int originalLength = cValue.Length;
-                    cValue = cValue.PadLeft(13, '0');
-                    gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
-                    editor.Text = gs1Identifier;
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
                 }
 
                 if (cValue.Length > 13)
@@ -274,7 +262,7 @@ namespace BarcodeGenerator
                 }
 
                 // The GLN must have a valid check digit - (414)9520123456788 is valid, (414)9520123456780 is invalid
-                if (!ValidateValueCheckDigitModulo10(cValue, 13))
+                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, 13))
                 {
                     return false;
                 }
@@ -283,8 +271,14 @@ namespace BarcodeGenerator
             // payTo-code 415 - GLN of invoicing party = 13DIGIT ; exactly 13 digits
             else if (cKey == "415")
             {
+                // If the GS1 identifier length is less than 13 characters, add zeroes to the left to make it 13 characters
+                if (cValue.Length < 13)
+                {
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
+                }
+
                 // If the GS1 identifier does not have a length of 13 characters, return false
-                if (cValue.Length != 13)
+                if (cValue.Length > 13)
                 {
                     cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 13)}";
                     return false;
@@ -300,8 +294,14 @@ namespace BarcodeGenerator
             // partyGln-code 417 - Party GLN = 13DIGIT ; exactly 13 digits
             else if (cKey == "417")
             {
+                // If the GS1 identifier length is less than 13 characters, add zeroes to the left to make it 13 characters
+                if (cValue.Length < 13)
+                {
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
+                }
+
                 // If the GS1 identifier does not have a length of 13 characters, return false
-                if (cValue.Length != 13)
+                if (cValue.Length > 13)
                 {
                     cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 13)}";
                     return false;
@@ -317,8 +317,14 @@ namespace BarcodeGenerator
             // gsrnp-code 8017 -  GSRN of the Provider = 18DIGIT ; exactly 18 digits
             else if (cKey == "8017")
             {
+                // If the GS1 identifier length is less than 18 characters, add zeroes to the left to make it 18 characters
+                if (cValue.Length < 18)
+                {
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 18);
+                }
+
                 // If the GS1 identifier does not have a length of 18 characters, return false
-                if (cValue.Length != 18)
+                if (cValue.Length > 18)
                 {
                     cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 18)}";
                     return false;
@@ -338,11 +344,7 @@ namespace BarcodeGenerator
                 // and replace the original value with the new value in the editor
                 if (cValue.Length < 18)
                 {
-                    int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
-                    int originalLength = cValue.Length;
-                    cValue = cValue.PadLeft(18, '0');
-                    gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
-                    editor.Text = gs1Identifier;
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 18);
                 }
 
                 // If the GS1 identifier does not have a length of 18 digits, return false
@@ -353,7 +355,7 @@ namespace BarcodeGenerator
                 }
 
                 // The GSRN must have a valid check digit  - (8018)195201234567891232 is valid, (8018)195201234567891230 is invalid
-                if (!ValidateValueCheckDigitModulo10(cValue, 18))
+                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, 18))
                 {
                     return false;
                 }
@@ -366,11 +368,7 @@ namespace BarcodeGenerator
                 // and replace the original value with the new value in the editor
                 if (cValue.Length < 13)
                 {
-                    int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
-                    int originalLength = cValue.Length;
-                    cValue = cValue.PadLeft(13, '0');
-                    gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
-                    editor.Text = gs1Identifier;
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
                 }
 
                 // If the GS1 identifier does not have a length of 13-25 digits, return false
@@ -381,7 +379,7 @@ namespace BarcodeGenerator
                 }
 
                 // The GCN must have a valid check digit - (255)0952012345678 is valid, (255)0952012345679 is invalid
-                if (!ValidateValueCheckDigitModulo10(cValue[..13], 13))
+                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue[..13], 13))
                 {
                     return false;
                 }
@@ -400,11 +398,7 @@ namespace BarcodeGenerator
                 // and replace the original value with the new value in the editor
                 if (cValue.Length < 18)
                 {
-                    int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
-                    int originalLength = cValue.Length;
-                    cValue = cValue.PadLeft(18, '0');
-                    gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
-                    editor.Text = gs1Identifier;
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 18);
                 }
 
                 if (cValue.Length > 18)
@@ -414,7 +408,7 @@ namespace BarcodeGenerator
                 }
 
                 // The GTIN must have a valid check digit - (00)195201234567891232 is valid, (00)195201234567891230 is invalid
-                if (!ValidateValueCheckDigitModulo10(cValue, 18))
+                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, 18))
                 {
                     return false;
                 }
@@ -423,8 +417,13 @@ namespace BarcodeGenerator
             // gdti-code 253 - Global Document Type Identifier (GDTI) = 13DIGIT [1*17XCHAR] ; 13 digits then optional 1 - 17 characters ; from the 82-character subset
             else if (cKey == "253")
             {
+                if (cValue.Length < 13)
+                {
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
+                }
+
                 // If the GS1 identifier does not have a length of 13-30 characters, return false
-                if (cValue.Length is < 13 or > 30)
+                if (cValue.Length is > 30)
                 {
                     cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 13, 30)}";
                     return false;
@@ -470,22 +469,18 @@ namespace BarcodeGenerator
                 // and replace the original value with the new value in the editor
                 if (cValue.Length < 17)
                 {
-                    int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
-                    int originalLength = cValue.Length;
-                    cValue = cValue.PadLeft(17, '0');
-                    gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
-                    editor.Text = gs1Identifier;
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 17);
                 }
 
                 // If the GS1 identifier does not have a length of 17 digits, return false
-                if (cValue.Length != 17)
+                if (cValue.Length > 17)
                 {
                     cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 17)}";
                     return false;
                 }
 
                 // The GSIN must have a valid check digit - (402)9520123456788 is valid, (402)09520123456789000 is invalid
-                if (!ValidateValueCheckDigitModulo10(cValue, 17))
+                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, 17))
                 {
                     return false;
                 }
@@ -502,16 +497,9 @@ namespace BarcodeGenerator
             {
                 // If the GS1 identifier length is less than 13 digits, add zeroes to the left to make it 13 digits
                 // and replace the original value with the new value in the editor
-                int valueStart;
-                int originalLength;
-
                 if (cValue.Length < 13)
                 {
-                    valueStart = GetValueStart(gs1Identifier, cKey, cValue);
-                    originalLength = cValue.Length;
-                    cValue = cValue.PadLeft(13, '0');
-                    gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
-                    editor.Text = gs1Identifier;
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
                 }
 
                 // If the GS1 identifier does not have a length of 13-29 characters, return false
@@ -531,15 +519,15 @@ namespace BarcodeGenerator
                 }
 
                 // The GRAI must have a valid check digit - (8003)9520123456788 is valid, (8003)9520123456789 is invalid
-                if (!ValidateValueCheckDigitModulo10(cValue[..13], 13))
+                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue[..13], 13))
                 {
                     return false;
                 }
 
                 // ABNF syntax for GRAI [AI (8003)] corrected to align with GS1 General Specifications,
                 // use of "0" as pad character, not as part of GRAI value
-                valueStart = GetValueStart(gs1Identifier, cKey, cValue);
-                originalLength = cValue.Length;
+                int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
+                int originalLength = cValue.Length;
                 cValue = $"0{cValue}";
                 gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
                 editor.Text = gs1Identifier;
@@ -1110,7 +1098,23 @@ namespace BarcodeGenerator
             }
 
             // 13 DIGIT
-            else if (dataAttribute is "410" or "411" or "412" or "413" or "416" or "7001")
+            else if (dataAttribute is "410" or "411" or "412" or "413" or "416")
+            {
+                if (value.Length < 13)
+                {
+                    value = FillWithLeadingZeros(editor, ref gs1Identifier, dataAttribute, value, 13);
+                }
+
+                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 13)}";
+
+                if (value.Length > 13 || !ValueIsDigit(value))
+                {
+                    return false;
+                }
+            }
+
+            // 13 DIGIT
+            else if (dataAttribute is "7001")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 13)}";
 
@@ -1136,7 +1140,7 @@ namespace BarcodeGenerator
                 }
 
                 // The 02 must have a valid check digit - (00)195201234567891232(02)09520123456788(37)25(10)ABC123 is valid, (02)09520123456789 is invalid
-                if (!ValidateValueCheckDigitModulo10(value, 14))
+                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(value, 14))
                 {
                     return false;
                 }
@@ -1727,163 +1731,6 @@ namespace BarcodeGenerator
             }
 
             return value;
-        }
-
-        /// <summary>
-        /// Calculate the gtin check digit (Modulo10) and validate the value against the check digit
-        /// </summary>
-        /// <param name="value">The GTIN value to validate.</param>
-        /// <param name="length">The expected length of the GTIN value.</param>
-        /// <returns>`true` if the GTIN value is valid; otherwise, `false`.</returns>
-        private static bool ValidateValueCheckDigitModulo10(string value, int length)
-        {
-            // Validate input: the value must be a non-empty string containing only digits
-            if (string.IsNullOrWhiteSpace(value) || !value.All(char.IsDigit))
-            {
-                cErrorMessage = CodeLang.ErrorGS1NumberOnlyDigits_Text;
-                return false;
-            }
-
-            // Store the original value for later comparison
-            string valueOriginal = value;
-
-            // If the value is less than length digits return false
-            if (value.Length != length)
-            {
-                cErrorMessage = CodeLang.ErrorGS1ValueLengthInvalid_Text;
-                return false;
-            }
-
-            // If the value is already length digits, we assume the last digit is the check digit and remove it for calculation
-            else
-            {
-                value = value[..^1];
-            }
-
-            int sum = 0;
-            int weight = 3;
-
-            // Starting from the right, multiply digits by alternating weights of 3 and 1
-            for (int i = value.Length - 1; i >= 0; i--)
-            {
-                sum += (value[i] - '0') * weight;
-                weight = weight == 3 ? 1 : 3;
-            }
-
-            int checkDigit = (10 - (sum % 10)) % 10;
-
-            // If the last digit of the valueOriginal is equal to the calculated check digit, the value is valid
-            if (valueOriginal[^1] != checkDigit.ToString()[0])
-            {
-                cErrorMessage = $"{CodeLang.ErrorGS1CheckDigitInvalid_Text}\n{value} + {checkDigit}";
-                return false;
-            }
-
-            return true;
-        }
-
-        /// <summary>3
-        /// Calculate the Modulo 1021 check character pair for a GS1 Global Model Number (GMN / AI 8013)
-        /// </summary>
-        /// <param name="gmnWithCheckDigits">The GMN value including the check digits.</param>
-        /// <returns>The calculated check character pair.</returns>
-        /// <exception cref="ArgumentException"></exception>
-        private static string CalculateCheckCharactersModulo1021(string gmnWithCheckDigits)
-        {
-            if (string.IsNullOrEmpty(gmnWithCheckDigits))
-            {
-                return string.Empty;
-            }
-
-            // GS1 CSET 82 character set for GMN validation - Is a little different from the GS1 CSET 82 character set used
-            // for GS1 Digital Link URI encoding, which is a subset of the full GS1 CSET 82 character set.
-            const string Cset82 = "!\"%&'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
-
-            // Remove the last two characters (check digits) from the GMN for calculation
-            string gmnWithoutCheckDigits = gmnWithCheckDigits[..^2];
-
-            // Gather prime weights from right to left (starting at 2)
-            int length = gmnWithoutCheckDigits.Length;
-            int[] primes = GetPrimes(length);
-
-            long sum = 0;
-
-            // Compute the weighted sum
-            for (int i = 0; i < length; i++)
-            {
-                char c = gmnWithoutCheckDigits[i];
-                int assignedValue = Cset82.IndexOf(c);
-
-                if (assignedValue == -1)
-                {
-                    //throw new ArgumentException($"Character '{c}' is not valid under GS1 CSET 82 rules.");
-                }
-
-                // Match left-to-right positions to the right-to-left prime weights
-                int weight = primes[length - 1 - i];
-                sum += (long)assignedValue * weight;
-            }
-
-            // Apply MOD 1021
-            int ck = (int)(sum % 1021);
-
-            // Split reference value into two character mapping keys
-            const string Cset32 = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-            int c1 = ck >> 5;
-            int c2 = ck & 31;
-
-            string checkChars = $"{Cset32[c1]}{Cset32[c2]}";
-
-            // If the last two characters of the original value are equal to the calculated check characters, the value is valid
-            if (checkChars != gmnWithCheckDigits[^2..])
-            {
-                cErrorMessage = $"{CodeLang.ErrorGS1CheckCharactersInvalid_Text}\n{gmnWithoutCheckDigits} + {checkChars}";
-            }
-
-            // Return the calculated check characters
-            return checkChars;
-        }
-
-        /// <summary>
-        /// Generates the required count of sequential prime numbers starting from 2.
-        /// </summary>
-        /// <param name="count">The number of prime numbers to generate.</param>
-        /// <returns>An array containing the generated prime numbers.</returns>
-        private static int[] GetPrimes(int count)
-        {
-            var primes = new List<int>();
-            int candidate = 2;
-
-            while (primes.Count < count)
-            {
-                if (IsPrime(candidate))
-                {
-                    primes.Add(candidate);
-                }
-                candidate++;
-            }
-
-            return [.. primes];
-        }
-
-        /// <summary>
-        /// Checks if a number is prime. Returns true if the number is prime, false otherwise.
-        /// </summary>
-        /// <param name="number">The number to check for primality.</param>
-        /// <returns>True if the number is prime, false otherwise.</returns>
-        private static bool IsPrime(int number)
-        {
-            if (number < 2) return false;
-            if (number == 2) return true;
-            if (number % 2 == 0) return false;
-
-            int boundary = (int)Math.Floor(Math.Sqrt(number));
-            
-            for (int i = 3; i <= boundary; i += 2)
-            {
-                if (number % i == 0) return false;
-            }
-            return true;
         }
     }
 }

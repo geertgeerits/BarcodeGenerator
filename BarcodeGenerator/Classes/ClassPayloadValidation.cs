@@ -304,5 +304,162 @@ namespace BarcodeGenerator
 
             return true;
         }
+
+        /// <summary>
+        /// Calculate the gtin check digit (Modulo10) and validate the value against the check digit
+        /// </summary>
+        /// <param name="value">The GTIN value to validate.</param>
+        /// <param name="length">The expected length of the GTIN value.</param>
+        /// <returns>`true` if the GTIN value is valid; otherwise, `false`.</returns>
+        public static bool ValidateValueCheckDigitModulo10(string value, int length)
+        {
+            // Validate input: the value must be a non-empty string containing only digits
+            if (string.IsNullOrWhiteSpace(value) || !value.All(char.IsDigit))
+            {
+                ClassPayloadGS1Validation.cErrorMessage = CodeLang.ErrorGS1NumberOnlyDigits_Text;
+                return false;
+            }
+
+            // Store the original value for later comparison
+            string valueOriginal = value;
+
+            // If the value is less than length digits return false
+            if (value.Length != length)
+            {
+                ClassPayloadGS1Validation.cErrorMessage = CodeLang.ErrorGS1ValueLengthInvalid_Text;
+                return false;
+            }
+
+            // If the value is already length digits, we assume the last digit is the check digit and remove it for calculation
+            else
+            {
+                value = value[..^1];
+            }
+
+            int sum = 0;
+            int weight = 3;
+
+            // Starting from the right, multiply digits by alternating weights of 3 and 1
+            for (int i = value.Length - 1; i >= 0; i--)
+            {
+                sum += (value[i] - '0') * weight;
+                weight = weight == 3 ? 1 : 3;
+            }
+
+            int checkDigit = (10 - (sum % 10)) % 10;
+
+            // If the last digit of the valueOriginal is equal to the calculated check digit, the value is valid
+            if (valueOriginal[^1] != checkDigit.ToString()[0])
+            {
+                ClassPayloadGS1Validation.cErrorMessage = $"{CodeLang.ErrorGS1CheckDigitInvalid_Text}\n{value} + {checkDigit}";
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>3
+        /// Calculate the Modulo 1021 check character pair for a GS1 Global Model Number (GMN / AI 8013)
+        /// </summary>
+        /// <param name="gmnWithCheckDigits">The GMN value including the check digits.</param>
+        /// <returns>The calculated check character pair.</returns>
+        /// <exception cref="ArgumentException"></exception>
+        public static string CalculateCheckCharactersModulo1021(string gmnWithCheckDigits)
+        {
+            if (string.IsNullOrEmpty(gmnWithCheckDigits))
+            {
+                return string.Empty;
+            }
+
+            // GS1 CSET 82 character set for GMN validation - Is a little different from the GS1 CSET 82 character set used
+            // for GS1 Digital Link URI encoding, which is a subset of the full GS1 CSET 82 character set.
+            const string Cset82 = "!\"%&'()*+,-./0123456789:;<=>?ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+
+            // Remove the last two characters (check digits) from the GMN for calculation
+            string gmnWithoutCheckDigits = gmnWithCheckDigits[..^2];
+
+            // Gather prime weights from right to left (starting at 2)
+            int length = gmnWithoutCheckDigits.Length;
+            int[] primes = GetPrimes(length);
+
+            long sum = 0;
+
+            // Compute the weighted sum
+            for (int i = 0; i < length; i++)
+            {
+                char c = gmnWithoutCheckDigits[i];
+                int assignedValue = Cset82.IndexOf(c);
+
+                if (assignedValue == -1)
+                {
+                    //throw new ArgumentException($"Character '{c}' is not valid under GS1 CSET 82 rules.");
+                }
+
+                // Match left-to-right positions to the right-to-left prime weights
+                int weight = primes[length - 1 - i];
+                sum += (long)assignedValue * weight;
+            }
+
+            // Apply MOD 1021
+            int ck = (int)(sum % 1021);
+
+            // Split reference value into two character mapping keys
+            const string Cset32 = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+            int c1 = ck >> 5;
+            int c2 = ck & 31;
+
+            string checkChars = $"{Cset32[c1]}{Cset32[c2]}";
+
+            // If the last two characters of the original value are equal to the calculated check characters, the value is valid
+            if (checkChars != gmnWithCheckDigits[^2..])
+            {
+                ClassPayloadGS1Validation.cErrorMessage = $"{CodeLang.ErrorGS1CheckCharactersInvalid_Text}\n{gmnWithoutCheckDigits} + {checkChars}";
+            }
+
+            // Return the calculated check characters
+            return checkChars;
+        }
+
+        /// <summary>
+        /// Generates the required count of sequential prime numbers starting from 2.
+        /// </summary>
+        /// <param name="count">The number of prime numbers to generate.</param>
+        /// <returns>An array containing the generated prime numbers.</returns>
+        private static int[] GetPrimes(int count)
+        {
+            var primes = new List<int>();
+            int candidate = 2;
+
+            while (primes.Count < count)
+            {
+                if (IsPrime(candidate))
+                {
+                    primes.Add(candidate);
+                }
+                candidate++;
+            }
+
+            return [.. primes];
+        }
+
+        /// <summary>
+        /// Checks if a number is prime. Returns true if the number is prime, false otherwise.
+        /// </summary>
+        /// <param name="number">The number to check for primality.</param>
+        /// <returns>True if the number is prime, false otherwise.</returns>
+        private static bool IsPrime(int number)
+        {
+            if (number < 2) return false;
+            if (number == 2) return true;
+            if (number % 2 == 0) return false;
+
+            int boundary = (int)Math.Floor(Math.Sqrt(number));
+
+            for (int i = 3; i <= boundary; i += 2)
+            {
+                if (number % i == 0) return false;
+            }
+            return true;
+        }
     }
 }
