@@ -348,7 +348,7 @@ namespace BarcodeGenerator
                 }
 
                 // If the GS1 identifier does not have a length of 18 digits, return false
-                if (cValue.Length != 18)
+                if (cValue.Length > 18)
                 {
                     cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 18)}";
                     return false;
@@ -423,7 +423,7 @@ namespace BarcodeGenerator
                 }
 
                 // If the GS1 identifier does not have a length of 13-30 characters, return false
-                if (cValue.Length is > 30)
+                if (cValue.Length > 30)
                 {
                     cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 13, 30)}";
                     return false;
