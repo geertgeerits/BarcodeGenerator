@@ -987,9 +987,15 @@ namespace BarcodeGenerator
             else if ((dataAttribute.StartsWith('3') && dataAttribute.Length == 4)
                 || dataAttribute is "8005" or "3950" or "3951" or "3952" or "3953" or "3954" or "3955" )
             {
+                // Pad the value to nValueLength digits and replace only the value belonging to AI
+                if (value.Length < 6)
+                {
+                    value = FillWithLeadingZeros(editor, ref gs1Identifier, dataAttribute, value, 6);
+                }
+                
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 6)}";
 
-                if (value.Length != 6 || !ValueIsDigit(value))
+                if (value.Length > 6 || !ValueIsDigit(value))
                 {
                     return false;
                 }
