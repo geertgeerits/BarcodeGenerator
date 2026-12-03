@@ -140,6 +140,8 @@ namespace BarcodeGenerator
             // Variables
             string gs1Identifier = editor.Text;
             cErrorMessage = string.Empty;
+            int nValueLength = 0;
+            int nValueLengthMax = 0;
 
             // Check if the key in the GS1 identifier exists in the array of valid keys
             if (!IsKnownGs1AppID(cKey))
@@ -148,52 +150,181 @@ namespace BarcodeGenerator
                 return false;
             }
 
+            // Numeric identification key formats (x 18)
+
+            /* Examples of valid and invalid GS1 identifiers:
+            00:     (00)195201234567891232(02)09520123456788(37)25(10)ABC123 is valid - (02)09520123456789 is invalid
+            01:     (01)09520123456788 is valid - (01)09520123456789 is invalid
+            02:     (00)195201234567891232(02)09520123456788(37)25(10)ABC123 is valid - (02)09520123456789 is invalid
+            255:    (255)0952012345678 is valid - (255)0952012345679 is invalid
+            402:    (402)9520123456788 is valid - (402)09520123456789000 is invalid
+            414:    (414)9520123456788 is valid - (414)9520123456780 is invalid
+            8003:   (8003)9520123456788 is valid - (8003)9520123456789 is invalid
+            8006:   (8006)095201234567881122 is valid - (8006)095201234567891122 is invalid
+            8018:   (8018)195201234567891232 is valid - (8018)195201234567891230 is invalid
+            */
+
+            if (cKey is "00" or "01" or "02" or "253" or "255" or "402" or "410" or "411" or "412" or "413" or "414" or "415" 
+                or "416" or "417" or "8003" or "8006" or "8017" or "8018")
+            {
+                switch (cKey)
+                {
+                    case "410":                 // shipToLoc-code 410 - GLN of ship-to location = 13DIGIT ; exactly 13 digits
+                    case "411":                 // billToLoc-code 411 - GLN of bill-to location = 13DIGIT ; exactly 13 digits
+                    case "412":                 // purchaseFrom-code 412 - GLN of ship-from location = 13DIGIT ; exactly 13 digits
+                    case "413":                 // shipForLoc-code 413 - GLN of ship-for location = 13DIGIT ; exactly 13 digits
+                    case "414":                 // gln-code 414 - Physical / Global Location Number (GLN) = 13DIGIT ; exactly 13 digits
+                    case "415":                 // payTo-code 415 - GLN of invoicing party = 13DIGIT ; exactly 13 digits
+                    case "416":                 // prodServLoc-code 416 - GLN of product / service location = 13DIGIT ; exactly 13 digits
+                    case "417":                 // partyGln-code 417 - Party GLN = 13DIGIT ; exactly 13 digits
+                        nValueLength = 13;
+                        break;
+                    case "253":                 // gdti-code 253 - Global Document Type Identifier (GDTI) = 13DIGIT [1*17XCHAR] ; 13 digits then optional 1 - 17 characters ; from the 82-character subset
+                        nValueLength = 13;
+                        nValueLengthMax = 30;
+                        break;
+                    case "8003":                // grai-code 8003 - Global Returnable Asset Identifier (GRAI) = 13DIGIT [1*16XCHAR] ; 13 digits then optional 1 - 16 characters ; from the 82-character subset
+                        nValueLength = 13;
+                        nValueLengthMax = 29;
+                        break;
+                    case "255":                 // gcn-code 255 - Global Coupon Number (GCN) = 13DIGIT [1*12DIGIT] ; 13 digits then optional 1 - 12 digits
+                        nValueLength = 13;
+                        nValueLengthMax = 25;
+                        break;
+                    case "01":                  // gtin-code 01 - Global Trade Item Number (GTIN) = 14DIGIT ; GTIN-8, GTIN-12 and GTIN-13 SHALL be expressed as 14 digits, with leading zeroes serving as filler digits
+                    case "02":                  // content 02 = 14DIGIT
+                        nValueLength = 14;
+                        break;
+                    case "8006":                // itip-code 8006 - International Ticketing Information Protocol (ITIP) = 14DIGIT 2DIGIT 2DIGIT ; 14 digits then 2 digits then 2 digits
+                        nValueLength = 14;
+                        nValueLengthMax = 18;
+                        break;
+                    case "402":                 // gsin-code 402 - Global Shipment Identification Number (GSIN) = 17DIGIT ; exactly 17 digits
+                        nValueLength = 17;
+                        break;
+                    case "00":                  // sscc-code 00 - Serial Shipping Container Code (SSCC) = 18DIGIT ; exactly 18 digits 
+                    case "8017":                // gsrnp-code 8017 -  GSRN of the Provider = 18DIGIT ; exactly 18 digits
+                    case "8018":                // gsrn-code 8018 - GSRN of the Recipient = 18DIGIT ; exactly 18 digits
+                        nValueLength = 18;
+                        break;
+                }
+
+                // Pad the value to nValueLength digits and replace only the value belonging to AI
+                if (cValue.Length < nValueLength)
+                {
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, nValueLength);
+                }
+
+                // If the value length is greater than the expected length, return false
+                switch (nValueLengthMax)
+                {
+                    case 0:
+                        if (cValue.Length > nValueLength)
+                        {
+                            cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, nValueLength)}";
+                            return false;
+                        }
+                        break;
+                    default:
+                        if (cValue.Length > nValueLengthMax)
+                        {
+                            cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, nValueLength, nValueLengthMax)}";
+                            return false;
+                        }
+                        break;
+                }
+
+                // The value must have a valid check digit - (01)09520123456788 is valid, (01)09520123456789 is invalid
+                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, nValueLength))
+                {
+                    return false;
+                }
+
+                // The rest of the characters of the GS1 identifier must be from the 82-character subset (from character nValueLength to the end)
+                if (cKey is "253" or "8003")
+                {
+                    if (cValue.Length > nValueLength && !ValueIsInCharacterSubset(cValue[nValueLength..], _XCHAR_82CharacterSubset))
+                    {
+                        return false;
+                    }
+                }
+
+                // The rest of the characters of the GS1 identifier must be numeric (from character nValueLength to the end)
+                else if (cKey is "255" or "8006")
+                {
+                    if (cValue.Length > nValueLength && !ValueIsDigit(cValue[nValueLength..]))
+                    {
+                        return false;
+                    }
+                }
+
+                if (cKey == "8003")
+                {
+                    /* Why the confusion about "13 or 14 digits" for AI 8003?
+                    The core asset identity (Company Prefix +Asset Type + Check Digit) technically totals 13 digits of unique payload data.
+                    However, GS1 standard data structures always require a mandatory leading filler zero in the leftmost position when
+                    encoding AI 8003. This zero pads the field to an absolute total of 14 digits, making it structurally consistent
+                    for processing systems and barcode symbologies.
+                    ABNF syntax for GRAI [AI (8003)] corrected to align with GS1 General Specifications,
+                    use of "0" as pad character, not as part of GRAI value */
+                    
+                    int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
+                    int originalLength = cValue.Length;
+                    cValue = $"0{cValue}";
+                    gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
+                    editor.Text = gs1Identifier;
+                }
+
+                if (cKey == "8006" && cValue.Length < nValueLengthMax)
+                {
+                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, nValueLengthMax)}";
+                    return false;
+                }
+            }
+
+            // Character identification key formats (x )
+
+            if (cKey is "10" or "21" or "22" or "254" or "8020" or "235" or "401" or "8004")
+            {
+                switch (cKey)
+                {
+                    case "10":                  // lot-code 10 - Batch/Lot identifier = 1*20XCHAR ; 1-20 characters from 82-character subset
+                    case "21":                  // ser-code 21 - GTIN Serial Number = 1*20XCHAR ; 1-20 characters from 82-character subset
+                    case "22":                  // cpv-code 22 - Consumer Product Variant (CPV) = 1*20XCHAR ; 1-20 characters from 82-character subset
+                    case "254":                 // glnx-code 254 - GLN extension = 1*20XCHAR ; 1-20 characters from 82-character subset
+                        nValueLength = 1;
+                        nValueLengthMax = 20;
+                        break;
+                    case "8020":                // refno-code 8020 - Payment Reference Number = 1*25XCHAR ; 1-25 characters from 82-character subset
+                        nValueLength = 1;
+                        nValueLengthMax = 25;
+                        break;
+                    case "235":                 // tpx-code 235 - third-party controlled serialised extension to GTIN = 1*28XCHAR ; 1-28 characters from 82-character subset
+                        nValueLength = 1;
+                        nValueLengthMax = 28;
+                        break;
+                    case "401":                 // ginc-code 401 - Global Identification Number for Consignment (GINC) = 1*30XCHAR ; 1 - 30 characters from the 82-character subset
+                    case "8004":                // giai-code 8004 - Global Individual Asset Identifier (GIAI) = 1*30XCHAR  ; 1-30 characters from 82-character subset
+                        nValueLength = 1;
+                        nValueLengthMax = 30;
+                        break;
+                }
+
+                // If the GS1 identifier does not have a length of nValueLength-nValueLengthMax characters, return false
+                if (cValue.Length < nValueLength || cValue.Length > nValueLengthMax)
+                {
+                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, nValueLength, nValueLengthMax)}";
+                    return false;
+                }
+
+                // The characters of the GS1 identifier must be from the 82-character subset
+                else if (!ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
+                {
+                    return false;
+                }
+            }
+
             // Primary identification key formats (x 16)
-
-            // gtin-code 01 - Global Trade Item Number (GTIN) = 14DIGIT ; GTIN-8, GTIN-12 and GTIN-13 SHALL be expressed as 14 digits, with leading zeroes serving as filler digits
-            if (cKey == "01")
-            {
-                // Pad the GTIN to 14 digits and replace only the value belonging to AI 01.
-                if (cValue.Length < 14)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 14);
-                }
-
-                if (cValue.Length > 14)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 14)}";
-                    return false;
-                }
-
-                // The GTIN must have a valid check digit - (01)09520123456788 is valid, (01)09520123456789 is invalid
-                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, 14))
-                {
-                    return false;
-                }
-            }
-
-            // itip-code 8006 - International Ticketing Information Protocol (ITIP) = 14DIGIT 2DIGIT 2DIGIT ; 14 digits then 2 digits then 2 digits
-            else if (cKey == "8006")
-            {
-                // If the GS1 identifier length is less than 18 characters, add zeroes to the left to make it 18 characters
-                // and replace the original value with the new value in the editor
-                if (cValue.Length < 18)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 18);
-                }
-
-                if (cValue.Length > 18)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 18)}";
-                    return false;
-                }
-
-                // The ITIP must have a valid check digit - (8006)095201234567881122 is valid, (8006)095201234567891122 is invalid
-                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue[..14], 14))
-                {
-                    return false;
-                }
-            }
 
             // gmn-code 8013 - Global Model Number (GMN) = 4DIGIT 1*21XCHAR ; 4 digits 1-21 characters from 82-character subset
             else if (cKey == "8013")
@@ -245,363 +376,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // gln-code 414 - Physical / Global Location Number (GLN) = 13DIGIT ; exactly 13 digits
-            else if (cKey == "414")
-            {
-                // If the GS1 identifier length is less than 13 characters, add zeroes to the left to make it 13 characters
-                // and replace the original value with the new value in the editor
-                if (cValue.Length < 13)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
-                }
-
-                if (cValue.Length > 13)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 13)}";
-                    return false;
-                }
-
-                // The GLN must have a valid check digit - (414)9520123456788 is valid, (414)9520123456780 is invalid
-                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, 13))
-                {
-                    return false;
-                }
-            }
-
-            // payTo-code 415 - GLN of invoicing party = 13DIGIT ; exactly 13 digits
-            else if (cKey == "415")
-            {
-                // If the GS1 identifier length is less than 13 characters, add zeroes to the left to make it 13 characters
-                if (cValue.Length < 13)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
-                }
-
-                // If the GS1 identifier does not have a length of 13 characters, return false
-                if (cValue.Length > 13)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 13)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be numeric
-                else if (!ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // partyGln-code 417 - Party GLN = 13DIGIT ; exactly 13 digits
-            else if (cKey == "417")
-            {
-                // If the GS1 identifier length is less than 13 characters, add zeroes to the left to make it 13 characters
-                if (cValue.Length < 13)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
-                }
-
-                // If the GS1 identifier does not have a length of 13 characters, return false
-                if (cValue.Length > 13)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 13)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be numeric
-                else if (!ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // gsrnp-code 8017 -  GSRN of the Provider = 18DIGIT ; exactly 18 digits
-            else if (cKey == "8017")
-            {
-                // If the GS1 identifier length is less than 18 characters, add zeroes to the left to make it 18 characters
-                if (cValue.Length < 18)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 18);
-                }
-
-                // If the GS1 identifier does not have a length of 18 characters, return false
-                if (cValue.Length > 18)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 18)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be numeric
-                else if (!ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // gsrn-code 8018 - GSRN of the Recipient = 18DIGIT ; exactly 18 digits
-            else if (cKey == "8018")
-            {
-                // If the GS1 identifier length is less than 18 characters, add zeroes to the left to make it 18 characters
-                // and replace the original value with the new value in the editor
-                if (cValue.Length < 18)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 18);
-                }
-
-                // If the GS1 identifier does not have a length of 18 digits, return false
-                if (cValue.Length > 18)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 18)}";
-                    return false;
-                }
-
-                // The GSRN must have a valid check digit  - (8018)195201234567891232 is valid, (8018)195201234567891230 is invalid
-                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, 18))
-                {
-                    return false;
-                }
-            }
-
-            // gcn-code 255 - Global Coupon Number (GCN) = 13DIGIT [1*12DIGIT] ; 13 digits then optional 1 - 12 digits
-            else if (cKey == "255")
-            {
-                // If the GCN identifier length is less than 13 digits, add zeroes to the left to make it 13 digits
-                // and replace the original value with the new value in the editor
-                if (cValue.Length < 13)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
-                }
-
-                // If the GS1 identifier does not have a length of 13-25 digits, return false
-                if (cValue.Length > 25)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 13, 25)}";
-                    return false;
-                }
-
-                // The GCN must have a valid check digit - (255)0952012345678 is valid, (255)0952012345679 is invalid
-                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue[..13], 13))
-                {
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be numeric
-                else if (!ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // sscc-code 00 - Serial Shipping Container Code (SSCC) = 18DIGIT ; exactly 18 digits 
-            else if (cKey == "00")
-            {
-                // If the GS1 identifier length is less than 18 characters, add zeroes to the left to make it 18 characters
-                // and replace the original value with the new value in the editor
-                if (cValue.Length < 18)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 18);
-                }
-
-                if (cValue.Length > 18)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 18)}";
-                    return false;
-                }
-
-                // The GTIN must have a valid check digit - (00)195201234567891232 is valid, (00)195201234567891230 is invalid
-                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, 18))
-                {
-                    return false;
-                }
-            }
-
-            // gdti-code 253 - Global Document Type Identifier (GDTI) = 13DIGIT [1*17XCHAR] ; 13 digits then optional 1 - 17 characters ; from the 82-character subset
-            else if (cKey == "253")
-            {
-                if (cValue.Length < 13)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
-                }
-
-                // If the GS1 identifier does not have a length of 13-30 characters, return false
-                if (cValue.Length > 30)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 13, 30)}";
-                    return false;
-                }
-
-                // The first 13characters of the GS1 identifier must be numeric
-                else if (!ValueIsDigit(cValue[..13]))
-                {
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be from the 82-character subset (from character 14 to the end)
-                else if (cValue.Length > 13)
-                {
-                    if (!ValueIsInCharacterSubset(cValue[13..], _XCHAR_82CharacterSubset))
-                    {
-                        return false;
-                    }
-                }
-            }
-
-            // ginc-code 401 - Global Identification Number for Consignment (GINC) = 1*30XCHAR ; 1 - 30 characters from the 82-character subset
-            else if (cKey == "401")
-            {
-                // If the GS1 identifier does not have a length of 1-30 characters, return false
-                if (cValue.Length is < 1 or > 30)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 30)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be from the 82-character subset
-                else if (!ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
-                {
-                    return false;
-                }
-            }
-
-            // gsin-code 402 - Global Shipment Identification Number (GSIN) = 17DIGIT ; exactly 17 digits
-            else if (cKey == "402")
-            {
-                // If the GS1 identifier length is less than 14 characters, add zeroes to the left to make it 14 characters
-                // and replace the original value with the new value in the editor
-                if (cValue.Length < 17)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 17);
-                }
-
-                // If the GS1 identifier does not have a length of 17 digits, return false
-                if (cValue.Length > 17)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 17)}";
-                    return false;
-                }
-
-                // The GSIN must have a valid check digit - (402)9520123456788 is valid, (402)09520123456789000 is invalid
-                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, 17))
-                {
-                    return false;
-                }
-            }
-
-            /* Why the confusion about "13 or 14 digits" for AI 8003?
-            The core asset identity (Company Prefix +Asset Type + Check Digit) technically totals 13 digits of unique payload data.
-            However, GS1 standard data structures always require a mandatory leading filler zero in the leftmost position when
-            encoding AI 8003. This zero pads the field to an absolute total of 14 digits, making it structurally consistent
-            for processing systems and barcode symbologies. */
-
-            // grai-code 8003 - Global Returnable Asset Identifier (GRAI) = 13DIGIT [1*16XCHAR] ; 13 digits then optional 1 - 16 characters ; from the 82-character subset of ISO / IEC 646
-            else if (cKey == "8003")
-            {
-                // If the GS1 identifier length is less than 13 digits, add zeroes to the left to make it 13 digits
-                // and replace the original value with the new value in the editor
-                if (cValue.Length < 13)
-                {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 13);
-                }
-
-                // If the GS1 identifier does not have a length of 13-29 characters, return false
-                if (cValue.Length > 29)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 13, 29)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be from the 82-character subset (from character 14 to the end)
-                else if (cValue.Length > 13)
-                {
-                    if (!ValueIsInCharacterSubset(cValue[13..], _XCHAR_82CharacterSubset))
-                    {
-                        return false;
-                    }
-                }
-
-                // The GRAI must have a valid check digit - (8003)9520123456788 is valid, (8003)9520123456789 is invalid
-                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue[..13], 13))
-                {
-                    return false;
-                }
-
-                // ABNF syntax for GRAI [AI (8003)] corrected to align with GS1 General Specifications,
-                // use of "0" as pad character, not as part of GRAI value
-                int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
-                int originalLength = cValue.Length;
-                cValue = $"0{cValue}";
-                gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
-                editor.Text = gs1Identifier;
-            }
-
-            // giai-code 8004 - Global Individual Asset Identifier (GIAI) = 1*30XCHAR  ; 1-30 characters from 82-character subset
-            else if (cKey == "8004")
-            {
-                // If the GS1 identifier does not have a length of 1-30 characters, return false
-                if (cValue.Length is < 1 or > 30)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 30)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be from the 82-character subset
-                if (!ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
-                {
-                    return false;
-                }
-            }
-
             // Key qualifier formats ( x 9)
-
-            // cpv-code 22 - Consumer Product Variant (CPV) = 1*20XCHAR ; 1-20 characters from 82-character subset
-            else if (cKey == "22")
-            {
-                // If the GS1 identifier does not have a length of 1-20 characters, return false
-                if (cValue.Length is < 1 or > 20)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 20)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be from the 82-character subset
-                if (!ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
-                {
-                    return false;
-                }
-            }
-
-            // lot-code 10 - Batch/Lot identifier = 1*20XCHAR ; 1-20 characters from 82-character subset
-            else if (cKey == "10")
-            {
-                // If the GS1 identifier does not have a length of 1-20 characters, return false
-                if (cValue.Length is < 1 or > 20)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 20)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be from the 82-character subset
-                if (!ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
-                {
-                    return false;
-                }
-            }
-
-            // ser-code 21 - GTIN Serial Number = 1*20XCHAR ; 1-20 characters from 82-character subset
-            else if (cKey == "21")
-            {
-                // If the GS1 identifier does not have a length of 1-20 characters, return false
-                if (cValue.Length is < 1 or > 20)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 20)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be from the 82-character subset
-                if (!ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
-                {
-                    return false;
-                }
-            }
 
             // cpsn-code 8011 - CPID Serial Number = 1*12DIGIT ; 1-12 digits
             else if (cKey == "8011")
@@ -620,40 +395,6 @@ namespace BarcodeGenerator
                 }
             }
 
-            // glnx-code 254 - GLN extension = 1*20XCHAR ; 1-20 characters from 82-character subset
-            else if (cKey == "254")
-            {
-                // If the GS1 identifier does not have a length of 1-20 characters, return false
-                if (cValue.Length is < 1 or > 20)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 20)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be from the 82-character subset
-                if (!ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
-                {
-                    return false;
-                }
-            }
-
-            // refno-code 8020 - Payment Reference Number = 1*25XCHAR ; 1-25 characters from 82-character subset
-            else if (cKey == "8020")
-            {
-                // If the GS1 identifier does not have a length of 1-25 characters, return false
-                if (cValue.Length is < 1 or > 25)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 25)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be from the 82-character subset
-                if (!ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
-                {
-                    return false;
-                }
-            }
-
             // srin-code 8019 - Service Relation Instance Number = 1*10DIGIT ; 1-10 digits
             else if (cKey == "8019")
             {
@@ -666,23 +407,6 @@ namespace BarcodeGenerator
 
                 // The characters of the GS1 identifier must be numeric
                 if (!ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // tpx-code 235 - third-party controlled serialised extension to GTIN = 1*28XCHAR ; 1-28 characters from 82-character subset
-            else if (cKey == "235")
-            {
-                // If the GS1 identifier does not have a length of 1-28 characters, return false
-                if (cValue.Length is < 1 or > 28)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 28)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be from the 82-character subset
-                if (!ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
                 {
                     return false;
                 }
@@ -1098,49 +822,11 @@ namespace BarcodeGenerator
             }
 
             // 13 DIGIT
-            else if (dataAttribute is "410" or "411" or "412" or "413" or "416")
-            {
-                if (value.Length < 13)
-                {
-                    value = FillWithLeadingZeros(editor, ref gs1Identifier, dataAttribute, value, 13);
-                }
-
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 13)}";
-
-                if (value.Length > 13 || !ValueIsDigit(value))
-                {
-                    return false;
-                }
-            }
-
-            // 13 DIGIT
             else if (dataAttribute is "7001")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 13)}";
 
                 if (value.Length != 13 || !ValueIsDigit(value))
-                {
-                    return false;
-                }
-            }
-
-            // 14 DIGIT
-            else if (dataAttribute is "02")
-            {
-                // Pad the 02 to 14 digits and replace only the value belonging to AI 02.
-                if (value.Length < 14)
-                {
-                    value = FillWithLeadingZeros(editor, ref gs1Identifier, dataAttribute, value, 14);
-                }
-
-                if (value.Length > 14)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 14)}";
-                    return false;
-                }
-
-                // The 02 must have a valid check digit - (00)195201234567891232(02)09520123456788(37)25(10)ABC123 is valid, (02)09520123456789 is invalid
-                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(value, 14))
                 {
                     return false;
                 }
