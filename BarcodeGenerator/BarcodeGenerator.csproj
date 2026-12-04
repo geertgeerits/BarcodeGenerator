@@ -122,12 +122,12 @@
         <PackageReference Include="QRCoder" Version="1.9.0" />
         <PackageReference Include="SkiaSharp" Version="4.159.0" />
         <PackageReference Include="SkiaSharp.QrCode" Version="1.2.0" />
-		<PackageReference Include="FeatherQR.GS1" Version="2.0.0-preview.9" />
+		<PackageReference Include="FeatherQR.GS1" Version="2.0.0-rc.1" />
 		<PackageReference Include="ZXing.Net.Maui" Version="0.10.4" />
 		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.10.4" />
 		<PackageReference Include="BarcodeScanning.Native.Maui" Version="3.1.0" />
 		<PackageReference Include="Sentry.Maui" Version="7.1.0" />
-		<!--<PackageReference Include="ZXingCpp" Version="0.5.3" />-->
+		<!--<PackageReference Include="ZXingCpp" Version="0.5.5" />-->
 		<!--<PackageReference Include="Solidsoft.Reply.Gs1DigitalLinkLib" Version="1.1.6" />-->
 		<!--<PackageReference Include="TagDataTranslation" Version="4.0.0" />-->
 
@@ -304,11 +304,11 @@
 
 	<!--<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
 	   --><!--Remove the native DLL from publish if it conflicts--><!-- 
-	  <None Remove="$(UserProfile)\.nuget\packages\ZXingCpp\0.5.3\runtimes\win-x64\native\ZXing.dll" />
+	  <None Remove="$(UserProfile)\.nuget\packages\ZXingCpp\0.5.5\runtimes\win-x64\native\ZXing.dll" />
 	</ItemGroup>-->
 
 	<!--Error (active)	NETSDK1152	Found multiple publish output files with the same relative path:
-	C:\nuget\zxing.net\0.16.11\lib\net9.0\zxing.dll, C:\nuget\zxingcpp\0.5.3\runtimes\win-x64\native\ZXing.dll.-->
+	C:\nuget\zxing.net\0.16.11\lib\net9.0\zxing.dll, C:\nuget\zxingcpp\0.5.5\runtimes\win-x64\native\ZXing.dll.-->
 	<!-- Exclude native runtime/native assets from the transitive ZXingCpp package when building Windows.
        This prevents the native ZXing.dll (runtimes\win-x64\native\ZXing.dll) from colliding with the managed
        zxing.dll provided by zxing.net in the publish output. -->
@@ -339,7 +339,7 @@
 	
 	<!--<ItemGroup>
 		<Reference Include="ZXingCpp">
-			<HintPath>..\..\..\..\nuget\ZXingCpp\0.5.3\lib\net5.0\ZXingCpp.dll</HintPath>
+			<HintPath>..\..\..\..\nuget\ZXingCpp\0.5.5\lib\net5.0\ZXingCpp.dll</HintPath>
 		</Reference>
 	</ItemGroup>-->
 

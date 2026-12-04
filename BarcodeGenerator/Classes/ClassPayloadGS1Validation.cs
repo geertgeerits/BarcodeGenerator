@@ -150,7 +150,7 @@ namespace BarcodeGenerator
                 return false;
             }
 
-            // Numeric identification formats with check digit modulo 10 (x 18)
+            // Numeric identification formats with check digit modulo 10 (18 AIs)
             /* Examples of valid and invalid GS1 identifiers:
             00:     (00)195201234567891232(02)09520123456788(37)25(10)ABC123 is valid - (02)09520123456789 is invalid
             01:     (01)09520123456788 is valid - (01)09520123456789 is invalid
@@ -160,6 +160,7 @@ namespace BarcodeGenerator
             414:    (414)9520123456788 is valid - (414)9520123456780 is invalid
             8003:   (8003)9520123456788 is valid - (8003)9520123456789 is invalid
             8006:   (8006)095201234567881122 is valid - (8006)095201234567891122 is invalid
+            8007:   (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid - (415)0000000000123(8020)ABC(8007)DE75512108001245126195 is invalid
             8018:   (8018)195201234567891232 is valid - (8018)195201234567891230 is invalid
             */
 
@@ -281,7 +282,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // Character identification formats (x 76)
+            // Character identification formats (76 AIs)
             else if (cKey is "10" or "21" or "22" or "235" or "240" or "241" or "243" or "250" or "251" or "254"
                 or "400" or "401" or "403" or "420" or "427" or "4300" or "4301" or "4302" or "4303" or "4304" or "4305" or "4306"
                 or "4308" or "4310" or "4311" or "4312" or "4313" or "4314" or "4315" or "4316" or "4318" or "4319" or "4320"
@@ -430,7 +431,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // Primary identification key formats (x 16 -> 2)
+            // Primary identification key formats (x 16 -> 2 AIs)
 
             // gmn-code 8013 - Global Model Number (GMN) = 4DIGIT 1*21XCHAR ; 4 digits 1-21 characters from 82-character subset
             else if (cKey == "8013")
@@ -569,7 +570,7 @@ namespace BarcodeGenerator
 
             // Boolean
 
-            // BOOLEAN
+            // BOOLEAN - 1 * 1 DIGIT - 0 / 1 - 0 = false, 1 = true
             if (dataAttribute is "4321" or "4322" or "4323")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 1)}  -> 0 / 1";
@@ -582,27 +583,33 @@ namespace BarcodeGenerator
 
             // Characters
 
-            // 1 * 34 XCHAR - IBAN (International Bank Account Number)
+            // 1 * 34 XCHAR - IBAN (International Bank Account Number) - (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid, DE75512108001245126195 is invalid
+            // https://ref.gs1.org/standards/genspecs/ - If element string then mandatory associated element string 8020 and 415 
             else if (dataAttribute is "8007")
             {
                 if (value.Length is < 1 or > 34 || !ValueIsInCharacterSubset(value, _IBAN_CharacterSet) || !ClassPayloadValidation.IsValidIban(null!, value))
                 {
-                    bool bResult = await Application.Current!.Windows[0].Page!.DisplayAlertAsync(CodeLang.ErrorTitle_Text, $"{CodeLang.ErrorIbanInvalid_Text}\n\n{CodeLang.ErrorIbanInvalidKeep_Text}", CodeLang.Yes_Text, CodeLang.No_Text);
+                    //bool bResult = await Application.Current!.Windows[0].Page!.DisplayAlertAsync(
+                    //    CodeLang.ErrorTitle_Text,
+                    //    $"{CodeLang.ErrorIbanInvalid_Text}\n\n{CodeLang.ErrorIbanInvalidKeep_Text}",
+                    //    CodeLang.Yes_Text, CodeLang.No_Text);
 
-                    if (bResult)
-                    {
-                        cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 34)}";
+                    //if (bResult)
+                    //{
+                    //    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 34)}";
 
-                        if (value.Length is < 1 or > 34 || !ValueIsInCharacterSubset(value, _XCHAR_82CharacterSubset))
-                        {
-                            return false;
-                        }
-                    }
+                    //    if (value.Length is < 1 or > 34 || !ValueIsInCharacterSubset(value, _XCHAR_82CharacterSubset))
+                    //    {
+                    //        return false;
+                    //    }
+                    //}
+
+                    //else
+                    //{
+                    //    return false;
+                    //}
                     
-                    else
-                    {
-                        return false;
-                    }
+                    return false;
                 }
             }
 
