@@ -285,12 +285,6 @@ namespace BarcodeGenerator
                     cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, nValueLengthMax)}";
                     return false;
                 }
-
-                // Check if the GS1 application ID has an associated application ID in the GS1 identifier
-                if (!HasAssociatedApplicationIdentifier(listAssociatedAppId, gs1Identifier))
-                {
-                    return false;
-                }
             }
 
             // Character identification formats (76 AIs)
@@ -440,12 +434,6 @@ namespace BarcodeGenerator
                 {
                     return false;
                 }
-
-                // Check if the GS1 application ID has an associated application ID in the GS1 identifier
-                if (!HasAssociatedApplicationIdentifier(listAssociatedAppId, gs1Identifier))
-                {
-                    return false;
-                }
             }
 
             // Primary identification key formats (x 16 -> 2 AIs)
@@ -562,38 +550,16 @@ namespace BarcodeGenerator
                 }
             }
 
-            // Validate the GS1 identifier using the ValidateDataAttributeAsync method, which checks the overall structure and format of the GS1 identifier
-            if (!await ValidateDataAttributeAsync(editor, cKey, cValue))
-            {
-                return false;
-            }
-
-            return true;
-        }
-
-        /// <summary>
-        /// Validation method for GS1 identifier data attributes
-        /// </summary>
-        /// <param name="dataAttribute"></param>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        private static async Task<bool> ValidateDataAttributeAsync(Editor editor, string dataAttribute, string value)
-        {
-            // Variables
-            string gs1Identifier = editor.Text;
-            cErrorMessage = CodeLang.ErrorGS1ValueLengthInvalid_Text;
-            List<string> listAssociatedAppId = [];
-
-            Debug.WriteLine($"Validating data attribute: {dataAttribute} - Value: {value}");
-
+            // Data attributes
+            
             // Boolean
 
             // BOOLEAN - 1 * 1 DIGIT - 0 / 1 - 0 = false, 1 = true
-            if (dataAttribute is "4321" or "4322" or "4323")
+            else if (cKey is "4321" or "4322" or "4323")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 1)}  -> 0 / 1";
 
-                if (value.Length != 1 || value != "0" || value != "1" || !ValueIsDigit(value))
+                if (cValue.Length != 1 || cValue != "0" || cValue != "1" || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
@@ -603,14 +569,14 @@ namespace BarcodeGenerator
 
             // 1 * 34 XCHAR - IBAN (International Bank Account Number) - (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid - DE75512108001245126195 is invalid
             // https://ref.gs1.org/standards/genspecs/ - If element string then mandatory associated element string 8020 and 415 
-            else if (dataAttribute is "8007")
+            else if (cKey is "8007")
             {
-                if (value.Length is < 1 or > 34 || !ValueIsInCharacterSubset(value, _IBAN_CharacterSet))
+                if (cValue.Length is < 1 or > 34 || !ValueIsInCharacterSubset(cValue, _IBAN_CharacterSet))
                 {
                     return false;
                 }
 
-                if (!ClassPayloadValidation.IsValidIban(null!, value))
+                if (!ClassPayloadValidation.IsValidIban(null!, cValue))
                 {
                     cErrorMessage = $"{CodeLang.ErrorIbanInvalid_Text}";
                     return false;
@@ -622,33 +588,33 @@ namespace BarcodeGenerator
             }
 
             // 1 * 90 ZCHAR
-            else if (dataAttribute is "8030")
+            else if (cKey is "8030")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 90)}";
 
-                if (value.Length is < 1 or > 90 || !ValueIsInCharacterSubset(value, _ZCHAR_64CharacterSubset))
+                if (cValue.Length is < 1 or > 90 || !ValueIsInCharacterSubset(cValue, _ZCHAR_64CharacterSubset))
                 {
                     return false;
                 }
             }
 
             // 2 XCHAR
-            else if (dataAttribute is "4307" or "4317")
+            else if (cKey is "4307" or "4317")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthCharacters_Text, 2)}";
 
-                if (value.Length != 2 || !ValueIsInCharacterSubset(value, _XCHAR_82CharacterSubset))
+                if (cValue.Length != 2 || !ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
                 {
                     return false;
                 }
             }
 
             // 2 XCHAR 1 * 28 XCHAR
-            else if (dataAttribute is "7230" or "7231" or "7232" or "7233" or "7234" or "7235" or "7236" or "7237" or "7238" or "7239")
+            else if (cKey is "7230" or "7231" or "7232" or "7233" or "7234" or "7235" or "7236" or "7237" or "7238" or "7239")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 3, 30)}";
 
-                if (value.Length is < 3 or > 30 || !ValueIsInCharacterSubset(value, _XCHAR_82CharacterSubset))
+                if (cValue.Length is < 3 or > 30 || !ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
                 {
                     return false;
                 }
@@ -657,139 +623,139 @@ namespace BarcodeGenerator
             // Digits
 
             // 1 * 4 DIGIT
-            else if (dataAttribute is "7004")
+            else if (cKey is "7004")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 1, 4)}";
 
-                if (value.Length is < 1 or > 4 || !ValueIsDigit(value))
+                if (cValue.Length is < 1 or > 4 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 1 * 6 DIGIT
-            else if (dataAttribute is "242")
+            else if (cKey is "242")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 1, 6)}";
 
-                if (value.Length is < 1 or > 6 || !ValueIsDigit(value))
+                if (cValue.Length is < 1 or > 6 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 1 * 8 DIGIT
-            else if (dataAttribute is "30" or "37")
+            else if (cKey is "30" or "37")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 1, 8)}";
 
-                if (value.Length is < 1 or > 8 || !ValueIsDigit(value))
+                if (cValue.Length is < 1 or > 8 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 1 * 15 DIGIT
-            else if (dataAttribute is "3900" or "3901" or "3902" or "3903" or "3904" or "3905" or "3906" or "3907" or "3908" or "3909"
+            else if (cKey is "3900" or "3901" or "3902" or "3903" or "3904" or "3905" or "3906" or "3907" or "3908" or "3909"
                 or "3920" or "3921" or "3922" or "3923" or "3924" or "3925" or "3926" or "3927" or "3928" or "3929")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 1, 15)}";
 
-                if (value.Length is < 1 or > 15 || !ValueIsDigit(value))
+                if (cValue.Length is < 1 or > 15 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 1 DIGIT
-            else if (dataAttribute is "7252")
+            else if (cKey is "7252")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 1)}";
 
-                if (value.Length != 1 || !ValueIsDigit(value))
+                if (cValue.Length != 1 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 1 DIGIT "/" 1 DIGIT
-            else if (dataAttribute is "7258")
+            else if (cKey is "7258")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 3)}  -> 0/0";
 
-                if (value.Length != 3 || !ValueIsDigit(value[..1]) || value[1] != '/' || !ValueIsDigit(value[2..]))
+                if (cValue.Length != 3 || !ValueIsDigit(cValue[..1]) || cValue[1] != '/' || !ValueIsDigit(cValue[2..]))
                 {
                     return false;
                 }
             }
 
             // 2 DIGIT
-            else if (dataAttribute is "20" or "7241")
+            else if (cKey is "20" or "7241")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 2)}";
 
-                if (value.Length != 2 || !ValueIsDigit(value))
+                if (cValue.Length != 2 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 3 DIGIT
-            else if (dataAttribute is "422" or "424" or "426")
+            else if (cKey is "422" or "424" or "426")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 3)}";
 
-                if (value.Length != 3 || !ValueIsDigit(value))
+                if (cValue.Length != 3 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 3 DIGIT 1 * 12 DIGIT
-            else if (dataAttribute is "423" or "425")
+            else if (cKey is "423" or "425")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, 15)}";
 
-                if (value.Length is < 4 or > 15 || !ValueIsDigit(value))
+                if (cValue.Length is < 4 or > 15 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 3 DIGIT 1 * 15 DIGIT - ISO currency code
-            else if (dataAttribute is "3910" or "3911" or "3912" or "3913" or "3914" or "3915" or "3916" or "3917" or "3918" or "3919"
+            else if (cKey is "3910" or "3911" or "3912" or "3913" or "3914" or "3915" or "3916" or "3917" or "3918" or "3919"
                 or "3930" or "3931" or "3932" or "3933" or "3934" or "3935" or "3936" or "3937" or "3938" or "3939")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, 18)}";
 
-                if (value.Length is < 4 or > 18 || !ValueIsDigit(value) || !IsKnownISOCurrencyCode(value[..3]))
+                if (cValue.Length is < 4 or > 18 || !ValueIsDigit(cValue) || !IsKnownISOCurrencyCode(cValue[..3]))
                 {
                     return false;
                 }
             }
 
             // 4 DIGIT
-            else if (dataAttribute is "3940" or "3941" or "3942" or "3943" or "8111")
+            else if (cKey is "3940" or "3941" or "3942" or "3943" or "8111")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 4)}";
 
-                if (value.Length != 4 || !ValueIsDigit(value))
+                if (cValue.Length != 4 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 6 DIGIT ["-"]
-            else if (dataAttribute is "4330" or "4331" or "4332" or "4333")
+            else if (cKey is "4330" or "4331" or "4332" or "4333")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 6, 7)}  -> 000000 / 000000-";
 
-                if (value.Length is < 6 or > 7 || !ValueIsDigit(value[..6]))
+                if (cValue.Length is < 6 or > 7 || !ValueIsDigit(cValue[..6]))
                 {
                     return false;
                 }
 
-                if (value.Length == 7 && !value.EndsWith('-'))
+                if (cValue.Length == 7 && !cValue.EndsWith('-'))
                 {
                     cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 7)}  -> 000000-";
                     return false;
@@ -797,59 +763,59 @@ namespace BarcodeGenerator
             }
 
             // 13 DIGIT
-            else if (dataAttribute is "7001")
+            else if (cKey is "7001")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 13)}";
 
-                if (value.Length != 13 || !ValueIsDigit(value))
+                if (cValue.Length != 13 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 14 DIGIT
-            else if (dataAttribute is "8001")
+            else if (cKey is "8001")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 14)}";
 
-                if (value.Length != 14 || !ValueIsDigit(value))
+                if (cValue.Length != 14 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 14 DIGIT 2 DIGIT 2 DIGIT
-            else if (dataAttribute is "8026")
+            else if (cKey is "8026")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 18)}";
 
-                if (value.Length != 18 || !ValueIsDigit(value))
+                if (cValue.Length != 18 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 15 DIGIT
-            else if (dataAttribute is "8040" or "8041")
+            else if (cKey is "8040" or "8041")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 15)}";
 
-                if (value.Length != 15 || !ValueIsDigit(value))
+                if (cValue.Length != 15 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 18 DIGIT [1 * 2 DIGIT]
-            else if (dataAttribute is "8043")
+            else if (cKey is "8043")
             {
-                switch (value.Length)
+                switch (cValue.Length)
                 {
-                    case 18 when ValueIsDigit(value):
+                    case 18 when ValueIsDigit(cValue):
                         break;
-                    case 19 when ValueIsDigit(value):
+                    case 19 when ValueIsDigit(cValue):
                         break;
-                    case 20 when ValueIsDigit(value):
+                    case 20 when ValueIsDigit(cValue):
                         break;
                     default:
                         cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 18, 20)}";
@@ -858,22 +824,22 @@ namespace BarcodeGenerator
             }
 
             // 20 DIGIT
-            else if (dataAttribute is "4309")
+            else if (cKey is "4309")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 20)}";
 
-                if (value.Length != 20 || !ValueIsDigit(value))
+                if (cValue.Length != 20 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
             }
 
             // 32 DIGIT
-            else if (dataAttribute is "8042")
+            else if (cKey is "8042")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 32)}";
 
-                if (value.Length != 32 || !ValueIsDigit(value))
+                if (cValue.Length != 32 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
@@ -882,22 +848,22 @@ namespace BarcodeGenerator
             // Mixed/others: digits and characters
 
             // 3 DIGIT 1 * 9 XCHAR - ISO country code
-            else if (dataAttribute is "421")
+            else if (cKey is "421")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 4, 12)}";
 
-                if (value.Length is < 4 or > 12 || !ValueIsDigit(value[..3]) || !IsKnownISOCountryCode(value[..3]))
+                if (cValue.Length is < 4 or > 12 || !ValueIsDigit(cValue[..3]) || !IsKnownISOCountryCode(cValue[..3]))
                 {
                     return false;
                 }
             }
 
             // 3 DIGIT 1 * 27 XCHAR - ISO country code
-            else if (dataAttribute is "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
+            else if (cKey is "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 4, 30)}";
 
-                if (value.Length is < 4 or > 30 || !ValueIsDigit(value[..3]) || !IsKnownISOCountryCode(value[..3]))
+                if (cValue.Length is < 4 or > 30 || !ValueIsDigit(cValue[..3]) || !IsKnownISOCountryCode(cValue[..3]))
                 {
                     return false;
                 }
@@ -906,24 +872,24 @@ namespace BarcodeGenerator
             // Dates / times (x 16)
 
             // 6 DIGIT (date YYMMDD)
-            else if (dataAttribute is "11" or "12" or "13" or "15" or "16" or "17" or "4326" or "7006")
+            else if (cKey is "11" or "12" or "13" or "15" or "16" or "17" or "4326" or "7006")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 6)}";
 
-                if (value.Length != 6 || !ValueIsDigit(value) || !IsDate(value, "yyMMdd"))
+                if (cValue.Length != 6 || !ValueIsDigit(cValue) || !IsDate(cValue, "yyMMdd"))
                 {
                     return false;
                 }
             }
 
             // 6 DIGIT [4 DIGIT] (date/time YYMMDD[hhmm])
-            else if (dataAttribute is "7011")
+            else if (cKey is "7011")
             {
-                switch (value.Length)
+                switch (cValue.Length)
                 {
-                    case 6 when ValueIsDigit(value) && IsDate(value, "yyMMdd"):
+                    case 6 when ValueIsDigit(cValue) && IsDate(cValue, "yyMMdd"):
                         break;
-                    case 10 when ValueIsDigit(value) && IsDate(value[..6], "yyMMdd") && IsTime(value.Substring(6, 4), "HHmm"):
+                    case 10 when ValueIsDigit(cValue) && IsDate(cValue[..6], "yyMMdd") && IsTime(cValue.Substring(6, 4), "HHmm"):
                         break;
                     default:
                         cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 6, 10)}  -> 6 / 10";
@@ -932,13 +898,13 @@ namespace BarcodeGenerator
             }
 
             // 6 DIGIT [6 DIGIT] (date YYMMDD[YYMMDD])
-            else if (dataAttribute is "7007")
+            else if (cKey is "7007")
             {
-                switch (value.Length)
+                switch (cValue.Length)
                 {
-                    case 6 when ValueIsDigit(value) && IsDate(value, "yyMMdd"):
+                    case 6 when ValueIsDigit(cValue) && IsDate(cValue, "yyMMdd"):
                         break;
-                    case 12 when ValueIsDigit(value) && IsDate(value[..6], "yyMMdd") && IsDate(value.Substring(6, 6), "yyMMdd"):
+                    case 12 when ValueIsDigit(cValue) && IsDate(cValue[..6], "yyMMdd") && IsDate(cValue.Substring(6, 6), "yyMMdd"):
                         break;
                     default:
                         cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 6, 12)}  -> 6 / 12";
@@ -947,26 +913,26 @@ namespace BarcodeGenerator
             }
 
             // 8 DIGIT (date YYYYMMDD)
-            else if (dataAttribute is "7250")
+            else if (cKey is "7250")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 8)}";
 
-                if (value.Length != 8 || !ValueIsDigit(value) || !IsDate(value, "yyyyMMdd"))
+                if (cValue.Length != 8 || !ValueIsDigit(cValue) || !IsDate(cValue, "yyyyMMdd"))
                 {
                     return false;
                 }
             }
 
             // 8 DIGIT [2 DIGIT] [2 DIGIT] (date/time YYMMDDhh[mm][ss])
-            else if (dataAttribute is "8008")
+            else if (cKey is "8008")
             {
-                switch (value.Length)
+                switch (cValue.Length)
                 {
-                    case 8 when ValueIsDigit(value) && IsDate(value[..6], "yyMMdd") && IsTime(value.Substring(6, 2), "HH"):
+                    case 8 when ValueIsDigit(cValue) && IsDate(cValue[..6], "yyMMdd") && IsTime(cValue.Substring(6, 2), "HH"):
                         break;
-                    case 10 when ValueIsDigit(value) && IsDate(value[..6], "yyMMdd") && IsTime(value.Substring(6, 4), "HHmm"):
+                    case 10 when ValueIsDigit(cValue) && IsDate(cValue[..6], "yyMMdd") && IsTime(cValue.Substring(6, 4), "HHmm"):
                         break;
-                    case 12 when ValueIsDigit(value) && IsDate(value[..6], "yyMMdd") && IsTime(value.Substring(6, 6), "HHmmss"):
+                    case 12 when ValueIsDigit(cValue) && IsDate(cValue[..6], "yyMMdd") && IsTime(cValue.Substring(6, 6), "HHmmss"):
                         break;
                     default:
                         cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 8, 12)}  -> 8 / 10 / 12";
@@ -975,22 +941,22 @@ namespace BarcodeGenerator
             }
 
             // 10 DIGIT (date/time YYMMDDhhmm)
-            else if (dataAttribute is "4324" or "4325" or "7003")
+            else if (cKey is "4324" or "4325" or "7003")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 10)}";
 
-                if (value.Length != 10 || !ValueIsDigit(value) || !IsDate(value[..6], "yyMMdd") || !IsTime(value.Substring(6, 4), "HHmm"))
+                if (cValue.Length != 10 || !ValueIsDigit(cValue) || !IsDate(cValue[..6], "yyMMdd") || !IsTime(cValue.Substring(6, 4), "HHmm"))
                 {
                     return false;
                 }
             }
 
             // 12 DIGIT (date/time YYYYMMDDhhmm)
-            else if (dataAttribute is "7251")
+            else if (cKey is "7251")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 12)}";
 
-                if (value.Length != 12 || !ValueIsDigit(value) || !IsDate(value[..8], "yyyyMMdd") || !IsTime(value.Substring(8, 4), "HHmm"))
+                if (cValue.Length != 12 || !ValueIsDigit(cValue) || !IsDate(cValue[..8], "yyyyMMdd") || !IsTime(cValue.Substring(8, 4), "HHmm"))
                 {
                     return false;
                 }
@@ -999,18 +965,18 @@ namespace BarcodeGenerator
             // Default 6 digits - Except for the following keys, which have specific validation rules and are handled separately above.
 
             // 6 DIGIT
-            else if ((dataAttribute.StartsWith('3') && dataAttribute.Length == 4)
-                || dataAttribute is "8005" or "3950" or "3951" or "3952" or "3953" or "3954" or "3955" )
+            else if ((cKey.StartsWith('3') && cKey.Length == 4)
+                || cKey is "8005" or "3950" or "3951" or "3952" or "3953" or "3954" or "3955" )
             {
                 // Pad the value to nValueLength digits and replace only the value belonging to AI
-                if (value.Length < 6)
+                if (cValue.Length < 6)
                 {
-                    value = FillWithLeadingZeros(editor, ref gs1Identifier, dataAttribute, value, 6);
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 6);
                 }
                 
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 6)}";
 
-                if (value.Length > 6 || !ValueIsDigit(value))
+                if (cValue.Length > 6 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
