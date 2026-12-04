@@ -1415,13 +1415,27 @@ namespace BarcodeGenerator
         {
             if (listAssociatedAppId.Count > 0)
             {
+                string cAppId = string.Empty;
+                
                 foreach (string associatedAppId in listAssociatedAppId)
                 {
                     if (!gs1Identifier.Contains(associatedAppId))
                     {
-                        cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDAssociated_Text, associatedAppId)}";
-                        return false;
+                        if (string.IsNullOrEmpty(cAppId))
+                        {
+                            cAppId = associatedAppId;
+                        }
+                        else
+                        {
+                            cAppId = $"{cAppId} + {associatedAppId}";
+                        }
                     }
+                }
+                
+                if (!string.IsNullOrEmpty(cAppId))
+                {
+                    cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDAssociated_Text, cAppId)}";
+                    return false;
                 }
             }
 
