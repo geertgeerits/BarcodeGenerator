@@ -1154,4 +1154,7 @@ Microsoft, Microsoft Store, Microsoft Store লোগো এবং Windows হ�
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>মান বা চেক ক্যারেক্টারগুলো বৈধ নয়।</value>
   </data>
+  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+    <value>আবশ্যিক সংশ্লিষ্ট অ্যাপ্লিকেশন শনাক্তকারী: {0}</value>
+  </data>
 </root>

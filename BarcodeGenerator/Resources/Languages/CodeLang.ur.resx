@@ -1156,4 +1156,7 @@ Microsoft، Microsoft Store، Microsoft Store لوگو اور Windows Microsoft 
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>ویلیو یا چیک کریکٹرز درست نہیں ہیں۔</value>
   </data>
+  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+    <value>لازمی منسلک ایپلیکیشن شناخت کنندہ: {0}</value>
+  </data>
 </root>

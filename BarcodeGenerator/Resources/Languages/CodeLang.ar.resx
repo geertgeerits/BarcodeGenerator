@@ -1157,4 +1157,7 @@
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>القيمة أو رموز التحقق غير صالحة.</value>
   </data>
+  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+    <value>معرّف التطبيق المرتبط الإلزامي: {0}</value>
+  </data>
 </root>

@@ -142,6 +142,7 @@ namespace BarcodeGenerator
             cErrorMessage = string.Empty;
             int nValueLength = 0;
             int nValueLengthMax = 0;
+            List<string> listAssociatedAppId = [];
 
             // Check if the key in the GS1 identifier exists in the array of valid keys
             if (!IsKnownGs1AppID(cKey))
@@ -164,7 +165,7 @@ namespace BarcodeGenerator
             8018:   (8018)195201234567891232 is valid - (8018)195201234567891230 is invalid
             */
 
-            if (cKey is "00" or "01" or "02" or "253" or "255" or "402" or "410" or "411" or "412" or "413" or "414" or "415" 
+            if (cKey is "00" or "01" or "02" or "253" or "255" or "402" or "410" or "411" or "412" or "413" or "414" or "415"
                 or "416" or "417" or "8003" or "8006" or "8017" or "8018")
             {
                 switch (cKey)
@@ -192,8 +193,12 @@ namespace BarcodeGenerator
                         nValueLengthMax = 25;
                         break;
                     case "01":                  // gtin-code 01 - Global Trade Item Number (GTIN) = 14DIGIT ; GTIN-8, GTIN-12 and GTIN-13 SHALL be expressed as 14 digits, with leading zeroes serving as filler digits
+                        nValueLength = 14;
+                        break;
                     case "02":                  // content 02 = 14DIGIT
                         nValueLength = 14;
+                        listAssociatedAppId.Add("(00)");
+                        listAssociatedAppId.Add("(37)");
                         break;
                     case "8006":                // itip-code 8006 - International Ticketing Information Protocol (ITIP) = 14DIGIT 2DIGIT 2DIGIT ; 14 digits then 2 digits then 2 digits
                         nValueLength = 14;
@@ -267,7 +272,7 @@ namespace BarcodeGenerator
                     for processing systems and barcode symbologies.
                     ABNF syntax for GRAI [AI (8003)] corrected to align with GS1 General Specifications,
                     use of "0" as pad character, not as part of GRAI value */
-                    
+
                     int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
                     int originalLength = cValue.Length;
                     cValue = $"0{cValue}";
@@ -278,6 +283,12 @@ namespace BarcodeGenerator
                 if (cKey == "8006" && cValue.Length < nValueLengthMax)
                 {
                     cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, nValueLengthMax)}";
+                    return false;
+                }
+
+                // Check if the GS1 application ID has an associated application ID in the GS1 identifier
+                if (!HasAssociatedApplicationIdentifier(listAssociatedAppId, gs1Identifier))
+                {
                     return false;
                 }
             }
@@ -429,6 +440,12 @@ namespace BarcodeGenerator
                 {
                     return false;
                 }
+
+                // Check if the GS1 application ID has an associated application ID in the GS1 identifier
+                if (!HasAssociatedApplicationIdentifier(listAssociatedAppId, gs1Identifier))
+                {
+                    return false;
+                }
             }
 
             // Primary identification key formats (x 16 -> 2 AIs)
@@ -565,6 +582,7 @@ namespace BarcodeGenerator
             // Variables
             string gs1Identifier = editor.Text;
             cErrorMessage = CodeLang.ErrorGS1ValueLengthInvalid_Text;
+            List<string> listAssociatedAppId = [];
 
             Debug.WriteLine($"Validating data attribute: {dataAttribute} - Value: {value}");
 
@@ -583,34 +601,24 @@ namespace BarcodeGenerator
 
             // Characters
 
-            // 1 * 34 XCHAR - IBAN (International Bank Account Number) - (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid, DE75512108001245126195 is invalid
+            // 1 * 34 XCHAR - IBAN (International Bank Account Number) - (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid - DE75512108001245126195 is invalid
             // https://ref.gs1.org/standards/genspecs/ - If element string then mandatory associated element string 8020 and 415 
             else if (dataAttribute is "8007")
             {
-                if (value.Length is < 1 or > 34 || !ValueIsInCharacterSubset(value, _IBAN_CharacterSet) || !ClassPayloadValidation.IsValidIban(null!, value))
+                if (value.Length is < 1 or > 34 || !ValueIsInCharacterSubset(value, _IBAN_CharacterSet))
                 {
-                    //bool bResult = await Application.Current!.Windows[0].Page!.DisplayAlertAsync(
-                    //    CodeLang.ErrorTitle_Text,
-                    //    $"{CodeLang.ErrorIbanInvalid_Text}\n\n{CodeLang.ErrorIbanInvalidKeep_Text}",
-                    //    CodeLang.Yes_Text, CodeLang.No_Text);
-
-                    //if (bResult)
-                    //{
-                    //    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 34)}";
-
-                    //    if (value.Length is < 1 or > 34 || !ValueIsInCharacterSubset(value, _XCHAR_82CharacterSubset))
-                    //    {
-                    //        return false;
-                    //    }
-                    //}
-
-                    //else
-                    //{
-                    //    return false;
-                    //}
-                    
                     return false;
                 }
+
+                if (!ClassPayloadValidation.IsValidIban(null!, value))
+                {
+                    cErrorMessage = $"{CodeLang.ErrorIbanInvalid_Text}";
+                    return false;
+                }
+
+                // For checking if the GS1 application ID has an associated application ID in the GS1 identifier
+                listAssociatedAppId.Add("(415)");
+                listAssociatedAppId.Add("(8020)");
             }
 
             // 1 * 90 ZCHAR
@@ -1008,6 +1016,12 @@ namespace BarcodeGenerator
                 }
             }
 
+            //  Check if the GS1 identifier has an associated application identifier
+            if (!HasAssociatedApplicationIdentifier(listAssociatedAppId, gs1Identifier))
+            {
+                return false;
+            }
+            
             return true;
         }
 
@@ -1389,6 +1403,29 @@ namespace BarcodeGenerator
             }
 
             return value;
+        }
+
+        /// <summary>
+        /// Check if the GS1 application ID has an associated application ID in the GS1 identifier
+        /// </summary>
+        /// <param name="listAssociatedAppId"></param>
+        /// <param name="gs1Identifier"></param>
+        /// <returns></returns>
+        private static bool HasAssociatedApplicationIdentifier(List<string> listAssociatedAppId, string gs1Identifier)
+        {
+            if (listAssociatedAppId.Count > 0)
+            {
+                foreach (string associatedAppId in listAssociatedAppId)
+                {
+                    if (!gs1Identifier.Contains(associatedAppId))
+                    {
+                        cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDAssociated_Text, associatedAppId)}";
+                        return false;
+                    }
+                }
+            }
+
+            return true;
         }
     }
 }

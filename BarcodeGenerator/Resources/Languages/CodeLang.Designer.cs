@@ -1097,6 +1097,15 @@ namespace BarcodeGenerator.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Mandatory associated application identifier: {0}.
+        /// </summary>
+        internal static string ErrorGS1AppIDAssociated_Text {
+            get {
+                return ResourceManager.GetString("ErrorGS1AppIDAssociated_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to GS1 application identifier is not valid..
         /// </summary>
         internal static string ErrorGS1AppIDInvalid_Text {

@@ -1157,4 +1157,7 @@ Microsoft, Microsoft Store, Microsoft Store 로고 및 Windows는 Microsoft Corp
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>값 또는 검사 문자가 유효하지 않습니다.</value>
   </data>
+  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+    <value>필수 연결 애플리케이션 식별자: {0}</value>
+  </data>
 </root>

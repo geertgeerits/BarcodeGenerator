@@ -1157,4 +1157,7 @@ Microsoft、Microsoft Store、Microsoft Store 標誌和 Windows 是 Microsoft Co
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>數值或檢查字元無效。</value>
   </data>
+  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+    <value>強制關聯的應用程式識別碼：{0}</value>
+  </data>
 </root>
