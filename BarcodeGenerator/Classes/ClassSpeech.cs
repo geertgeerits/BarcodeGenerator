@@ -15,7 +15,7 @@ namespace BarcodeGenerator
         /// iOS:     .Language = ko- .Country = KR- .Name = Yuna : .Id = com.apple.voice.compact.ko-KR.Yuna
         /// Windows: .Language = ko- .Country = KR- .Name = Microsoft David : .Id = HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech_OneCore\Voices\Tokens\MSTTS_V110_enUS_DavidM
         /// </summary>
-        public static async Task<bool> InitializeTextToSpeechAsync()
+        internal static async Task<bool> InitializeTextToSpeechAsync()
         {
             // Dump the available locales to a text file for debugging purposes
             //await DumpLocalesToFileAsync();
@@ -146,7 +146,7 @@ namespace BarcodeGenerator
         /// Fill the picker with the speech languages
         /// </summary>
         /// <param name="picker"></param>
-        public static void FillPickerWithSpeechLanguages(Picker picker)
+        internal static void FillPickerWithSpeechLanguages(Picker picker)
         {
             // Initialize text to speech and fill the array with the selected speech languages
             _ = InitializeTextToSpeechAsync();
@@ -196,7 +196,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        public static void PickerLanguageSpeechChanged(object sender, EventArgs e)
+        internal static void PickerLanguageSpeechChanged(object sender, EventArgs e)
         {
             Picker picker = (Picker)sender;
 
@@ -213,7 +213,7 @@ namespace BarcodeGenerator
         /// Search the selected language in the cLanguageLocales array
         /// </summary>
         /// <param name="cCultureName"></param>
-        public static int SearchArrayWithSpeechLanguages(string cCultureName)
+        internal static int SearchArrayWithSpeechLanguages(string cCultureName)
         {
             Debug.WriteLine("SearchArrayWithSpeechLanguages - cCultureName IN: " + cCultureName);
 
@@ -300,7 +300,7 @@ namespace BarcodeGenerator
         /// Map new language codes to old codes
         /// </summary>
         /// <returns></returns>
-        public static string GetCurrentLanguageTag(string languageTag)
+        internal static string GetCurrentLanguageTag(string languageTag)
         {
             // Map new language codes to old ones
             return languageTag switch
@@ -319,7 +319,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cText"></param>
         /// <returns></returns>
-        public static async Task ConvertTextToSpeechAsync(object sender, string cText)
+        internal static async Task ConvertTextToSpeechAsync(object sender, string cText)
         {
             /* If there is too rapid switching between starting and stopping speech,
                an error message will sometimes appear: 'The operation was canceled'.
@@ -385,7 +385,7 @@ namespace BarcodeGenerator
         /// <summary>
         /// Cancel speech if a cancellation token exists and hasn't been already requested
         /// </summary>
-        public static string CancelTextToSpeech()
+        internal static string CancelTextToSpeech()
         {
             if (Globals.bTextToSpeechIsBusy)
             {
@@ -404,7 +404,7 @@ namespace BarcodeGenerator
         /// Get ISO language (and country) code from locales
         /// </summary>
         /// <returns></returns>
-        public static string GetIsoLanguageSpeechCode()
+        internal static string GetIsoLanguageSpeechCode()
         {
             if (string.IsNullOrEmpty(Globals.cLanguageSpeech))
             {
@@ -427,7 +427,7 @@ namespace BarcodeGenerator
         ///// </summary>
         ///// <param name="filename"></param>
         ///// <returns></returns>
-        //public static async Task<string> DumpLocalesToFileAsync(string? filename = null)
+        //internal static async Task<string> DumpLocalesToFileAsync(string? filename = null)
         //{
         //    try
         //    {
@@ -479,7 +479,7 @@ namespace BarcodeGenerator
         ///// <param name="fileB"></param>
         ///// <param name="outFilename"></param>
         ///// <returns></returns>
-        //public static async Task<string> CompareLocaleDumpFilesAsync(string fileA, string fileB, string? outFilename = null)
+        //internal static async Task<string> CompareLocaleDumpFilesAsync(string fileA, string fileB, string? outFilename = null)
         //{
         //    try
         //    {

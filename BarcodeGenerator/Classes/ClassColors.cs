@@ -11,7 +11,7 @@ namespace BarcodeGenerator
         /// <param name="colorString">The color string to parse.</param>
         /// <param name="defaultColor">The default SKColor to return if parsing fails.</param>
         /// <returns>The parsed SKColor, or the default color if parsing fails.</returns>
-        public static SKColor TryParseSkColor(string? colorString, SKColor defaultColor)
+        internal static SKColor TryParseSkColor(string? colorString, SKColor defaultColor)
         {
             try
             {
@@ -39,7 +39,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="hex">The hexadecimal color string (ARGB or RRGGBB) to convert.</param>
         /// <returns>The equivalent SkiaSharp.SKColor.</returns>
-        public static SkiaSharp.SKColor SkColorFromHex(string hex)
+        internal static SkiaSharp.SKColor SkColorFromHex(string hex)
         {
             // Allow hex with or without leading '#'
             if (hex.StartsWith('#')) hex = hex[1..];
@@ -62,7 +62,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="c">The Microsoft.Maui.Graphics.Color to convert.</param>
         /// <returns>The equivalent SkiaSharp.SKColor.</returns>
-        public static SKColor ToSKColor(Microsoft.Maui.Graphics.Color c)
+        internal static SKColor ToSKColor(Microsoft.Maui.Graphics.Color c)
         {
             return new SKColor(
                 (byte)Math.Round(c.Red * 255.0),

@@ -11,7 +11,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="entry">The Entry containing the phone number string to validate. Must not be null.</param>
         /// <returns>true if the specified string is a valid phone number format; otherwise, false.</returns>
-        public static async Task<bool> IsValidPhoneNumber(Entry entry)
+        internal static async Task<bool> IsValidPhoneNumber(Entry entry)
         {
             if (!PhoneRegex().IsMatch(entry.Text))
             {
@@ -47,7 +47,7 @@ namespace BarcodeGenerator
         /// <remarks>This method checks the format of the email address but does not verify that the address exists or is reachable.</remarks>
         /// <param name="entry">The Entry control containing the email address to validate. Cannot be null, empty, or consist only of white-space characters.</param>
         /// <returns>true if the specified string is a valid email address format; otherwise, false.</returns>
-        public static async Task<bool> IsValidEmail(Entry entry)
+        internal static async Task<bool> IsValidEmail(Entry entry)
         {
             bool bIsValid = !string.IsNullOrWhiteSpace(entry.Text) && new EmailAddressAttribute().IsValid(entry.Text);
 
@@ -69,7 +69,7 @@ namespace BarcodeGenerator
         /// <param name="entry">The Entry control containing the IBAN to validate</param>
         /// <param name="cIban">The IBAN string to validate</param>
         /// <returns>true if the IBAN is valid; otherwise, false.</returns>
-        public static bool IsValidIban(Entry entry, string cIban)
+        internal static bool IsValidIban(Entry entry, string cIban)
         {
             string cleanIban;
 
@@ -153,7 +153,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="entry">The Entry control containing the remittance information string to validate.</param>
         /// <returns>true if valid structured remittance information; otherwise, false.</returns>
-        public static bool IsValidRemittanceInfoStructured(Entry entry)
+        internal static bool IsValidRemittanceInfoStructured(Entry entry)
         {
             // Structured remittance information is optional, so empty or whitespace is considered valid
             if (string.IsNullOrWhiteSpace(entry.Text))
@@ -289,7 +289,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="entry">The Entry containing the URL string to validate. Must not be null.</param>
         /// <returns>true if the string is a well-formed absolute HTTP or HTTPS URL; otherwise, false.</returns>
-        public static async Task<bool> IsValidUrl(Entry entry)
+        internal static async Task<bool> IsValidUrl(Entry entry)
         {
             bool bIsValid = Uri.TryCreate(entry.Text, UriKind.Absolute, out Uri? uriResult) &&
                 (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
@@ -311,7 +311,7 @@ namespace BarcodeGenerator
         /// <param name="value">The GTIN value to validate.</param>
         /// <param name="length">The expected length of the GTIN value.</param>
         /// <returns>`true` if the GTIN value is valid; otherwise, `false`.</returns>
-        public static bool ValidateValueCheckDigitModulo10(string value, int length)
+        internal static bool ValidateValueCheckDigitModulo10(string value, int length)
         {
             // Validate input: the value must be a non-empty string containing only digits
             if (string.IsNullOrWhiteSpace(value) || !value.All(char.IsDigit))
@@ -364,7 +364,7 @@ namespace BarcodeGenerator
         /// <param name="gmnWithCheckDigits">The GMN value including the check digits.</param>
         /// <returns>The calculated check character pair.</returns>
         /// <exception cref="ArgumentException"></exception>
-        public static string CalculateCheckCharactersModulo1021(string gmnWithCheckDigits)
+        internal static string CalculateCheckCharactersModulo1021(string gmnWithCheckDigits)
         {
             if (string.IsNullOrEmpty(gmnWithCheckDigits))
             {

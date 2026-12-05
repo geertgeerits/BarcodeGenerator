@@ -12,7 +12,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="list"></param>
         /// <param name="btnShare"></param>
-        public static string ProcessScannedBarcodes(List<string> list, Button btnShare)
+        internal static string ProcessScannedBarcodes(List<string> list, Button btnShare)
         {
             // Remove duplicates and sort the list
             list = [.. list.Distinct().OrderBy(x => x)];
@@ -227,7 +227,7 @@ namespace BarcodeGenerator
         /// <param name="key"></param>
         /// <param name="value"></param>
         /// <returns></returns>
-        public static string FormatGs1ValueWithDecimalPoint(string key, string value)
+        internal static string FormatGs1ValueWithDecimalPoint(string key, string value)
         {
             // The last number of the key is the number of decimal places, the value is a string of digits
             int decimalPlaces = int.Parse(key.Last().ToString());
@@ -312,7 +312,7 @@ namespace BarcodeGenerator
         /// the reading software should be able to parse the GS1 Digital Link regardless of the order of the AIs and data attributes.
         /// </summary>
         /// <returns></returns>
-        public static string OrderGS1DigitalLink()
+        internal static string OrderGS1DigitalLink()
         {
             /*
             Path element order
@@ -421,7 +421,7 @@ namespace BarcodeGenerator
         /// <param name="hostName"></param>
         /// <param name="gs1Identifier"></param>
         /// <returns></returns>
-        public static async Task<string> FormatGS1DigitalLink(string hostName, string gs1Identifier)
+        internal static async Task<string> FormatGS1DigitalLink(string hostName, string gs1Identifier)
         {
             //gs1Identifier = FormatGS1DigitalLinkGeert(hostName, gs1Identifier);
             gs1Identifier = await FormatGS1DigitalLinkFeatherQRGS1(hostName, gs1Identifier);
@@ -436,7 +436,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="gs1Identifier"></param>
         /// <returns></returns>
-        public static string FormatGS1DigitalLinkGeert(string hostName, string gs1Identifier)
+        internal static string FormatGS1DigitalLinkGeert(string hostName, string gs1Identifier)
         {
             gs1Identifier = hostName + gs1Identifier;
 
@@ -494,7 +494,7 @@ namespace BarcodeGenerator
         /// <param name="hostName"></param>
         /// <param name="element"></param>
         /// <returns></returns>
-        public static async Task<string> FormatGS1DigitalLinkFeatherQRGS1(string hostName, string element)
+        internal static async Task<string> FormatGS1DigitalLinkFeatherQRGS1(string hostName, string element)
         {
             Debug.WriteLine($"Parameter element: {element}");
 
@@ -546,7 +546,7 @@ namespace BarcodeGenerator
         ///// </summary>
         ///// <param name="gs1Identifier"></param>
         ///// <returns></returns>
-        //public static string FormatGS1DigitalLinkSolidsoft(string hostName, string gs1Identifier)
+        //internal static string FormatGS1DigitalLinkSolidsoft(string hostName, string gs1Identifier)
         //{
         //    // Using the library Solidsoft.Reply.Gs1DigitalLinkLib for formatting the GS1 identifier to a valid GS1 Digital Link
         //    // https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
@@ -573,7 +573,7 @@ namespace BarcodeGenerator
         ///// </summary>
         ///// <param name="gs1Identifier"></param>
         ///// <returns></returns>
-        //public static string FormatGS1DigitalLinkTagDataTranslation(string hostName, string gs1Identifier)
+        //internal static string FormatGS1DigitalLinkTagDataTranslation(string hostName, string gs1Identifier)
         //{
         //    /* Using the library TagDataTranslation.DigitalLink for formatting the GS1 identifier to a valid GS1 Digital Link
         //       https://github.com/dannyhaak/TagDataTranslation

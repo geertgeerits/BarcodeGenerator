@@ -9,7 +9,7 @@
         /// Checking for a cached location
         /// </summary>
         /// <returns></returns>
-        public static async Task<Location?> GetCachedLocation()
+        internal static async Task<Location?> GetCachedLocation()
         {
             try
             {
@@ -47,7 +47,7 @@
         /// Get the current location
         /// </summary>
         /// <returns></returns>
-        public async Task<Location?> GetCurrentLocation()
+        internal async Task<Location?> GetCurrentLocation()
         {
             Location? location = null;
 
@@ -79,7 +79,7 @@
             return location;
         }
 
-        public void CancelRequest()
+        internal void CancelRequest()
         {
             if (_isCheckingLocation && _cancelTokenSource != null && _cancelTokenSource.IsCancellationRequested == false)
             {
@@ -145,7 +145,7 @@
         /// <param name="decimalDegree">The decimal degree value to convert.</param>
         /// <param name="isLatitude">Indicates whether the value represents latitude (true) or longitude (false).</param>
         /// <returns>A string representing the DMS (degrees, minutes, seconds) format of the input decimal degree.</returns>
-        public static string DecimalToDMS(double decimalDegree, bool isLatitude)
+        internal static string DecimalToDMS(double decimalDegree, bool isLatitude)
         {
             // Determine hemisphere
             string hemisphere;

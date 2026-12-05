@@ -8,7 +8,7 @@ namespace BarcodeGenerator
         /// Opens a media picker dialog that allows the user to select one image file
         /// </summary>
         /// <returns>The selected file result, or null if no file was selected.</returns>
-        public static async Task<FileResult?> PickImage()
+        internal static async Task<FileResult?> PickImage()
         {
             try
             {
@@ -125,7 +125,7 @@ namespace BarcodeGenerator
         /// or consists only of white-space characters.</exception>
         /// <exception cref="IOException">Thrown if an I/O error occurs while saving the PNG file, such as issues with file access or directory
         /// creation.</exception>
-        public static async Task SavePngFromStreamAsync(MemoryStream stream, string filePath)
+        internal static async Task SavePngFromStreamAsync(MemoryStream stream, string filePath)
         {
             if (stream == null || stream.Length == 0)
             {
@@ -167,7 +167,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="inputStream"></param>
         /// <param name="filePath"></param>
-        public static void SaveStreamAsFilePng(Stream inputStream, string filePath)
+        internal static void SaveStreamAsFilePng(Stream inputStream, string filePath)
         {
             if (inputStream == null || inputStream.Length == 0)
             {
@@ -193,7 +193,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="svgContent"></param>
         /// <param name="filePath"></param>
-        public static void SaveStringAsFileSvg(string svgContent, string filePath)
+        internal static void SaveStringAsFileSvg(string svgContent, string filePath)
         {
             if (string.IsNullOrWhiteSpace(svgContent))
             {
@@ -220,7 +220,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cFile"></param>
         /// <returns></returns>
-        public static async Task OpenShareInterfaceAsync(string cFile)
+        internal static async Task OpenShareInterfaceAsync(string cFile)
         {
             if (!string.IsNullOrEmpty(cFile))
             {
@@ -237,7 +237,7 @@ namespace BarcodeGenerator
         /// This method checks for the existence of the specified files before attempting to share them
         /// </summary>
         /// <returns></returns>
-        public static async Task<bool> ShareMultipleFilesAsync(string cFile1, string cFile2)
+        internal static async Task<bool> ShareMultipleFilesAsync(string cFile1, string cFile2)
         {
             if (!File.Exists(cFile1) || !File.Exists(cFile2))
             {
@@ -258,7 +258,7 @@ namespace BarcodeGenerator
         /// Deletes the specified file if it exists
         /// </summary>
         /// <param name="filePath">The path of the file to delete</param>
-        public static void DeleteFileIfExists(string filePath)
+        internal static void DeleteFileIfExists(string filePath)
         {
             try
             {
@@ -278,7 +278,7 @@ namespace BarcodeGenerator
         /// Deletes the specified file if it exists in the app cache directory or if it is a content URI on Android.
         /// </summary>
         /// <param name="filePath"></param>
-        public static void DeleteFileInCache(string filePath)
+        internal static void DeleteFileInCache(string filePath)
         {
             Debug.WriteLine($"ClassFileOperations.DeleteFileInCache: Attempting to delete file in cache at: {filePath}");
 
@@ -327,7 +327,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="photos">A collection of file results representing the selected images.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains a tuple with the image stream and the selected file result, or null if no file is selected or cannot be processed.</returns>
-        public static async Task<(Stream? stream, FileResult? selected)> GetSelectedImageStreamAsync(IEnumerable<FileResult>? photos)
+        internal static async Task<(Stream? stream, FileResult? selected)> GetSelectedImageStreamAsync(IEnumerable<FileResult>? photos)
         {
             FileResult? selected = photos?.FirstOrDefault();
             if (selected == null)
@@ -344,7 +344,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="file">The file result representing the image.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains the image stream with the correct orientation, or null if the file is null or cannot be processed.</returns>
-        public static async Task<Stream?> GetImageStreamWithCorrectOrientationAsync(FileResult? file)
+        internal static async Task<Stream?> GetImageStreamWithCorrectOrientationAsync(FileResult? file)
         {
             if (file == null)
             {
@@ -401,7 +401,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="file"></param>
         /// <returns></returns>
-        public static async Task<string?> SaveFileResultToCacheAsync(FileResult? file)
+        internal static async Task<string?> SaveFileResultToCacheAsync(FileResult? file)
         {
             if (file == null)
             {

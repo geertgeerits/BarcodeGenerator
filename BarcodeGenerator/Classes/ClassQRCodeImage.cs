@@ -21,7 +21,7 @@ namespace BarcodeGenerator
         /// <param name="text">The text to encode within the generated QR code.
         /// without a logo. The stream must be positioned at the beginning.</param>
         /// <returns>An ImageSource representing the generated QR code image, including the logo overlay if provided.</returns>
-        public static async Task<ImageSource?> GenerateQrCodeImageAsync(string text)
+        internal static async Task<ImageSource?> GenerateQrCodeImageAsync(string text)
         {
             if (string.IsNullOrWhiteSpace(text))
             {

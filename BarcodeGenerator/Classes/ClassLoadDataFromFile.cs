@@ -1,29 +1,29 @@
 ﻿namespace BarcodeGenerator
 {
-    public class ClassLoadDataFromFile
+    internal class ClassLoadDataFromFile
     {
         // Dictionary to hold GS1 Application Identifiers (AI) and their corresponding values
-        public static readonly Dictionary<string, string> dicGs1 = [];
+        internal static readonly Dictionary<string, string> dicGs1 = new();
 
         // Add once in the class - central place for all supported GS1 Application Identifiers (AI) (keys and data attributes)
-        public static readonly Dictionary<string, string> _knownGs1AppIDs = [];
+        internal static readonly Dictionary<string, string> _knownGs1AppIDs = new();
 
         // Add once in the class - central place for all supported GS1 Application Identifiers (AI) and their value patterns (keys and regex patterns)
-        public static readonly Dictionary<string, string> _knownGs1ValuePatterns = [];
+        internal static readonly Dictionary<string, string> _knownGs1ValuePatterns = new();
 
         // Add once in the class - central place for all supported IBAN data (country and length)
-        public static readonly Dictionary<string, int> _knownIbanData = [];
+        internal static readonly Dictionary<string, int> _knownIbanData = new();
 
         // Add once in the class - central place for all supported ISO country codes (country name; country code A2; country code A3; country code N3)
-        public static readonly string[,] _knownIsoCountryCodes = new string[249, 4];
+        internal static readonly string[,] _knownIsoCountryCodes = new string[249, 4];
 
         // Add once in the class - central place for all supported ISO currency codes (country name; currency name; currency code A3; currency code N3; minor unit N1)
-        public static readonly string[,] _knownIsoCurrencyCodes = new string[280, 5];
+        internal static readonly string[,] _knownIsoCurrencyCodes = new string[280, 5];
 
         /// <summary>
         /// Copy the GS1 Application Identifiers and their values from a text file to a dictionary for validation
         /// </summary>
-        public static async Task LoadKnownGs1AppIDsAsync()
+        internal static async Task LoadKnownGs1AppIDsAsync()
         {
             // Load the GS1 Application Identifiers and their values from a text file into the dictionary
             await using var stream = await FileSystem.OpenAppPackageFileAsync("GS1ApplicationIdentifiers.csv");
@@ -59,7 +59,7 @@
         /// Loads the known IBAN data from a text file into the dictionary
         /// </summary>
         /// <returns></returns>
-        public static async Task LoadKnownIbanDataAsync()
+        internal static async Task LoadKnownIbanDataAsync()
         {
             // Load the IBAN data from a text file into the dictionary
             await using var stream = await FileSystem.OpenAppPackageFileAsync("IBANData.csv");
@@ -90,7 +90,7 @@
         /// Loads the known ISO country codes from a text file into the array
         /// </summary>
         /// <returns></returns>
-        public static async Task LoadKnownIsoCountryCodesAsync()
+        internal static async Task LoadKnownIsoCountryCodesAsync()
         {
             // Load the ISO country codes from a text file into the array
             await using var stream = await FileSystem.OpenAppPackageFileAsync("ISOCountryCodes.csv");
@@ -127,7 +127,7 @@
         /// Loads the known ISO currency codes from a text file into the array
         /// </summary>
         /// <returns></returns>
-        public static async Task LoadKnownIsoCurrencyCodesAsync()
+        internal static async Task LoadKnownIsoCurrencyCodesAsync()
         {
             // Load the ISO currency codes from a text file into the array
             await using var stream = await FileSystem.OpenAppPackageFileAsync("ISOCurrencyCodes.csv");

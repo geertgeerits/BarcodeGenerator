@@ -12,7 +12,7 @@ namespace BarcodeGenerator
         /// <param name="src">The source bitmap to be reoriented.</param>
         /// <param name="origin">The EXIF encoded origin value that specifies the intended orientation of the bitmap.</param>
         /// <returns>A new SKBitmap instance with the orientation corrected based on the specified origin.</returns>
-        public static SKBitmap FixOrientation(SKBitmap src, SKEncodedOrigin origin)
+        internal static SKBitmap FixOrientation(SKBitmap src, SKEncodedOrigin origin)
         {
             switch (origin)
             {
@@ -112,7 +112,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="path">The path to the image file.</param>
         /// <returns>A tuple containing the width and height of the image.</returns>
-        public static (int width, int height) GetImageDimensions(string path)
+        internal static (int width, int height) GetImageDimensions(string path)
         {
             if (string.IsNullOrEmpty(path) || !File.Exists(path))
             {
@@ -252,7 +252,7 @@ namespace BarcodeGenerator
         /// <param name="nWidth"></param>
         /// <param name="nHeight"></param>
         /// <returns>Returns 0 if width or height is 0</returns>
-        public static double GetAspectRatioImage(double nWidth, double nHeight)
+        internal static double GetAspectRatioImage(double nWidth, double nHeight)
         {
             if (nWidth > 0 && nHeight > nWidth)
             {
@@ -279,7 +279,7 @@ namespace BarcodeGenerator
         ///// </summary>
         ///// <param name="source"></param>
         ///// <returns></returns>
-        //public static async Task<(float width, float height)> GetImageSizeAsync(ImageSource source)
+        //internal static async Task<(float width, float height)> GetImageSizeAsync(ImageSource source)
         //{
         //    if (source is FileImageSource fileSource)
         //    {
@@ -317,7 +317,7 @@ namespace BarcodeGenerator
         ///// </summary>
         ///// <param name="source">The ImageSource to get the pixel size from.</param>
         ///// <returns>A tuple containing the pixel width and height.</returns>
-        //public static async Task<(float pixelWidth, float pixelHeight)> GetPixelSizeAsync(ImageSource source)
+        //internal static async Task<(float pixelWidth, float pixelHeight)> GetPixelSizeAsync(ImageSource source)
         //{
         //    if (source == null)
         //        return (0, 0);
@@ -342,7 +342,7 @@ namespace BarcodeGenerator
         ///// </summary>
         ///// <param name="image">The Image to get the rendered size from.</param>
         ///// <returns>A TaskCompletionSource that will be completed with the rendered size.</returns>
-        //public static TaskCompletionSource<(double width, double height)> GetRenderedSizeAsync(Image image)
+        //internal static TaskCompletionSource<(double width, double height)> GetRenderedSizeAsync(Image image)
         //{
         //    var tcs = new TaskCompletionSource<(double, double)>();
 
@@ -368,7 +368,7 @@ namespace BarcodeGenerator
         ///// <param name="src">The source bitmap to be reoriented.</param>
         ///// <param name="origin">The EXIF encoded origin value that specifies the intended orientation of the bitmap.</param>
         ///// <returns>A new SKBitmap instance with the orientation corrected based on the specified origin.</returns>
-        //public static SKBitmap FixOrientation(SKBitmap src, SKEncodedOrigin origin)
+        //internal static SKBitmap FixOrientation(SKBitmap src, SKEncodedOrigin origin)
         //{
         //    switch (origin)
         //    {

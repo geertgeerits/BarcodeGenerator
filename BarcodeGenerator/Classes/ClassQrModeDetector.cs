@@ -4,15 +4,15 @@ namespace BarcodeGenerator
 {
     internal static class ClassQrModeDetector
     {
-        public enum Mode { Numeric, Alphanumeric, Kanji, Byte }
+        internal enum Mode { Numeric, Alphanumeric, Kanji, Byte }
 
         private static readonly string AlNumSet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
 
         // Call once at startup on non-Windows runtimes
-        public static void RegisterCodePages() =>
+        internal static void RegisterCodePages() =>
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
-        public static Mode Detect(string s)
+        internal static Mode Detect(string s)
         {
             if (string.IsNullOrEmpty(s))
             {

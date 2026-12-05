@@ -8,7 +8,7 @@
    6. Draw the barcode bitmap on top area (keeping its width; scale if needed to fit width).
    7. Draw the caption centered horizontally below the barcode with foreground color (ClassBarcodes.cCodeColorFg).
    8. Encode the composed image as PNG and save to FileSystem.Current.CacheDirectory (or return a stream/path).
-   9. Provide two public helpers:
+   9. Provide two internal helpers:
       - `SaveBarcodeWithCaptionAsync(Stream barcodeStream, string caption, string fileName = ...)`
       - `SaveBarcodeWithCaptionFromScreenshotAsync(IScreenshotResult screen, string caption, string fileName = ...)`
   10. Make methods asynchronous and perform CPU-heavy work on a background thread using Task.Run.
@@ -20,7 +20,7 @@ using ZXing.Net.Maui.Controls;
 
 namespace BarcodeGenerator
 {
-    public static class ClassBarcodeCaption
+    internal static class ClassBarcodeCaption
     {
         /// <summary>
         /// Prompt the user for a caption and save the barcode with caption to a file.
@@ -31,7 +31,7 @@ namespace BarcodeGenerator
         /// <param name="caption">The caption text.</param>
         /// <param name="barcodeType">The type of the barcode.</param>
         /// <returns></returns>
-        public static async Task AddBarcodeCaptionFileAsync(BarcodeGeneratorView bgvBarcode, Image image, string fileBarcodeCaptionPng, string caption, string barcodeType)
+        internal static async Task AddBarcodeCaptionFileAsync(BarcodeGeneratorView bgvBarcode, Image image, string fileBarcodeCaptionPng, string caption, string barcodeType)
         {
             if (ClassBarcodes.bBarcodeWithCaption)
             {
@@ -71,7 +71,7 @@ namespace BarcodeGenerator
         /// <param name="caption"></param>
         /// <param name="barcodeType"></param>
         /// <returns></returns>
-        public static async Task AddBarcodeCaptionScreenAsync(BarcodeGeneratorView bgvBarcode, Image image, string caption, string barcodeType)
+        internal static async Task AddBarcodeCaptionScreenAsync(BarcodeGeneratorView bgvBarcode, Image image, string caption, string barcodeType)
         {
             // Wait a short time to ensure the barcode is generated and displayed before saving it to a file
             await Task.Delay(400);
@@ -154,7 +154,7 @@ namespace BarcodeGenerator
         /// <param name="filePathOut">Optional output file name. Defaults to "barcode_generator.png"</param>
         /// <param name="padding">Padding in pixels between barcode and caption and edges</param>
         /// <returns>Full path to the saved PNG file</returns>
-        public static async Task<string> SaveBarcodeWithCaptionFromFileAsync(string filePathIn, string caption, string filePathOut = "barcode_generator.png", int padding = 12, string barcodeType = "Normal")
+        internal static async Task<string> SaveBarcodeWithCaptionFromFileAsync(string filePathIn, string caption, string filePathOut = "barcode_generator.png", int padding = 12, string barcodeType = "Normal")
         {
             if (filePathIn is null || string.IsNullOrWhiteSpace(caption))
             {

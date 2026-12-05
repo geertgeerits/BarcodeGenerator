@@ -21,7 +21,7 @@ namespace BarcodeGenerator
         /// generated QR code, or null if the code could not be generated.</returns>
         /// <remarks>!!! Do not use '.WithSize(ClassBarcodes.nQRCodeSizePixels, ClassBarcodes.nQRCodeSizePixels)' for Rectangular Micro QR codes.!!!</remarks>
 
-        public static async Task<ImageSource?> GenerateQrCodeAsync(string text)
+        internal static async Task<ImageSource?> GenerateQrCodeAsync(string text)
         {
             if (string.IsNullOrWhiteSpace(text))
             {
@@ -75,7 +75,7 @@ namespace BarcodeGenerator
         /// <param name="text">The text to encode in the Micro QR code. Cannot be null or empty.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains an ImageSource representing the
         /// generated Micro QR code, or null if the code could not be generated.</returns>
-        public static async Task<ImageSource?> GenerateMicroQrCodeAsync(string text)
+        internal static async Task<ImageSource?> GenerateMicroQrCodeAsync(string text)
         {
             if (string.IsNullOrWhiteSpace(text))
             {
@@ -129,7 +129,7 @@ namespace BarcodeGenerator
         /// <param name="text">The text to encode in the Rectangular Micro QR code. Cannot be null or empty.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains an ImageSource representing the
         /// generated Rectangular Micro QR code, or null if the code could not be generated.</returns>
-        public static async Task<ImageSource?> GenerateRMQRCodeAsync(string text)
+        internal static async Task<ImageSource?> GenerateRMQRCodeAsync(string text)
         {
             if (string.IsNullOrWhiteSpace(text))
             {

@@ -1,14 +1,14 @@
 namespace BarcodeGenerator
 {
-    public sealed class ClassBarcodeValidationResult
+    internal sealed class ClassBarcodeValidationResult
     {
-        public bool Success { get; set; }
-        public string Text { get; set; } = string.Empty;        // Possibly modified text (checksums, replacements)
-        public string Caption { get; set; } = string.Empty;     // Caption to show under barcode
-        public string? ErrorMessage { get; set; }               // If not null -> an error occurred
+        internal bool Success { get; set; }
+        internal string Text { get; set; } = string.Empty;        // Possibly modified text (checksums, replacements)
+        internal string Caption { get; set; } = string.Empty;     // Caption to show under barcode
+        internal string? ErrorMessage { get; set; }               // If not null -> an error occurred
     }
 
-    public sealed class BarcodeValidationService
+    internal sealed class BarcodeValidationService
     {
         private const string cAllowedCharactersDecimal = "0123456789";
         private const string cAllowedCharactersHex = "0123456789ABCDEF";
@@ -22,7 +22,7 @@ namespace BarcodeGenerator
         /// <param name="cTextToCode"></param>
         /// <param name="nLenTextToCode"></param>
         /// <returns></returns>
-        public static async Task<ClassBarcodeValidationResult> ValidateAsync(string selectedName, string cTextToCode, int nLenTextToCode)
+        internal static async Task<ClassBarcodeValidationResult> ValidateAsync(string selectedName, string cTextToCode, int nLenTextToCode)
         {
             ClassBarcodeValidationResult result = new()
             {

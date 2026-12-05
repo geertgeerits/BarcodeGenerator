@@ -3,143 +3,143 @@
     internal class ClassBarcodes
     {
         // Global variables for 1D barcode formats
-        public static string cBarcode_CODABAR = string.Empty;
+        internal static string cBarcode_CODABAR = string.Empty;
 
-        public static string cBarcode_CODE_39 = string.Empty;
-        public static string cBarcode_CODE_39_CHECKSUM_MOD_10 = string.Empty;
-        public static string cBarcode_CODE_39_CHECKSUM_MOD_43 = string.Empty;
-        public static string cBarcode_CODE_39_FULL_ASCII = string.Empty;
-        public static string cBarcode_CODE_39_FULL_ASCII_CHECKSUM = string.Empty;
+        internal static string cBarcode_CODE_39 = string.Empty;
+        internal static string cBarcode_CODE_39_CHECKSUM_MOD_10 = string.Empty;
+        internal static string cBarcode_CODE_39_CHECKSUM_MOD_43 = string.Empty;
+        internal static string cBarcode_CODE_39_FULL_ASCII = string.Empty;
+        internal static string cBarcode_CODE_39_FULL_ASCII_CHECKSUM = string.Empty;
 
-        public static string cBarcode_CODE_93 = string.Empty;
-        public static string cBarcode_CODE_93_I = string.Empty;
+        internal static string cBarcode_CODE_93 = string.Empty;
+        internal static string cBarcode_CODE_93_I = string.Empty;
 
-        public static string cBarcode_CODE_128 = string.Empty;
+        internal static string cBarcode_CODE_128 = string.Empty;
 
-        public static string cBarcode_DX_FILM_EDGE = string.Empty;              // DX Film Edge
+        internal static string cBarcode_DX_FILM_EDGE = string.Empty;              // DX Film Edge
 
-        public static string cBarcode_EAN_2 = string.Empty;                     // European Article Number
-        public static string cBarcode_EAN_5 = string.Empty;
-        public static string cBarcode_EAN_8 = string.Empty;
-        public static string cBarcode_EAN_13 = string.Empty;
-        public static string cBarcode_EAN_UPC = string.Empty;
+        internal static string cBarcode_EAN_2 = string.Empty;                     // European Article Number
+        internal static string cBarcode_EAN_5 = string.Empty;
+        internal static string cBarcode_EAN_8 = string.Empty;
+        internal static string cBarcode_EAN_13 = string.Empty;
+        internal static string cBarcode_EAN_UPC = string.Empty;
 
-        public static string cBarcode_GS1_DATABAR = string.Empty;               // General Specifications 1
-        public static string cBarcode_GS1_DATABAR_EXPANDED = string.Empty;
-        public static string cBarcode_GS1_DATABAR_EXPANDED_STACKED = string.Empty;
-        public static string cBarcode_GS1_DATABAR_LIMITED = string.Empty;
-        public static string cBarcode_GS1_DATABAR_OMNI = string.Empty;
-        public static string cBarcode_GS1_DATABAR_STACKED = string.Empty;
-        public static string cBarcode_GS1_DATABAR_STACKED_OMNI = string.Empty;
+        internal static string cBarcode_GS1_DATABAR = string.Empty;               // General Specifications 1
+        internal static string cBarcode_GS1_DATABAR_EXPANDED = string.Empty;
+        internal static string cBarcode_GS1_DATABAR_EXPANDED_STACKED = string.Empty;
+        internal static string cBarcode_GS1_DATABAR_LIMITED = string.Empty;
+        internal static string cBarcode_GS1_DATABAR_OMNI = string.Empty;
+        internal static string cBarcode_GS1_DATABAR_STACKED = string.Empty;
+        internal static string cBarcode_GS1_DATABAR_STACKED_OMNI = string.Empty;
 
-        public static string cBarcode_IMB = string.Empty;                       // Intelligent Mail Barcode
+        internal static string cBarcode_IMB = string.Empty;                       // Intelligent Mail Barcode
 
-        public static string cBarcode_ISBN = string.Empty;                      // International Standard Book Number
+        internal static string cBarcode_ISBN = string.Empty;                      // International Standard Book Number
 
-        public static string cBarcode_ITF = string.Empty;                       // Interleaved Two of Five
-        public static string cBarcode_ITF_14 = string.Empty;
-        public static string cBarcode_ITF_CHECKSUM = string.Empty;
+        internal static string cBarcode_ITF = string.Empty;                       // Interleaved Two of Five
+        internal static string cBarcode_ITF_14 = string.Empty;
+        internal static string cBarcode_ITF_CHECKSUM = string.Empty;
 
-        public static string cBarcode_MSI = string.Empty;                       // Modified Plessey
+        internal static string cBarcode_MSI = string.Empty;                       // Modified Plessey
 
-        public static string cBarcode_PHARMACODE = string.Empty;
+        internal static string cBarcode_PHARMACODE = string.Empty;
 
-        public static string cBarcode_PLESSEY = string.Empty;
+        internal static string cBarcode_PLESSEY = string.Empty;
 
-        public static string cBarcode_PZN = string.Empty;                       // Pharma Central Number
+        internal static string cBarcode_PZN = string.Empty;                       // Pharma Central Number
 
-        public static string cBarcode_RSS_14 = string.Empty;                    // Reduce Space Symbology
-        public static string cBarcode_RSS_EXPANDED = string.Empty;
+        internal static string cBarcode_RSS_14 = string.Empty;                    // Reduce Space Symbology
+        internal static string cBarcode_RSS_EXPANDED = string.Empty;
 
-        public static string cBarcode_UPC_A = string.Empty;                     // Universal Product Code
-        public static string cBarcode_UPC_E = string.Empty;
-        public static string cBarcode_UPC_EAN_EXTENSION = string.Empty;
+        internal static string cBarcode_UPC_A = string.Empty;                     // Universal Product Code
+        internal static string cBarcode_UPC_E = string.Empty;
+        internal static string cBarcode_UPC_EAN_EXTENSION = string.Empty;
 
         // Global variables for 2D barcode formats
-        public static string cBarcode_AZTEC = string.Empty;
-        public static string cBarcode_AZTEC_CODE = string.Empty;
-        public static string cBarcode_AZTEC_RUNE = string.Empty;
+        internal static string cBarcode_AZTEC = string.Empty;
+        internal static string cBarcode_AZTEC_CODE = string.Empty;
+        internal static string cBarcode_AZTEC_RUNE = string.Empty;
 
-        public static string cBarcode_DATA_MATRIX = string.Empty;
+        internal static string cBarcode_DATA_MATRIX = string.Empty;
 
-        public static string cBarcode_MAXICODE = string.Empty;
+        internal static string cBarcode_MAXICODE = string.Empty;
 
-        public static string cBarcode_PDF_417 = string.Empty;                   // Portable Data File 417
-        public static string cBarcode_COMPACT_PDF_417 = string.Empty;
-        public static string cBarcode_MICRO_PDF_417 = string.Empty;
+        internal static string cBarcode_PDF_417 = string.Empty;                   // Portable Data File 417
+        internal static string cBarcode_COMPACT_PDF_417 = string.Empty;
+        internal static string cBarcode_MICRO_PDF_417 = string.Empty;
 
-        public static string cBarcode_QR_CODE = string.Empty;                   // Quick Response Code Model 2 - Standard QR (versions 1–40)
-        public static string cBarcode_QR_CODE_MODEL_1 = string.Empty;           // QR Code Model 1
-        public static string cBarcode_QR_CODE_MODEL_2 = string.Empty;           // QR Code Model 2
-        public static string cBarcode_FRAME_QR_CODE = string.Empty;             // Frame QR Code
-        public static string cBarcode_MICRO_QR_CODE = string.Empty;             // Micro QR Code symbol (versions M1-M4) with error correction level L, M, or Q
-        public static string cBarcode_RMQR_CODE = string.Empty;                 // Rectangular Micro QR Code (versionsR7x43 – R17x139 = 0 - 31)
-        public static string cBarcode_CIRCULAR_QR_CODE = string.Empty;          // Circular QR Code
-        public static string cBarcode_SQRC = string.Empty;                      // Secure Quick Response Code
-        public static string cBarcode_QR_CODE_IMAGE = string.Empty;             // QR Code with image in the center
-        public static string cBarcode_ART_QR_CODE = string.Empty;               // Artistic QR Code
-        public static string cBarcode_ART_MICRO_QR_CODE = string.Empty;         // Artistic Micro QR Code
-        public static string cBarcode_ART_RMQR_CODE = string.Empty;             // Artistic Rectangular Micro QR Code (rMQR Code) (versionsR7x43 – R17x139 = 0 - 31)
-        public static string cBarcode_ART_CIRCULAR_QR_CODE = string.Empty;      // Artistic Circular QR Code
+        internal static string cBarcode_QR_CODE = string.Empty;                   // Quick Response Code Model 2 - Standard QR (versions 1–40)
+        internal static string cBarcode_QR_CODE_MODEL_1 = string.Empty;           // QR Code Model 1
+        internal static string cBarcode_QR_CODE_MODEL_2 = string.Empty;           // QR Code Model 2
+        internal static string cBarcode_FRAME_QR_CODE = string.Empty;             // Frame QR Code
+        internal static string cBarcode_MICRO_QR_CODE = string.Empty;             // Micro QR Code symbol (versions M1-M4) with error correction level L, M, or Q
+        internal static string cBarcode_RMQR_CODE = string.Empty;                 // Rectangular Micro QR Code (versionsR7x43 – R17x139 = 0 - 31)
+        internal static string cBarcode_CIRCULAR_QR_CODE = string.Empty;          // Circular QR Code
+        internal static string cBarcode_SQRC = string.Empty;                      // Secure Quick Response Code
+        internal static string cBarcode_QR_CODE_IMAGE = string.Empty;             // QR Code with image in the center
+        internal static string cBarcode_ART_QR_CODE = string.Empty;               // Artistic QR Code
+        internal static string cBarcode_ART_MICRO_QR_CODE = string.Empty;         // Artistic Micro QR Code
+        internal static string cBarcode_ART_RMQR_CODE = string.Empty;             // Artistic Rectangular Micro QR Code (rMQR Code) (versionsR7x43 – R17x139 = 0 - 31)
+        internal static string cBarcode_ART_CIRCULAR_QR_CODE = string.Empty;      // Artistic Circular QR Code
 
         // Global variables
-        public static int nBarcodeGeneratorIndex;
-        public static int nBarcodeScannerIndex;
-        public static string cBarcodeGeneratorName = string.Empty;
-        public static string cBarcodeScannerName = string.Empty;
-        public static string cBarcodeGeneratorDefault = string.Empty;
-        public static string cBarcodeScannerDefault = string.Empty;
+        internal static int nBarcodeGeneratorIndex;
+        internal static int nBarcodeScannerIndex;
+        internal static string cBarcodeGeneratorName = string.Empty;
+        internal static string cBarcodeScannerName = string.Empty;
+        internal static string cBarcodeGeneratorDefault = string.Empty;
+        internal static string cBarcodeScannerDefault = string.Empty;
 
         // Global variables to control the QR code and image
-        public static string cQRCodeType = string.Empty;                // QR code type: QR Code Model 1, QR Code Model 2, Frame QR Code, Micro QR Code, RMQR, SQRC, QR Code with image in the center or Artistic QR Code
-        public static bool bQRCodeSizeVariable;                         // Control whether the size of the QR code is variable or fixed
-        public static int nQRCodeSizePixels;                            // Size of the QR code in pixels (if the size is fixed)
-        public static int nQRCodeSizeModulesHeight;                     // Height of the rMQR code in modules (if the size is fixed)
-        public static float nQRCodeImageSizePercent;                    // Size of the QR code image as a percentage
-        public static int nQRCodeImageSizeBorder;                       // Size of the QR code image border in pixels
-        public static string cQRCodeFinderPatternShape = string.Empty;  // Shape of the QR code finder pattern shapes
-        public static string cQRCodeModuleShape = string.Empty;         // Shape of the QR code modules
-        public static int nQRCodeQuietZoneSizeCircle;                   // Size of the QR code quiet zone in modules for in the circle
-        public static int nQRCodeQuietZoneSize;                         // Size of the QR code quiet zone in modules
-        public static int nQRCodeQuietZoneSize2;                        // Size of the Micro QR code and rMQR code quiet zone in modules
-        public static int nQRCodeModuleSizePercent;                     // Size of the QR code modules as a percentage
-        public static string cCodeColor = string.Empty;                 // Color of the barcode (text and bars) for the popup color picker
-        public static string cCodeColorFg = string.Empty;               // Foreground color of the barcode (text and bars)
-        public static string cCodeColorBg = string.Empty;               // Background color of the barcode
-        public static string cCodeColorFgArtQRCode = string.Empty;      // Foreground color of the art image
-        public static string cCodeColorBgArtQRCode = string.Empty;      // Background color of the art image
-        public static bool bQRCodeGradientColor;                        // Flag to indicate if the QR code has a gradient
-        public static string cQRCodeGradientColor1 = string.Empty;      // First color of the QR code gradient
-        public static string cQRCodeGradientColor2 = string.Empty;      // Second color of the QR code gradient
-        public static string cQRCodeGradientColor3 = string.Empty;      // Third color of the QR code gradient
-        public static string cQRCodeGradientColor4 = string.Empty;      // Fourth color of the QR code gradient
-        public static string cQRCodeGradientColor5 = string.Empty;      // Fifth color of the QR code gradient
-        public static string cQRCodeGradientColor6 = string.Empty;      // Sixth color of the QR code gradient
-        public static bool bQRCodeGradientColor1Selected;               // Flag to indicate if the QR code has a gradient color 1
-        public static bool bQRCodeGradientColor2Selected;               // Flag to indicate if the QR code has a gradient color 2
-        public static bool bQRCodeGradientColor3Selected;               // Flag to indicate if the QR code has a gradient color 3
-        public static bool bQRCodeGradientColor4Selected;               // Flag to indicate if the QR code has a gradient color 4
-        public static bool bQRCodeGradientColor5Selected;               // Flag to indicate if the QR code has a gradient color 5
-        public static bool bQRCodeGradientColor6Selected;               // Flag to indicate if the QR code has a gradient color 6
-        public static string cQRCodeGradientDirection = string.Empty;   // Direction of the QR code gradient 
-        public static bool bQRCodeBackgroundImage;                      // Flag to indicate if the QR code has a background image
-        public static bool bQRCodeForegroundImage;                      // Flag to indicate if the QR code has a foreground image
-        public static bool bBarcodeWithCaption;                         // Control whether the barcode image should include a caption
-        public static bool bBarcodeWithCircle;                          // Control whether the barcode image should include a circle around the barcode
-        public static string cBorderColor = string.Empty;               // Color of the border around the circle of the barcode
-        public static int nBorderWidth;                                 // Width of the border around the circle of the barcode
-        public static bool bCompressionEnabled;                         // Control whether the barcode text should be compressed before encoding it in the barcode and decompressed after decoding it from the barcode
-        public static string cFileBarcodePng = string.Empty;            // Path and file name of the saved barcode image
-        public static string cFileBarcodeSvg = string.Empty;            // Path and file name of the saved barcode image
+        internal static string cQRCodeType = string.Empty;                // QR code type: QR Code Model 1, QR Code Model 2, Frame QR Code, Micro QR Code, RMQR, SQRC, QR Code with image in the center or Artistic QR Code
+        internal static bool bQRCodeSizeVariable;                         // Control whether the size of the QR code is variable or fixed
+        internal static int nQRCodeSizePixels;                            // Size of the QR code in pixels (if the size is fixed)
+        internal static int nQRCodeSizeModulesHeight;                     // Height of the rMQR code in modules (if the size is fixed)
+        internal static float nQRCodeImageSizePercent;                    // Size of the QR code image as a percentage
+        internal static int nQRCodeImageSizeBorder;                       // Size of the QR code image border in pixels
+        internal static string cQRCodeFinderPatternShape = string.Empty;  // Shape of the QR code finder pattern shapes
+        internal static string cQRCodeModuleShape = string.Empty;         // Shape of the QR code modules
+        internal static int nQRCodeQuietZoneSizeCircle;                   // Size of the QR code quiet zone in modules for in the circle
+        internal static int nQRCodeQuietZoneSize;                         // Size of the QR code quiet zone in modules
+        internal static int nQRCodeQuietZoneSize2;                        // Size of the Micro QR code and rMQR code quiet zone in modules
+        internal static int nQRCodeModuleSizePercent;                     // Size of the QR code modules as a percentage
+        internal static string cCodeColor = string.Empty;                 // Color of the barcode (text and bars) for the popup color picker
+        internal static string cCodeColorFg = string.Empty;               // Foreground color of the barcode (text and bars)
+        internal static string cCodeColorBg = string.Empty;               // Background color of the barcode
+        internal static string cCodeColorFgArtQRCode = string.Empty;      // Foreground color of the art image
+        internal static string cCodeColorBgArtQRCode = string.Empty;      // Background color of the art image
+        internal static bool bQRCodeGradientColor;                        // Flag to indicate if the QR code has a gradient
+        internal static string cQRCodeGradientColor1 = string.Empty;      // First color of the QR code gradient
+        internal static string cQRCodeGradientColor2 = string.Empty;      // Second color of the QR code gradient
+        internal static string cQRCodeGradientColor3 = string.Empty;      // Third color of the QR code gradient
+        internal static string cQRCodeGradientColor4 = string.Empty;      // Fourth color of the QR code gradient
+        internal static string cQRCodeGradientColor5 = string.Empty;      // Fifth color of the QR code gradient
+        internal static string cQRCodeGradientColor6 = string.Empty;      // Sixth color of the QR code gradient
+        internal static bool bQRCodeGradientColor1Selected;               // Flag to indicate if the QR code has a gradient color 1
+        internal static bool bQRCodeGradientColor2Selected;               // Flag to indicate if the QR code has a gradient color 2
+        internal static bool bQRCodeGradientColor3Selected;               // Flag to indicate if the QR code has a gradient color 3
+        internal static bool bQRCodeGradientColor4Selected;               // Flag to indicate if the QR code has a gradient color 4
+        internal static bool bQRCodeGradientColor5Selected;               // Flag to indicate if the QR code has a gradient color 5
+        internal static bool bQRCodeGradientColor6Selected;               // Flag to indicate if the QR code has a gradient color 6
+        internal static string cQRCodeGradientDirection = string.Empty;   // Direction of the QR code gradient 
+        internal static bool bQRCodeBackgroundImage;                      // Flag to indicate if the QR code has a background image
+        internal static bool bQRCodeForegroundImage;                      // Flag to indicate if the QR code has a foreground image
+        internal static bool bBarcodeWithCaption;                         // Control whether the barcode image should include a caption
+        internal static bool bBarcodeWithCircle;                          // Control whether the barcode image should include a circle around the barcode
+        internal static string cBorderColor = string.Empty;               // Color of the border around the circle of the barcode
+        internal static int nBorderWidth;                                 // Width of the border around the circle of the barcode
+        internal static bool bCompressionEnabled;                         // Control whether the barcode text should be compressed before encoding it in the barcode and decompressed after decoding it from the barcode
+        internal static string cFileBarcodePng = string.Empty;            // Path and file name of the saved barcode image
+        internal static string cFileBarcodeSvg = string.Empty;            // Path and file name of the saved barcode image
 
-        // Creating a public dictionaries to store the barcode formats for search operations
-        public static Dictionary<string, string> barcodeSearch = [];
+        // Creating a internal dictionaries to store the barcode formats for search operations
+        internal static Dictionary<string, string> barcodeSearch = [];
 
         /// <summary>
         /// Initialize the barcode formats by assigning the values from the resource file to the global readonly variables
         /// This method can be called in the constructor of the main page or in the startup class of the application
         /// </summary>
-        public static void InitializeBarcodeFormats()
+        internal static void InitializeBarcodeFormats()
         {
             // Global variables for 1D barcode formats
             cBarcode_CODABAR = CodeLang.Barcode_CODABAR_Text;
@@ -225,7 +225,7 @@
         /// <summary>
         /// Initialize the barcode search formats by putting the name of the barcode format in a dictionary
         /// </summary>
-        public static void InitializeBarcodeSearchFormats()
+        internal static void InitializeBarcodeSearchFormats()
         {
             // Clear the dictionary before adding new elements
             barcodeSearch.Clear();
@@ -300,7 +300,7 @@
         /// Put the generator barcode formats in a List string using the ZXing, QRCoder and SkiaSharp.QrCode library for all platforms
         /// </summary>
         /// <returns></returns>
-        public static List<string> GetFormatCodeListGenerator_ZX() => [.. new List<string>
+        internal static List<string> GetFormatCodeListGenerator_ZX() => [.. new List<string>
             {
                 // https://github.com/redth/ZXing.Net.Maui
                 // 1D barcode formats    
@@ -333,7 +333,7 @@
         /// Put the generator barcode formats in a List string using the ZXing, QRCoder and SkiaSharp.QrCode library for Windows
         /// </summary>
         /// <returns></returns>
-        public static List<string> GetFormatCodeListGenerator_ZX_Windows() => [.. new List<string>
+        internal static List<string> GetFormatCodeListGenerator_ZX_Windows() => [.. new List<string>
             {
                 // https://github.com/redth/ZXing.Net.Maui    
                 // 1D barcode formats
@@ -357,7 +357,7 @@
         /// Put the scanner barcode formats in a List string using the ZXing library for all platforms
         /// </summary>
         /// <returns></returns>
-        public static List<string> GetFormatCodeListScanner_ZX() => [.. new List<string>
+        internal static List<string> GetFormatCodeListScanner_ZX() => [.. new List<string>
             {
                 // https://github.com/redth/ZXing.Net.Maui
                 CodeLang.Barcode_AllCodes_Text,
@@ -392,7 +392,7 @@
         /// https://developers.google.com/ml-kit/vision/barcode-scanning/android
         /// </summary>
         /// <returns></returns>
-        public static List<string> GetFormatCodeListScanner_NT_Android() => [.. new List<string>
+        internal static List<string> GetFormatCodeListScanner_NT_Android() => [.. new List<string>
             {
                 // https://github.com/afriscic/BarcodeScanning.Native.Maui
                 CodeLang.Barcode_AllCodes_Text,
@@ -419,7 +419,7 @@
         /// https://developer.apple.com/documentation/avfoundation/avmetadataobject/objecttype
         /// </summary>
         /// <returns></returns>
-        public static List<string> GetFormatCodeListScanner_NT_IOS() => [.. new List<string>
+        internal static List<string> GetFormatCodeListScanner_NT_IOS() => [.. new List<string>
             {
                 // https://github.com/afriscic/BarcodeScanning.Native.Maui    
                 CodeLang.Barcode_AllCodes_Text,
@@ -448,7 +448,7 @@
         /// Put the scanner barcode formats in a List string using the native library for Windows
         /// </summary>
         /// <returns></returns>
-        public static List<string> GetFormatCodeListScanner_NT_Windows() => [.. new List<string>
+        internal static List<string> GetFormatCodeListScanner_NT_Windows() => [.. new List<string>
             {
                 // https://github.com/afriscic/BarcodeScanning.Native.Maui    
                 CodeLang.Barcode_AllCodes_Text,
@@ -501,7 +501,7 @@
         /// <param name="searchKey">The key to locate in the dictionary. This value cannot be null.</param>
         /// <param name="dic">The dictionary to search within. This parameter must not be null.</param>
         /// <returns>The value associated with the specified key if the key exists in the dictionary; otherwise, an empty string.</returns>
-        public static string SearchKeyInDictionary(string searchKey, Dictionary<string, string> dic)
+        internal static string SearchKeyInDictionary(string searchKey, Dictionary<string, string> dic)
         {
             if (!string.IsNullOrEmpty(searchKey))
             {
@@ -522,7 +522,7 @@
         /// <param name="searchValue">The value to locate within the dictionary. This parameter must not be null.</param>
         /// <param name="dic">The dictionary to search within. This parameter must not be null.</param>
         /// <returns>The key associated with the specified value if it exists in the dictionary; otherwise, an empty string.</returns>
-        public static string SearchValueInDictionary(string searchValue, Dictionary<string, string> dic)
+        internal static string SearchValueInDictionary(string searchValue, Dictionary<string, string> dic)
         {
             if (!string.IsNullOrEmpty(searchValue))
             {
@@ -542,7 +542,7 @@
         /// Select the name and index in the generator barcode list
         /// </summary>
         /// <param name="picker"></param>
-        public static void SelectBarcodeGeneratorNameIndex(Picker picker)
+        internal static void SelectBarcodeGeneratorNameIndex(Picker picker)
         {
             // If there is no saved barcode generator name then set it to the default barcode generator name
             if (string.IsNullOrEmpty(cBarcodeGeneratorName))
@@ -577,7 +577,7 @@
         /// Select the name and index in the scanner barcode list
         /// </summary>
         /// <param name="picker"></param>
-        public static void SelectBarcodeScannerNameIndex(Picker picker)
+        internal static void SelectBarcodeScannerNameIndex(Picker picker)
         {
             // If there is no saved barcode scanner name then set it to the default barcode scanner name
             if (string.IsNullOrEmpty(cBarcodeScannerName))
@@ -614,7 +614,7 @@
         /// </summary>
         /// <param name="format"></param>
         /// <returns></returns>
-        public static string GetBarcodeFormatName(string format)
+        internal static string GetBarcodeFormatName(string format)
         {
             string barcodeFormatName;
 

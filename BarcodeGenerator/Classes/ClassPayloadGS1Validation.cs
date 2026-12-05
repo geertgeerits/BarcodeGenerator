@@ -25,7 +25,7 @@ namespace BarcodeGenerator
         private static readonly string _IBAN_CharacterSet = _DIGIT + _UPPERALPHA;
 
         // Error message for GS1 identifier validation
-        public static string cErrorMessage = string.Empty;
+        internal static string cErrorMessage = string.Empty;
 
         /// <summary>
         /// Splits the GS1 identifier into key-value pairs, where the key is surrounded by and left parenthesis and
@@ -76,7 +76,7 @@ namespace BarcodeGenerator
         /// <param name="cPayloadTypeURL">The payload type URL.</param>
         /// <param name="editor">The Editor containing the GS1 identifier string to validate.</param>
         /// <returns>A task that represents the asynchronous operation. The task result contains true if the GS1 identifier is valid; otherwise, false.</returns>
-        public static async Task<bool> IsValidGS1IdentifierAsync(string cPayloadTypeURL, Editor editor)
+        internal static async Task<bool> IsValidGS1IdentifierAsync(string cPayloadTypeURL, Editor editor)
         {
             bool bIsValid = true;
 
@@ -287,134 +287,136 @@ namespace BarcodeGenerator
                 }
             }
 
-            // Character identification formats using the 82-character subset (78 AIs)
+            // Character identification formats using the 82-character subset (88 AIs)
             else if (cKey is "10" or "21" or "22" or "235" or "240" or "241" or "243" or "250" or "251" or "254"
                 or "400" or "401" or "403" or "420" or "427" or "4300" or "4301" or "4302" or "4303" or "4304" or "4305" or "4306"
                 or "4307" or "4308" or "4310" or "4311" or "4312" or "4313" or "4314" or "4315" or "4316"or "4317" or "4318" or "4319" or "4320"
                 or "7002" or "7005" or "7008" or "7009" or "7010" or "7020" or "7021" or "7022" or "7023" or "7041" or "710"
                 or "711" or "712" or "713" or "714" or "715" or "716" or "717"
+                or "7230" or "7231" or "7232" or "7233" or "7234" or "7235" or "7236" or "7237" or "7238" or "7239"
                 or "7240" or "7242" or "7253" or "7254" or "7255" or "7256" or "7257" or "7259"
                 or "8002" or "8004" or "8009" or "8012" or "8020" or "8110" or "8112"
                 or "90" or "91" or "92" or "93" or "94" or "95" or "96" or "97" or "98" or "99")
             {
                 switch (cKey)
                 {
-                    case "7010":                // prodMethod code 7010 - Production Method = 1*2XCHAR ; 1-2 characters from 82-character subset
+                    case "7010":                // prodMethod code 7010 - Production Method = 1*2XCHAR ; 1-2 characters
                         nValueLength = 1;
                         nValueLengthMax = 2;
                         break;
-                    case "427":                 // originSubdivision code 427 - Country Subdivision Code = 1*3XCHAR ; 1-3 characters from 82-character subset
-                    case "7008":                // aquaticSpecies code 7008 - Aquatic Species = 1*3XCHAR ; 1-3 characters from 82-character subset
+                    case "427":                 // originSubdivision code 427 - Country Subdivision Code = 1*3XCHAR ; 1-3 characters
+                    case "7008":                // aquaticSpecies code 7008 - Aquatic Species = 1*3XCHAR ; 1-3 characters
                         nValueLength = 1;
                         nValueLengthMax = 3;
                         break;
-                    case "7041":                // ufrgtUnitType code 7041 - Unit of Freight Type = 1*4XCHAR ; 1-4 characters from 82-character subset
+                    case "7041":                // ufrgtUnitType code 7041 - Unit of Freight Type = 1*4XCHAR ; 1-4 characters
                         nValueLength = 1;
                         nValueLengthMax = 4;
                         break;
-                    case "7009":                // fishingGearType code 7009 - Fishing Gear Type = 1*5XCHAR ; 1-5 characters from 82-character subset
-                        nValueLength = 1;
-                        nValueLengthMax = 5;
-                        break;
-                    case "7255":                // suffix code 7255 - Suffix = 1*10XCHAR ; 1-10 characters from 82-character subset
+                    case "7009":                // fishingGearType code 7009 - Fishing Gear Type = 1*10XCHAR ; 1-10 characters
+                    case "7255":                // suffix code 7255 - Suffix = 1*10XCHAR ; 1-10 characters
                         nValueLength = 1;
                         nValueLengthMax = 10;
                         break;
-                    case "7005":                // catchArea code 7005 - Catch Area = 1*12XCHAR ; 1-12 characters from 82-character subset
+                    case "7005":                // catchArea code 7005 - Catch Area = 1*12XCHAR ; 1-12 characters
                         nValueLength = 1;
                         nValueLengthMax = 12;
                         break;
-                    case "10":                  // lot-code 10 - Batch/Lot identifier = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "21":                  // ser-code 21 - GTIN Serial Number = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "22":                  // cpv-code 22 - Consumer Product Variant (CPV) = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "243":                 // pcn-code 243 - Product Component / Part Number = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "254":                 // glnx-code 254 - GLN extension = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "420":                 // shipToPost code 420 - Ship-to postal code = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "710":                 // nhrnPZN code 710 - National Health Reimbursement Number (NHRN) / Pharmazentralnummer (PZN) = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "711":                 // nhrnCIP code 711 - National Health Reimbursement Number (NHRN) / Classification of Pharmaceutical Products (CIP) = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "712":                 // nhrnCN code 712 - National Health Reimbursement Number (NHRN) / Code National (CN) = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "713":                 // nhrnDRN code 713 - National Health Reimbursement Number (NHRN) / Drug Reimbursement Number (DRN) = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "714":                 // nhrnAIM code 714 - National Health Reimbursement Number (NHRN) / Arzneimittelindex (AIM) = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "715":                 // nhrnUS code 715 - National Health Reimbursement Number (NHRN) / United States = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "716":                 // nhrnAIC code 716 - National Health Reimbursement Number (NHRN) / Australian Medicines Index (AIC) = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "717":                 // nhrnSRN code 717 - National Health Reimbursement Number (NHRN) / Swedish Reimbursement Number (SRN) = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "4318":                // rtnToPost code 4318 - Return-to postal code = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "7020":                // refurbLot code 7020 - Refurbished Lot Number = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "7021":                // funcStat code 7021 - Functional Status = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "7022":                // revStat code 7022 - Revision Status = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "7240":                // protocol code 7240 - Protocol Identifier = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "8002":                // cmtNo code 8002 - Component / Part Number = 1*20XCHAR ; 1-20 characters from 82-character subset
-                    case "8012":                // version code 8012 - Version / Model Number = 1*20XCHAR ; 1-20 characters from 82-character subset
+                    case "10":                  // lot-code 10 - Batch/Lot identifier = 1*20XCHAR ; 1-20 characters
+                    case "21":                  // ser-code 21 - GTIN Serial Number = 1*20XCHAR ; 1-20 characters
+                    case "22":                  // cpv-code 22 - Consumer Product Variant (CPV) = 1*20XCHAR ; 1-20 characters
+                    case "243":                 // pcn-code 243 - Product Component / Part Number = 1*20XCHAR ; 1-20 characters
+                    case "254":                 // glnx-code 254 - GLN extension = 1*20XCHAR ; 1-20 characters
+                    case "420":                 // shipToPost code 420 - Ship-to postal code = 1*20XCHAR ; 1-20 characters
+                    case "710":                 // nhrnPZN code 710 - National Health Reimbursement Number (NHRN) / Pharmazentralnummer (PZN) = 1*20XCHAR ; 1-20 characters
+                    case "711":                 // nhrnCIP code 711 - National Health Reimbursement Number (NHRN) / Classification of Pharmaceutical Products (CIP) = 1*20XCHAR ; 1-20 characters
+                    case "712":                 // nhrnCN code 712 - National Health Reimbursement Number (NHRN) / Code National (CN) = 1*20XCHAR ; 1-20 characters
+                    case "713":                 // nhrnDRN code 713 - National Health Reimbursement Number (NHRN) / Drug Reimbursement Number (DRN) = 1*20XCHAR ; 1-20 characters
+                    case "714":                 // nhrnAIM code 714 - National Health Reimbursement Number (NHRN) / Arzneimittelindex (AIM) = 1*20XCHAR ; 1-20 characters
+                    case "715":                 // nhrnUS code 715 - National Health Reimbursement Number (NHRN) / United States = 1*20XCHAR ; 1-20 characters
+                    case "716":                 // nhrnAIC code 716 - National Health Reimbursement Number (NHRN) / Australian Medicines Index (AIC) = 1*20XCHAR ; 1-20 characters
+                    case "717":                 // nhrnSRN code 717 - National Health Reimbursement Number (NHRN) / Swedish Reimbursement Number (SRN) = 1*20XCHAR ; 1-20 characters
+                    case "4318":                // rtnToPost code 4318 - Return-to postal code = 1*20XCHAR ; 1-20 characters
+                    case "7020":                // refurbLot code 7020 - Refurbished Lot Number = 1*20XCHAR ; 1-20 characters
+                    case "7021":                // funcStat code 7021 - Functional Status = 1*20XCHAR ; 1-20 characters
+                    case "7022":                // revStat code 7022 - Revision Status = 1*20XCHAR ; 1-20 characters
+                    case "7240":                // protocol code 7240 - Protocol Identifier = 1*20XCHAR ; 1-20 characters
+                    case "8002":                // cmtNo code 8002 - Component / Part Number = 1*20XCHAR ; 1-20 characters
+                    case "8012":                // version code 8012 - Version / Model Number = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
                         break;
-                    case "7242":                // gcn-ext-code 7242 - Global Coupon Number Extension = 1*25XCHAR ; 1-25 characters from 82-character subset
-                    case "8020":                // refno-code 8020 - Payment Reference Number = 1*25XCHAR ; 1-25 characters from 82-character subset
+                    case "7242":                // vcn code 7242 - Version Control Number = 1*25XCHAR ; 1-25 characters
+                    case "8020":                // refno-code 8020 - Payment Reference Number = 1*25XCHAR ; 1-25 characters
                         nValueLength = 1;
                         nValueLengthMax = 25;
                         break;
-                    case "235":                 // tpx-code 235 - third-party controlled serialised extension to GTIN = 1*28XCHAR ; 1-28 characters from 82-character subset
+                    case "235":                 // tpx-code 235 - third-party controlled serialised extension to GTIN = 1*28XCHAR ; 1-28 characters
                         nValueLength = 1;
                         nValueLengthMax = 28;
                         break;
-                    case "90":                  // mutual code 90 - Mutually Defined = 1*30XCHAR ; 1-30 characters from 82-character subset
-                    case "240":                 // additionalId code 240 - Additional Product Identification = 1*30XCHAR ; 1-30 characters from 82-character subset
-                    case "241":                 // custPartNo code 241 - Customer Part Number = 1*30XCHAR ; 1-30 characters from 82-character subset
-                    case "250":                 // secondarySerial Number code 250 - Secondary Serial Number = 1*30XCHAR ; 1-30 characters from 82-character subset
-                    case "251":                 // refToSourceParameter code 251 - Reference to Source Parameter = 1*30XCHAR ; 1-30 characters from 82-character subset
-                    case "400":                 // orderNumber code 400 - Purchase Order Number = 1*30XCHAR ; 1-30 characters from 82-character subset
-                    case "401":                 // ginc-code 401 - Global Identification Number for Consignment (GINC) = 1*30XCHAR ; 1 - 30 characters from the 82-character subset
-                    case "403":                 // route code 403 - Route Code = 1*30XCHAR ; 1-30 characters from 82-character subset
-                    case "4308":                // shipToPhone code 4308 - Ship-to phone number = 1*30XCHAR ; 1-30 characters from 82-character subset
-                    case "4319":                // rtnToPhone code 4319 - Return-to phone number = 1*30XCHAR ; 1-30 characters from 82-character subset
-                    case "7002":                // meatCut code 7002 - Meat Cut Code = 1*30XCHAR ; 1-30 characters from 82-character subset
-                    case "7023":                // giaiAssembly code 7023 - Global Individual Asset Identifier (GIAI) Assembly = 1*30XCHAR ; 1-30 characters from 82-character subset
-                    case "8004":                // giai-code 8004 - Global Individual Asset Identifier (GIAI) = 1*30XCHAR  ; 1-30 characters from 82-character subset
+                    case "90":                  // mutual code 90 - Mutually Defined = 1*30XCHAR ; 1-30 characters
+                    case "240":                 // additionalId code 240 - Additional Product Identification = 1*30XCHAR ; 1-30 characters
+                    case "241":                 // custPartNo code 241 - Customer Part Number = 1*30XCHAR ; 1-30 characters
+                    case "250":                 // secondarySerial Number code 250 - Secondary Serial Number = 1*30XCHAR ; 1-30 characters
+                    case "251":                 // refToSourceParameter code 251 - Reference to Source Parameter = 1*30XCHAR ; 1-30 characters
+                    case "400":                 // orderNumber code 400 - Purchase Order Number = 1*30XCHAR ; 1-30 characters
+                    case "401":                 // ginc-code 401 - Global Identification Number for Consignment (GINC) = 1*30XCHAR ; 1 - 30 characters
+                    case "403":                 // route code 403 - Route Code = 1*30XCHAR ; 1-30 characters
+                    case "4308":                // shipToPhone code 4308 - Ship-to phone number = 1*30XCHAR ; 1-30 characters
+                    case "4319":                // rtnToPhone code 4319 - Return-to phone number = 1*30XCHAR ; 1-30 characters
+                    case "7002":                // meatCut code 7002 - Meat Cut Code = 1*30XCHAR ; 1-30 characters
+                    case "7023":                // giaiAssembly code 7023 - Global Individual Asset Identifier (GIAI) Assembly = 1*30XCHAR ; 1-30 characters
+                    case "8004":                // giai-code 8004 - Global Individual Asset Identifier (GIAI) = 1*30XCHAR  ; 1-30 characters
                         nValueLength = 1;
                         nValueLengthMax = 30;
                         break;
-                    case "4300":                // shipToComp code 4300 - Ship-to company name = 1*35XCHAR ; 1-35 characters from 82-character subset
-                    case "4301":                // shipToName code 4301 - Ship-to name = 1*35XCHAR ; 1-35 characters from 82-character subset
-                    case "4310":                // rtnToComp code 4310 - Return-to company name = 1*35XCHAR ; 1-35 characters from 82-character subset
-                    case "4311":                // rtnToName code 4311 - Return-to name = 1*35XCHAR ; 1-35 characters from 82-character subset
-                    case "4320":                // srvDescription code 4320 - Service Description = 1*35XCHAR ; 1-35 characters from 82-character subset
+                    case "4300":                // shipToComp code 4300 - Ship-to company name = 1*35XCHAR ; 1-35 characters
+                    case "4301":                // shipToName code 4301 - Ship-to name = 1*35XCHAR ; 1-35 characters
+                    case "4310":                // rtnToComp code 4310 - Return-to company name = 1*35XCHAR ; 1-35 characters
+                    case "4311":                // rtnToName code 4311 - Return-to name = 1*35XCHAR ; 1-35 characters
+                    case "4320":                // srvDescription code 4320 - Service Description = 1*35XCHAR ; 1-35 characters
                         nValueLength = 1;
                         nValueLengthMax = 35;
                         break;
-                    case "7253":                // familyName code 7253 - Family Name = 1*40XCHAR ; 1-40 characters from 82-character subset
-                    case "7254":                // givenName code 7254 - Given Name = 1*40XCHAR ; 1-40 characters from 82-character subset
-                    case "7259":                // baby code 7259 - Baby Name = 1*40XCHAR ; 1-40 characters from 82-character subset
+                    case "7253":                // familyName code 7253 - Family Name = 1*40XCHAR ; 1-40 characters
+                    case "7254":                // givenName code 7254 - Given Name = 1*40XCHAR ; 1-40 characters
+                    case "7259":                // baby code 7259 - Baby Name = 1*40XCHAR ; 1-40 characters
                         nValueLength = 1;
                         nValueLengthMax = 40;
                         break;
-                    case "8009":                // gsln-code 8009 - Global Shipment Location Number (GSLN) = 1*50XCHAR ; 1-50 characters from 82-character subset
+                    case "8009":                // gsln-code 8009 - Global Shipment Location Number (GSLN) = 1*50XCHAR ; 1-50 characters
                         nValueLength = 1;
                         nValueLengthMax = 50;
                         break;
-                    case "4302":                // shipToAdd1 code 4302 - Ship-to address line 1 = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "4303":                // shipToAdd2 code 4303 - Ship-to address line 2 = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "4304":                // shipToSub code 4304 - Ship-to sub-division = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "4305":                // shipToLocality code 4305 - Ship-to locality = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "4306":                // shipToReg code 4306 - Ship-to region = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "4312":                // rtnToAdd1 code 4312 - Return-to address line 1 = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "4313":                // rtnToAdd2 code 4313 - Return-to address line 2 = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "4314":                // rtnToSub code 4314 - Return-to sub-division = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "4315":                // rtnToLoc code 4315 - Return-to locality = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "4316":                // rtnToReg code 4316 - Return-to region = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "7257":                // personAddr code 7257 - Person Address = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "8110":                // couponIDNA code 8110 - Coupon Identification Number (CIN) = 1*70XCHAR ; 1-70 characters from 82-character subset
-                    case "8112":                // paperlessCouponIDNA code 8112 - Paperless Coupon Identification Number (CIN) = 1*70XCHAR ; 1-70 characters from 82-character subset
+                    case "4302":                // shipToAdd1 code 4302 - Ship-to address line 1 = 1*70XCHAR ; 1-70 characters
+                    case "4303":                // shipToAdd2 code 4303 - Ship-to address line 2 = 1*70XCHAR ; 1-70 characters
+                    case "4304":                // shipToSub code 4304 - Ship-to sub-division = 1*70XCHAR ; 1-70 characters
+                    case "4305":                // shipToLocality code 4305 - Ship-to locality = 1*70XCHAR ; 1-70 characters
+                    case "4306":                // shipToReg code 4306 - Ship-to region = 1*70XCHAR ; 1-70 characters
+                    case "4312":                // rtnToAdd1 code 4312 - Return-to address line 1 = 1*70XCHAR ; 1-70 characters
+                    case "4313":                // rtnToAdd2 code 4313 - Return-to address line 2 = 1*70XCHAR ; 1-70 characters
+                    case "4314":                // rtnToSub code 4314 - Return-to sub-division = 1*70XCHAR ; 1-70 characters
+                    case "4315":                // rtnToLoc code 4315 - Return-to locality = 1*70XCHAR ; 1-70 characters
+                    case "4316":                // rtnToReg code 4316 - Return-to region = 1*70XCHAR ; 1-70 characters
+                    case "7257":                // personAddr code 7257 - Person Address = 1*70XCHAR ; 1-70 characters
+                    case "8110":                // couponIDNA code 8110 - Coupon Identification Number (CIN) = 1*70XCHAR ; 1-70 characters
+                    case "8112":                // paperlessCouponIDNA code 8112 - Paperless Coupon Identification Number (CIN) = 1*70XCHAR ; 1-70 characters
                         nValueLength = 1;
                         nValueLengthMax = 70;
                         break;
-                    case "91" or "92" or "93" or "94" or "95" or "96" or "97" or "98" or "99": // internalCode 91-99 - Internal Company Code = 1*90XCHAR ; 1-90 characters from 82-character subset
-                    case "7256":                // fullName code 7256 - Full Name = 1*90XCHAR ; 1-90 characters from 82-character subset
+                    case "91" or "92" or "93" or "94" or "95" or "96" or "97" or "98" or "99": // internalCode 91-99 - Internal Company Code = 1*90XCHAR ; 1-90 characters
+                    case "7256":                // fullName code 7256 - Full Name = 1*90XCHAR ; 1-90 characters
                         nValueLength = 1;
                         nValueLengthMax = 90;
                         break;
                     case "4307":                // shipToEmail code 4307 - Ship-to email address = 
                     case "4317":                // rtnToEmail code 4317 - Return-to email address =
                         nValueLength = 2;
+                        break;
+                    case "7230" or "7231" or "7232" or "7233" or "7234" or "7235" or "7236" or "7237" or "7238" or "7239":  // certificationRefCode = 2XCHAR 1*28XCHAR
+                        nValueLength = 3;
+                        nValueLengthMax = 30;
                         break;
                 }
 
@@ -631,7 +633,7 @@ namespace BarcodeGenerator
 
             // Boolean
 
-            // BOOLEAN - 1 * 1 DIGIT - 0 / 1 - 0 = false, 1 = true
+            // BOOLEAN - 1 * 1 DIGIT - 0 / 1 - 0 = false, 1 = true - dangerousGoods, authToLeave, sigRequired
             else if (cKey is "4321" or "4322" or "4323")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 1)}  -> 0 / 1";
@@ -664,7 +666,7 @@ namespace BarcodeGenerator
                 listAssociatedAppId.Add("(8020)");
             }
 
-            // 1 * 90 ZCHAR
+            // 1 * 90 ZCHAR - digSig
             else if (cKey is "8030")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 1, 90)}";
@@ -675,20 +677,9 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 2 XCHAR 1 * 28 XCHAR
-            else if (cKey is "7230" or "7231" or "7232" or "7233" or "7234" or "7235" or "7236" or "7237" or "7238" or "7239")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 3, 30)}";
-
-                if (cValue.Length is < 3 or > 30 || !ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
-                {
-                    return false;
-                }
-            }
-
             // Digits
 
-            // 1 DIGIT "/" 1 DIGIT
+            // 1 DIGIT "/" 1 DIGIT - birthSequenceParameter = "7258=" 1DIGIT "/" 1DIGIT
             else if (cKey is "7258")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 3)}  -> 0/0";
@@ -699,7 +690,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 3 DIGIT 1 * 15 DIGIT - ISO currency code
+            // 3 DIGIT 1 * 15 DIGIT - ISO currency code - amountISOCode, priceISOCode
             else if (cKey is "3910" or "3911" or "3912" or "3913" or "3914" or "3915" or "3916" or "3917" or "3918" or "3919"
                 or "3930" or "3931" or "3932" or "3933" or "3934" or "3935" or "3936" or "3937" or "3938" or "3939")
             {
@@ -711,7 +702,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 6 DIGIT ["-"]
+            // 6 DIGIT ["-"] - maxTempFParameter, maxTempCParameter, minTempFParameter, minTempCParameter - 6DIGIT ["-"]
             else if (cKey is "4330" or "4331" or "4332" or "4333")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 6, 7)}  -> 000000 / 000000-";
@@ -728,7 +719,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 18 DIGIT [1 * 2 DIGIT]
+            // 18 DIGIT [1 * 2 DIGIT] - pSimParameter - = "8043=" 18DIGIT [1*2DIGIT]
             else if (cKey is "8043")
             {
                 switch (cValue.Length)
@@ -747,7 +738,7 @@ namespace BarcodeGenerator
 
             // Mixed/others: digits and characters
 
-            // 3 DIGIT 1 * 9 XCHAR - ISO country code
+            // 3 DIGIT 1 * 9 XCHAR - ISO country code - shipToPostISOParameter = "421=" 3DIGIT 1*9XCHAR
             else if (cKey is "421")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 4, 12)}";
@@ -758,7 +749,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 3 DIGIT 1 * 27 XCHAR - ISO country code
+            // 3 DIGIT 1 * 27 XCHAR - ISO country code - processorCode = 3DIGIT 1*27XCHAR
             else if (cKey is "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 4, 30)}";
@@ -782,7 +773,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 6 DIGIT [4 DIGIT] (date/time YYMMDD[hhmm])
+            // 6 DIGIT [4 DIGIT] (date/time YYMMDD[hhmm]) - testByDateParameter = "7011=" 6DIGIT [4DIGIT]
             else if (cKey is "7011")
             {
                 switch (cValue.Length)
@@ -797,7 +788,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 6 DIGIT [6 DIGIT] (date YYMMDD[YYMMDD])
+            // 6 DIGIT [6 DIGIT] (date YYMMDD[YYMMDD]) - harvestDateParameter = "7007=" 6DIGIT[6DIGIT]
             else if (cKey is "7007")
             {
                 switch (cValue.Length)
@@ -812,7 +803,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 8 DIGIT (date YYYYMMDD)
+            // 8 DIGIT (date YYYYMMDD) - dobParameter = "7250=" 8DIGIT 
             else if (cKey is "7250")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 8)}";
@@ -823,7 +814,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 8 DIGIT [2 DIGIT] [2 DIGIT] (date/time YYMMDDhh[mm][ss])
+            // 8 DIGIT [2 DIGIT] [2 DIGIT] (date/time YYMMDDhh[mm][ss]) - prodTimeParameter = "8008=" 8DIGIT[2DIGIT][2DIGIT]
             else if (cKey is "8008")
             {
                 switch (cValue.Length)
@@ -851,7 +842,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 12 DIGIT (date/time YYYYMMDDhhmm)
+            // 12 DIGIT (date/time YYYYMMDDhhmm) - dobTimeParameter = "7251=" 12DIGIT
             else if (cKey is "7251")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 12)}";
@@ -868,25 +859,17 @@ namespace BarcodeGenerator
             else if ((cKey.StartsWith('3') && cKey.Length == 4)
                 || cKey is "8005" or "3950" or "3951" or "3952" or "3953" or "3954" or "3955")
             {
-                // These AIs are excluded from the default 6-digit validation because they have specific validation rules that
-                // are handled separately above
-                if (cKey is not "3900" and not "3901" and not "3902" and not "3903" and not "3904" and not "3905" and not "3906"
-                    and not "3907" and not "3908" and not "3909" and not "3920" and not "3921" and not "3922" and not "3923"
-                    and not "3924" and not "3925" and not "3926" and not "3927" and not "3928" and not "3929"
-                    and not "3940" and not "3941" and not "3942" and not "3943")
+                // Pad the value to nValueLength digits and replace only the value belonging to AI
+                if (cValue.Length < 6)
                 {
-                    // Pad the value to nValueLength digits and replace only the value belonging to AI
-                    if (cValue.Length < 6)
-                    {
-                        cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 6);
-                    }
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 6);
+                }
 
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 6)}";
+                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 6)}";
 
-                    if (cValue.Length > 6 || !ValueIsDigit(cValue))
-                    {
-                        return false;
-                    }
+                if (cValue.Length > 6 || !ValueIsDigit(cValue))
+                {
+                    return false;
                 }
             }
 
@@ -915,7 +898,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cAppId"></param>
         /// <returns></returns>
-        public static string GetKnownGs1AppIDValue(string cAppId)
+        internal static string GetKnownGs1AppIDValue(string cAppId)
         {
             return ClassLoadDataFromFile._knownGs1AppIDs.TryGetValue(cAppId, out string? value) ? value : string.Empty;
         }
@@ -925,7 +908,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cAppId"></param>
         /// <returns></returns>
-        public static string GetKnownGs1AppIDValueFromLangResource(string cAppId)
+        internal static string GetKnownGs1AppIDValueFromLangResource(string cAppId)
         {
             // If the key starts with 3 and the length is 4, if the last character is not 0, then replace the last character with a zero
             if (cAppId.StartsWith('3') && cAppId.Length == 4 && cAppId[^1] != '0')
@@ -960,7 +943,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cAppId"></param>
         /// <returns></returns>
-        public static string GetKnownGs1ValuePattern(string cAppId)
+        internal static string GetKnownGs1ValuePattern(string cAppId)
         {
             return ClassLoadDataFromFile._knownGs1ValuePatterns.TryGetValue(cAppId, out string? value) ? value : string.Empty;
         }
@@ -970,7 +953,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cCountryCode"></param>
         /// <returns></returns>
-        public static int GetKnownIbanLengthValue(string cCountryCode)
+        internal static int GetKnownIbanLengthValue(string cCountryCode)
         {
             return ClassLoadDataFromFile._knownIbanData.TryGetValue(cCountryCode, out int value) ? value : 0;
         }
@@ -1009,7 +992,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cCountryCodeNum"></param>
         /// <returns></returns>
-        public static string GetKnownISOCountry(string cCountryCodeNum)
+        internal static string GetKnownISOCountry(string cCountryCodeNum)
         {
             try
             {
@@ -1066,7 +1049,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cCurrencyCodeNum"></param>
         /// <returns></returns>
-        public static string GetKnownISOCurrency(string cCurrencyCodeNum)
+        internal static string GetKnownISOCurrency(string cCurrencyCodeNum)
         {
             try
             {

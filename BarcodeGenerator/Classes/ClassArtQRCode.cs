@@ -21,7 +21,7 @@ namespace BarcodeGenerator
         /// <param name="text">The text to encode in the QR code.</param>
         /// <returns>An ImageSource pointing to the generated QR code PNG file, or null if the input text is invalid.</returns>
         /// <remarks>!!! Do not use '.WithSize(ClassBarcodes.nQRCodeSizePixels, ClassBarcodes.nQRCodeSizePixels)' for Rectangular Micro QR codes.!!!</remarks>
-        public static async Task<ImageSource?> GenerateArtQrCodeAsync(string text)
+        internal static async Task<ImageSource?> GenerateArtQrCodeAsync(string text)
         {
             if (string.IsNullOrWhiteSpace(text))
             {

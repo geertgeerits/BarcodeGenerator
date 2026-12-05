@@ -11,7 +11,7 @@ namespace BarcodeGenerator
         /// string can be decoded and decompressed to retrieve the original input.</remarks>
         /// <param name="s">The string to compress. Cannot be null.</param>
         /// <returns>A Base64-encoded string representing the compressed input.</returns>
-        public static string CompressToBase64(string s)
+        internal static string CompressToBase64(string s)
         {
             byte[] input = System.Text.Encoding.UTF8.GetBytes(s);
             using MemoryStream ms = new();
@@ -32,7 +32,7 @@ namespace BarcodeGenerator
         /// <param name="base64"></param>
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
-        public static string DecompressFromBase64(string base64)
+        internal static string DecompressFromBase64(string base64)
         {
             if (string.IsNullOrEmpty(base64) || !IsGzipBase64(base64))
             {

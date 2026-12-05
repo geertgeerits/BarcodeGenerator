@@ -12,7 +12,7 @@ namespace BarcodeGenerator
         /// <param name="image"></param>
         /// <param name="fileBarcodePng"></param>
         /// <returns></returns>
-        public static async Task SetImageSourceAsync(BarcodeGeneratorView bgvBarcode, Image image, string fileBarcodePng)
+        internal static async Task SetImageSourceAsync(BarcodeGeneratorView bgvBarcode, Image image, string fileBarcodePng)
         {
             // Check if the barcode with caption or circle is enabled, otherwise return
             if (!ClassBarcodes.bBarcodeWithCaption && !ClassBarcodes.bBarcodeWithCircle)
@@ -52,7 +52,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cText"></param>
         /// <returns></returns>
-        public static async Task ShareBarcodeResultAsync(string cText)
+        internal static async Task ShareBarcodeResultAsync(string cText)
         {
             if (string.IsNullOrEmpty(cText))
             {
@@ -149,7 +149,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cUrl"></param>
         /// <returns></returns>
-        public static async Task OpenWebsiteLinkAsync(string cUrl)
+        internal static async Task OpenWebsiteLinkAsync(string cUrl)
         {
             if (cUrl[..4] is "www." or "WWW.")
             {
@@ -181,7 +181,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cText"></param>
         /// <returns></returns>
-        public static async Task ShareTextAsync(string cText)
+        internal static async Task ShareTextAsync(string cText)
         {
             try
             {
@@ -205,7 +205,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="editor"></param>
         /// <returns></returns>
-        public static async Task PasteFromClipboardAsync(Editor editor)
+        internal static async Task PasteFromClipboardAsync(Editor editor)
         {
             if (!Clipboard.Default.HasText || editor == null)
             {

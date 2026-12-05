@@ -11,7 +11,7 @@ namespace BarcodeGenerator
         /// <param name="cColorBackground">The background color for the circle.</param>
         /// <param name="cBorderColor">The border color for the circle.</param>
         /// <param name="nBorderWidth">The border width for the circle.</param>
-        public static void DrawOuterCircleFromFile(string filePath, string cColorBackground, string cBorderColor, int nBorderWidth)
+        internal static void DrawOuterCircleFromFile(string filePath, string cColorBackground, string cBorderColor, int nBorderWidth)
         {
             // Check if the barcode with circle is enabled, otherwise return
             if (!ClassBarcodes.bBarcodeWithCircle)

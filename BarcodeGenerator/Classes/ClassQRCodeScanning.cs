@@ -14,7 +14,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cImageFile"></param>
         /// <returns></returns>
-        public static string QRCodeDecoderImage(string cImageFile)
+        internal static string QRCodeDecoderImage(string cImageFile)
         {
             using SKBitmap bitmap = SKBitmap.Decode(cImageFile);
             
@@ -32,7 +32,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cImageFile"></param>
         /// <returns></returns>
-        public static string MicroQRCodeDecoderImage(string cImageFile)
+        internal static string MicroQRCodeDecoderImage(string cImageFile)
         {
             using SKBitmap bitmap = SKBitmap.Decode(cImageFile);
 
@@ -50,7 +50,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cImageFile"></param>
         /// <returns></returns>
-        public static string RectangularQRCodeDecoderImage(string cImageFile)
+        internal static string RectangularQRCodeDecoderImage(string cImageFile)
         {
             using SKBitmap bitmap = SKBitmap.Decode(cImageFile);
 

@@ -5,30 +5,30 @@
         // Global variables for Payload Types - https://github.com/Shane32/QRCoder
         // https://www.europeanpaymentscouncil.eu/sites/default/files/KB/files/EPC069-12%20v2.1%20Quick%20Response%20Code%20-%20Guidelines%20to%20Enable%20the%20Data%20Capture%20for%20the%20Initiation%20of%20a%20SCT.pdf
         // https://en.wikipedia.org/wiki/EPC_QR_code
-        public static string cPayloadType_WIFI = string.Empty;
-        public static string cPayloadType_URL = string.Empty;
-        public static string cPayloadType_BOOKMARK = string.Empty;
-        public static string cPayloadType_MAIL = string.Empty;
-        public static string cPayloadType_SMS = string.Empty;
-        public static string cPayloadType_MMS = string.Empty;
-        public static string cPayloadType_GEOLOCATION = string.Empty;
-        public static string cPayloadType_PHONENUMBER = string.Empty;
-        public static string cPayloadType_WHATSAPPMESSAGE = string.Empty;
-        public static string cPayloadType_CONTACTDATA = string.Empty;
-        public static string cPayloadType_CALENDAREVENT = string.Empty;
-        public static string cPayloadType_SEPACREDITTRANSFER = string.Empty;
-        public static string cPayloadType_GS1DIGITALLINK = string.Empty;
-        public static string cPayloadType_GS1QRCODE = string.Empty;
+        internal static string cPayloadType_WIFI = string.Empty;
+        internal static string cPayloadType_URL = string.Empty;
+        internal static string cPayloadType_BOOKMARK = string.Empty;
+        internal static string cPayloadType_MAIL = string.Empty;
+        internal static string cPayloadType_SMS = string.Empty;
+        internal static string cPayloadType_MMS = string.Empty;
+        internal static string cPayloadType_GEOLOCATION = string.Empty;
+        internal static string cPayloadType_PHONENUMBER = string.Empty;
+        internal static string cPayloadType_WHATSAPPMESSAGE = string.Empty;
+        internal static string cPayloadType_CONTACTDATA = string.Empty;
+        internal static string cPayloadType_CALENDAREVENT = string.Empty;
+        internal static string cPayloadType_SEPACREDITTRANSFER = string.Empty;
+        internal static string cPayloadType_GS1DIGITALLINK = string.Empty;
+        internal static string cPayloadType_GS1QRCODE = string.Empty;
 
         // Global variables
-        public static int nPayloadTypeIndex;                        // Index of the payload type in the list of payload types
-        public static string cPayloadType = string.Empty;           // Name of the payload type - used for sharing the payload with the name in the text
-        public static string cPayloadCaption = string.Empty;        // Caption text for the payload - used for sharing the payload with the caption in the text
-        public static string cPayloadTypeDefault = string.Empty;    // Default payload type name - used for sharing the payload with the default name in the text
-        public static string cPayloadResult = string.Empty;         // Result of the payload type - used for sharing the payload with the result in the text
+        internal static int nPayloadTypeIndex;                        // Index of the payload type in the list of payload types
+        internal static string cPayloadType = string.Empty;           // Name of the payload type - used for sharing the payload with the name in the text
+        internal static string cPayloadCaption = string.Empty;        // Caption text for the payload - used for sharing the payload with the caption in the text
+        internal static string cPayloadTypeDefault = string.Empty;    // Default payload type name - used for sharing the payload with the default name in the text
+        internal static string cPayloadResult = string.Empty;         // Result of the payload type - used for sharing the payload with the result in the text
 
-        // Creating a public dictionaries to store the payload types for search operations
-        public static Dictionary<string, string> payloadSearch = [];
+        // Creating a internal dictionaries to store the payload types for search operations
+        internal static Dictionary<string, string> payloadSearch = new Dictionary<string, string>();
 
         /// <summary>
         /// Initializes static payload type fields with their corresponding values.
@@ -36,7 +36,7 @@
         /// <remarks>Call this method before accessing any payload type fields to ensure they are properly
         /// initialized. This method is typically used during application startup or prior to using features that depend
         /// on payload type values.</remarks>
-        public static void InitializePayloadTypes()
+        internal static void InitializePayloadTypes()
         {
             cPayloadType_WIFI = CodeLang.PayloadType_WIFI_Text;
             cPayloadType_URL = CodeLang.PayloadType_URL_Text;
@@ -63,7 +63,7 @@
         /// <remarks>This method clears any existing payload type mappings and repopulates the internal
         /// dictionary with the standard set of payload types. Call this method before performing payload type
         /// lookups to ensure the dictionary is correctly initialized.</remarks>
-        public static void InitializePayloadSearchTypes()
+        internal static void InitializePayloadSearchTypes()
         {
             // Clear the dictionary before adding new elements
             payloadSearch.Clear();
@@ -95,7 +95,7 @@
         /// formats.</remarks>
         /// <returns>A list of strings representing the supported QR code payload types. The list is sorted alphabetically
         /// without regard to case.</returns>
-        public static List<string> GetQRCodePayloadTypes() => [.. new List<string>
+        internal static List<string> GetQRCodePayloadTypes() => [.. new List<string>
             {
                 CodeLang.PayloadType_WIFI_Text,
                 CodeLang.PayloadType_URL_Text,
@@ -117,7 +117,7 @@
         /// Select the name and index in the payload type list
         /// </summary>
         /// <param name="picker"></param>
-        public static void SelectPayloadTypeIndex(Picker picker)
+        internal static void SelectPayloadTypeIndex(Picker picker)
         {
             // If there is no saved payload type name then set it to the default payload type name
             if (string.IsNullOrEmpty(cPayloadType))
@@ -158,7 +158,7 @@
         /// immediately; callers should not rely on its completion for further logic.</remarks>
         /// <param name="text">The payload text to process and share. This can be a URL, Wi‑Fi QR payload, telephone number, vCard,
         /// calendar event, or other supported format. Cannot be null or whitespace.</param>
-        public static async Task SharePayloadTypes(string text)
+        internal static async Task SharePayloadTypes(string text)
         {
             if (string.IsNullOrWhiteSpace(text))
             {
