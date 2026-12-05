@@ -287,10 +287,10 @@ namespace BarcodeGenerator
                 }
             }
 
-            // Character identification formats (76 AIs)
+            // Character identification formats using the 82-character subset (78 AIs)
             else if (cKey is "10" or "21" or "22" or "235" or "240" or "241" or "243" or "250" or "251" or "254"
                 or "400" or "401" or "403" or "420" or "427" or "4300" or "4301" or "4302" or "4303" or "4304" or "4305" or "4306"
-                or "4308" or "4310" or "4311" or "4312" or "4313" or "4314" or "4315" or "4316" or "4318" or "4319" or "4320"
+                or "4307" or "4308" or "4310" or "4311" or "4312" or "4313" or "4314" or "4315" or "4316"or "4317" or "4318" or "4319" or "4320"
                 or "7002" or "7005" or "7008" or "7009" or "7010" or "7020" or "7021" or "7022" or "7023" or "7041" or "710"
                 or "711" or "712" or "713" or "714" or "715" or "716" or "717"
                 or "7240" or "7242" or "7253" or "7254" or "7255" or "7256" or "7257" or "7259"
@@ -407,30 +407,141 @@ namespace BarcodeGenerator
                         nValueLength = 1;
                         nValueLengthMax = 70;
                         break;
-                    case "91":                  // internalCode 91 - Internal Company Code = 1*90XCHAR ; 1-90 characters from 82-character subset
-                    case "92":                  // internalCode 92 - Internal Company Code = 1*90XCHAR ; 1-90 characters from 82-character subset
-                    case "93":                  // internalCode 93 - Internal Company Code = 1*90XCHAR ; 1-90 characters from 82-character subset
-                    case "94":                  // internalCode 94 - Internal Company Code = 1*90XCHAR ; 1-90 characters from 82-character subset
-                    case "95":                  // internalCode 95 - Internal Company Code = 1*90XCHAR ; 1-90 characters from 82-character subset
-                    case "96":                  // internalCode 96 - Internal Company Code = 1*90XCHAR ; 1-90 characters from 82-character subset
-                    case "97":                  // internalCode 97 - Internal Company Code = 1*90XCHAR ; 1-90 characters from 82-character subset
-                    case "98":                  // internalCode 98 - Internal Company Code = 1*90XCHAR ; 1-90 characters from 82-character subset
-                    case "99":                  // internalCode 99 - Internal Company Code = 1*90XCHAR ; 1-90 characters from 82-character subset
+                    case "91" or "92" or "93" or "94" or "95" or "96" or "97" or "98" or "99": // internalCode 91-99 - Internal Company Code = 1*90XCHAR ; 1-90 characters from 82-character subset
                     case "7256":                // fullName code 7256 - Full Name = 1*90XCHAR ; 1-90 characters from 82-character subset
                         nValueLength = 1;
                         nValueLengthMax = 90;
                         break;
+                    case "4307":                // shipToEmail code 4307 - Ship-to email address = 
+                    case "4317":                // rtnToEmail code 4317 - Return-to email address =
+                        nValueLength = 2;
+                        break;
                 }
 
-                // If the GS1 identifier does not have a length of nValueLength-nValueLengthMax characters, return false
-                if (cValue.Length < nValueLength || cValue.Length > nValueLengthMax)
+                // If the value length is smaller or greater than the expected length, return false
+                switch (nValueLengthMax)
                 {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, nValueLength, nValueLengthMax)}";
-                    return false;
+                    case 0:
+                        if (cValue.Length != nValueLength)
+                        {
+                            cErrorMessage = $"{string.Format(CodeLang.ErrorLengthCharacters_Text, nValueLength)}";
+                            return false;
+                        }
+                        break;
+                    default:
+                        if (cValue.Length < nValueLength || cValue.Length > nValueLengthMax)
+                        {
+                            cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, nValueLength, nValueLengthMax)}";
+                            return false;
+                        }
+                        break;
                 }
 
                 // The characters of the GS1 identifier must be from the 82-character subset
-                else if (!ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
+                if (!ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
+                {
+                    return false;
+                }
+            }
+
+            // Numeric identification formats without check digit (46 AIs)
+            else if (cKey is "20" or "30" or "37" or "242" or "422" or "423" or "424" or "425" or "426"
+                or "3900" or "3901" or "3902" or "3903" or "3904" or "3905" or "3906" or "3907" or "3908" or "3909" or "3920"
+                or "3921" or "3922" or "3923" or "3924" or "3925" or "3926" or "3927" or "3928" or "3929"
+                or "3940" or "3941" or "3942" or "3943" or "4309" or "7001" or "7004" or "7241" or "7252"
+                or "8001" or "8011" or "8019" or "8026" or "8040" or "8041" or "8042" or "8111")
+            {
+                switch (cKey)
+                {
+                    case "7252":                //bioSex = 1 DIGIT
+                        nValueLength = 1;
+                        break;
+                    case "7004":                // activePotency = 1-4 DIGIT 
+                        nValueLength = 1;
+                        nValueLengthMax = 4;
+                        break;
+                    case "242":                 // mtoVariant = 1-6 DIGIT
+                        nValueLength = 1;
+                        nValueLengthMax = 6;
+                        break;
+                    case "30":                  // varCount = 1-8 DIGIT
+                    case "37":                  // count = 1-8 DIGIT
+                        nValueLength = 1;
+                        nValueLengthMax = 8;
+                        break;
+                    case "8019":                // srin code = 1-10 DIGIT
+                        nValueLength = 1;
+                        nValueLengthMax = 10;
+                        break;
+                    case "8011":                // cpsn code = 1-12 DIGIT
+                        nValueLength = 1;
+                        nValueLengthMax = 12;
+                        break;
+                    case "3900" or "3901" or "3902" or "3903" or "3904" or "3905" or "3906" or "3907" or "3908" or "3909":  // amount = 1-15 DIGIT
+                    case "3920" or "3921" or "3922" or "3923" or "3924" or "3925" or "3926" or "3927" or "3928" or "3929":  // priceCode = 1-15 DIGIT
+                        nValueLength = 1;
+                        nValueLengthMax = 15;
+                        break;
+                    case "20":                  // variant code = 2 DIGIT
+                    case "7241":                // aidcMediaType = 2 DIGIT
+                        nValueLength = 2;
+                        break;
+                    case "422":                 // origin = 3 DIGIT
+                    case "424":                 // countryProcess = 3 DIGIT
+                    case "426":                 // countryFullProcess = 3 DIGIT
+                        nValueLength = 3;
+                        break;
+                    case "3940" or "3941" or "3942" or "3943":  // percentOffCode = 4 DIGIT
+                    case "8111":                // points = 4 DIGIT
+                        nValueLength = 4;
+                        break;
+                    case "7001":                // nsn code = 13 DIGIT
+                        nValueLength = 13;
+                        break;
+                    case "8001":                // dimensions = 14 DIGIT
+                        nValueLength = 14;
+                        break;
+                    case "8040":                // imei = 15 DIGIT
+                    case "8041":                // imei2 = 15 DIGIT
+                        nValueLength = 15;
+                        break;
+                    case "423":                 // scountryInitialProcess = 3 DIGIT 1-12 DIGIT
+                    case "425":                 // countryDisassembly = 3 DIGIT 1-12 DIGIT
+                        nValueLength = 4;
+                        nValueLengthMax = 15;
+                        break;
+                    case "8026":                // itipContent = 14 DIGIT 2 DIGIT 2  DIGIT
+                        nValueLength = 18;
+                        break;
+                    case "4309":                // shipToGeo = 20 DIGIT
+                        nValueLength = 20;
+                        break;
+                    case "8042":                // eSim = 32 DIGIT
+                        nValueLength = 32;
+                        break;
+                }
+
+                // If the value length is greater than the expected length, return false
+                switch (nValueLengthMax)
+                {
+                    case 0:
+                        if (cValue.Length != nValueLength)
+                        {
+                            cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, nValueLength)}";
+                            return false;
+                        }
+                        break;
+                    default:
+                        if (cValue.Length < nValueLength || cValue.Length > nValueLengthMax)
+                        {
+                            cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, nValueLength, nValueLengthMax)}";
+                            return false;
+                        }
+                        break;
+                }
+
+                // The characters of the GS1 identifier must be numeric
+                if (!ValueIsDigit(cValue))
                 {
                     return false;
                 }
@@ -488,41 +599,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // Key qualifier formats ( x 9 -> 3)
-
-            // cpsn-code 8011 - CPID Serial Number = 1*12DIGIT ; 1-12 digits
-            else if (cKey == "8011")
-            {
-                // If the GS1 identifier does not have a length of 1-12 digits, return false
-                if (cValue.Length is < 1 or > 12)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 1, 12)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be numeric
-                if (!ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // srin-code 8019 - Service Relation Instance Number = 1*10DIGIT ; 1-10 digits
-            else if (cKey == "8019")
-            {
-                // If the GS1 identifier does not have a length of 1-10 digits, return false
-                if (cValue.Length is < 1 or > 10)
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 1, 10)}";
-                    return false;
-                }
-
-                // The characters of the GS1 identifier must be numeric
-                if (!ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
+            // Key qualifier formats ( x 9 -> 1)
 
             // uic-ext-code 7040 - GS1 UIC with Extension 1 and Importer Index = 1DIGIT 3XCHAR ; 1 digit then 3 characters from 82-character subset
             else if (cKey == "7040")
@@ -551,7 +628,7 @@ namespace BarcodeGenerator
             }
 
             // Data attributes
-            
+
             // Boolean
 
             // BOOLEAN - 1 * 1 DIGIT - 0 / 1 - 0 = false, 1 = true
@@ -598,17 +675,6 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 2 XCHAR
-            else if (cKey is "4307" or "4317")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthCharacters_Text, 2)}";
-
-                if (cValue.Length != 2 || !ValueIsInCharacterSubset(cValue, _XCHAR_82CharacterSubset))
-                {
-                    return false;
-                }
-            }
-
             // 2 XCHAR 1 * 28 XCHAR
             else if (cKey is "7230" or "7231" or "7232" or "7233" or "7234" or "7235" or "7236" or "7237" or "7238" or "7239")
             {
@@ -622,101 +688,12 @@ namespace BarcodeGenerator
 
             // Digits
 
-            // 1 * 4 DIGIT
-            else if (cKey is "7004")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 1, 4)}";
-
-                if (cValue.Length is < 1 or > 4 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // 1 * 6 DIGIT
-            else if (cKey is "242")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 1, 6)}";
-
-                if (cValue.Length is < 1 or > 6 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // 1 * 8 DIGIT
-            else if (cKey is "30" or "37")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 1, 8)}";
-
-                if (cValue.Length is < 1 or > 8 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // 1 * 15 DIGIT
-            else if (cKey is "3900" or "3901" or "3902" or "3903" or "3904" or "3905" or "3906" or "3907" or "3908" or "3909"
-                or "3920" or "3921" or "3922" or "3923" or "3924" or "3925" or "3926" or "3927" or "3928" or "3929")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 1, 15)}";
-
-                if (cValue.Length is < 1 or > 15 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // 1 DIGIT
-            else if (cKey is "7252")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 1)}";
-
-                if (cValue.Length != 1 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
             // 1 DIGIT "/" 1 DIGIT
             else if (cKey is "7258")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 3)}  -> 0/0";
 
                 if (cValue.Length != 3 || !ValueIsDigit(cValue[..1]) || cValue[1] != '/' || !ValueIsDigit(cValue[2..]))
-                {
-                    return false;
-                }
-            }
-
-            // 2 DIGIT
-            else if (cKey is "20" or "7241")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 2)}";
-
-                if (cValue.Length != 2 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // 3 DIGIT
-            else if (cKey is "422" or "424" or "426")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 3)}";
-
-                if (cValue.Length != 3 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // 3 DIGIT 1 * 12 DIGIT
-            else if (cKey is "423" or "425")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, 15)}";
-
-                if (cValue.Length is < 4 or > 15 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
@@ -729,17 +706,6 @@ namespace BarcodeGenerator
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, 18)}";
 
                 if (cValue.Length is < 4 or > 18 || !ValueIsDigit(cValue) || !IsKnownISOCurrencyCode(cValue[..3]))
-                {
-                    return false;
-                }
-            }
-
-            // 4 DIGIT
-            else if (cKey is "3940" or "3941" or "3942" or "3943" or "8111")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 4)}";
-
-                if (cValue.Length != 4 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
@@ -762,50 +728,6 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 13 DIGIT
-            else if (cKey is "7001")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 13)}";
-
-                if (cValue.Length != 13 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // 14 DIGIT
-            else if (cKey is "8001")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 14)}";
-
-                if (cValue.Length != 14 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // 14 DIGIT 2 DIGIT 2 DIGIT
-            else if (cKey is "8026")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 18)}";
-
-                if (cValue.Length != 18 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // 15 DIGIT
-            else if (cKey is "8040" or "8041")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 15)}";
-
-                if (cValue.Length != 15 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
             // 18 DIGIT [1 * 2 DIGIT]
             else if (cKey is "8043")
             {
@@ -820,28 +742,6 @@ namespace BarcodeGenerator
                     default:
                         cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 18, 20)}";
                         return false;
-                }
-            }
-
-            // 20 DIGIT
-            else if (cKey is "4309")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 20)}";
-
-                if (cValue.Length != 20 || !ValueIsDigit(cValue))
-                {
-                    return false;
-                }
-            }
-
-            // 32 DIGIT
-            else if (cKey is "8042")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 32)}";
-
-                if (cValue.Length != 32 || !ValueIsDigit(cValue))
-                {
-                    return false;
                 }
             }
 
@@ -966,19 +866,27 @@ namespace BarcodeGenerator
 
             // 6 DIGIT
             else if ((cKey.StartsWith('3') && cKey.Length == 4)
-                || cKey is "8005" or "3950" or "3951" or "3952" or "3953" or "3954" or "3955" )
+                || cKey is "8005" or "3950" or "3951" or "3952" or "3953" or "3954" or "3955")
             {
-                // Pad the value to nValueLength digits and replace only the value belonging to AI
-                if (cValue.Length < 6)
+                // These AIs are excluded from the default 6-digit validation because they have specific validation rules that
+                // are handled separately above
+                if (cKey is not "3900" and not "3901" and not "3902" and not "3903" and not "3904" and not "3905" and not "3906"
+                    and not "3907" and not "3908" and not "3909" and not "3920" and not "3921" and not "3922" and not "3923"
+                    and not "3924" and not "3925" and not "3926" and not "3927" and not "3928" and not "3929"
+                    and not "3940" and not "3941" and not "3942" and not "3943")
                 {
-                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 6);
-                }
-                
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 6)}";
+                    // Pad the value to nValueLength digits and replace only the value belonging to AI
+                    if (cValue.Length < 6)
+                    {
+                        cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 6);
+                    }
 
-                if (cValue.Length > 6 || !ValueIsDigit(cValue))
-                {
-                    return false;
+                    cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 6)}";
+
+                    if (cValue.Length > 6 || !ValueIsDigit(cValue))
+                    {
+                        return false;
+                    }
                 }
             }
 
