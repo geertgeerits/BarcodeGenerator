@@ -1159,4 +1159,7 @@ Aby zmienić rozmiar kodu QR wewnątrz okręgu, dostosuj strefę ciszy w ustawie
   <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
     <value>Wymagany identyfikator powiązanej aplikacji: {0}</value>
   </data>
+  <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
+    <value>Identyfikator aplikacji {0} może wystąpić tylko raz.</value>
+  </data>
 </root>

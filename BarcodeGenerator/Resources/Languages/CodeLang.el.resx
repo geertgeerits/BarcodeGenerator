@@ -1159,4 +1159,7 @@
   <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
     <value>Υποχρεωτικό αναγνωριστικό συσχετισμένης εφαρμογής: {0}</value>
   </data>
+  <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
+    <value>Το αναγνωριστικό εφαρμογής {0} μπορεί να εμφανιστεί μόνο μία φορά.</value>
+  </data>
 </root>

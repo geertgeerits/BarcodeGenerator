@@ -1158,4 +1158,7 @@ Um die Größe des QR-Codes innerhalb des Kreises zu ändern, passen Sie die Ruh
   <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
     <value>Erforderliche zugehörige Anwendungskennung: {0}</value>
   </data>
+  <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
+    <value>Die Anwendungskennung {0} darf nur einmal vorkommen.</value>
+  </data>
 </root>

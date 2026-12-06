@@ -1097,6 +1097,15 @@ namespace BarcodeGenerator.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The application identifier {0} can appear only once..
+        /// </summary>
+        internal static string ErrorGS1AppIDAllowedOnce_Text {
+            get {
+                return ResourceManager.GetString("ErrorGS1AppIDAllowedOnce_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mandatory associated application identifier: {0}.
         /// </summary>
         internal static string ErrorGS1AppIDAssociated_Text {

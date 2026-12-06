@@ -1157,4 +1157,7 @@ Microsoft, Microsoft Store, Microsoft Store লোগো এবং Windows হ�
   <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
     <value>আবশ্যিক সংশ্লিষ্ট অ্যাপ্লিকেশন শনাক্তকারী: {0}</value>
   </data>
+  <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
+    <value>অ্যাপ্লিকেশন শনাক্তকারী {0} কেবল একবারই থাকতে পারে।</value>
+  </data>
 </root>

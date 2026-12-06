@@ -1159,4 +1159,7 @@ Untuk mengubah ukuran kode QR di dalam lingkaran, sesuaikan zona senyap (*quiet 
   <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
     <value>Pengidentifikasi aplikasi terkait yang wajib: {0}</value>
   </data>
+  <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
+    <value>Pengidentifikasi aplikasi {0} hanya boleh muncul satu kali.</value>
+  </data>
 </root>

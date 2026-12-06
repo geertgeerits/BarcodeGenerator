@@ -1159,4 +1159,7 @@ Microsoft, Microsoft Store, логотип Microsoft Store и Windows являю
   <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
     <value>Обязательный идентификатор связанного приложения: {0}</value>
   </data>
+  <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
+    <value>Идентификатор приложения {0} может встречаться только один раз.</value>
+  </data>
 </root>

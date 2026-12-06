@@ -1159,4 +1159,7 @@ Pour modifier la taille du code QR à l'intérieur du cercle, ajustez la zone de
   <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
     <value>Identifiant d’application associée obligatoire : {0}</value>
   </data>
+  <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
+    <value>L’identifiant d’application {0} ne peut apparaître qu’une seule fois.</value>
+  </data>
 </root>

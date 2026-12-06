@@ -1160,4 +1160,7 @@
   <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
     <value>معرّف التطبيق المرتبط الإلزامي: {0}</value>
   </data>
+  <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
+    <value>لا يمكن أن يظهر مُعرِّف التطبيق {0} إلا مرة واحدة فقط.</value>
+  </data>
 </root>

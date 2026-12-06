@@ -1160,4 +1160,7 @@ Microsoft, Microsoft Store, Microsoft Store 로고 및 Windows는 Microsoft Corp
   <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
     <value>필수 연결 애플리케이션 식별자: {0}</value>
   </data>
+  <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
+    <value>애플리케이션 식별자 {0}은(는) 한 번만 나타날 수 있습니다.</value>
+  </data>
 </root>

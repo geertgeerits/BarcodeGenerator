@@ -1159,4 +1159,7 @@ To change the size of the QR code within the circle, adjust the quiet zone in th
   <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
     <value>Mandatory associated application identifier: {0}</value>
   </data>
+  <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
+    <value>The application identifier {0} can appear only once.</value>
+  </data>
 </root>
