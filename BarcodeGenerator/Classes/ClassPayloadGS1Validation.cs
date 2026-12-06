@@ -201,16 +201,16 @@ namespace BarcodeGenerator
                         break;
                     case "01":                  // gtin-code 01 - Global Trade Item Number (GTIN) = 14DIGIT ; GTIN-8, GTIN-12 and GTIN-13 SHALL be expressed as 14 digits, with leading zeroes serving as filler digits
                         nValueLength = 14;
-                        listNotAllowedAppId.Add("(02)"); listNotAllowedAppId.Add("(37)"); listNotAllowedAppId.Add("(255)");
+                        listNotAllowedAppId.AddRange(new[] { "(02)", "(37)", "(255)" });
                         break;
                     case "02":                  // content 02 = 14DIGIT
                         nValueLength = 14;
-                        listMissingAppId.Add("(00)"); listMissingAppId.Add("(37)");
+                        listMissingAppId.AddRange(new[] { "(00)", "(37)" });
                         break;
                     case "8006":                // itip-code 8006 - International Ticketing Information Protocol (ITIP) = 14DIGIT 2DIGIT 2DIGIT ; 14 digits then 2 digits then 2 digits
                         nValueLength = 14;
                         nValueLengthMax = 18;
-                        listNotAllowedAppId.Add("(01)"); listNotAllowedAppId.Add("(37)");
+                        listNotAllowedAppId.AddRange(new[] { "(01)", "(37)" });
                         break;
                     case "402":                 // gsin-code 402 - Global Shipment Identification Number (GSIN) = 17DIGIT ; exactly 17 digits
                         nValueLength = 17;
@@ -406,7 +406,7 @@ namespace BarcodeGenerator
                     case "7259":                // baby-code 7259 - Baby Name = 1*40XCHAR ; 1-40 characters
                         nValueLength = 1;
                         nValueLengthMax = 40;
-                        listNotAllowedAppId.Add("(7253)"); listNotAllowedAppId.Add("(7254)"); listNotAllowedAppId.Add("(7255)"); listNotAllowedAppId.Add("(7256)");
+                        listNotAllowedAppId.AddRange(new[] { "(7253)", "(7254)", "(7255)", "(7256)" });
                         break;
                     case "8009":                // gsln-code 8009 - Global Shipment Location Number (GSLN) = 1*50XCHAR ; 1-50 characters
                         nValueLength = 1;
@@ -435,7 +435,7 @@ namespace BarcodeGenerator
                     case "7256":                // fullName-code 7256 - Full Name = 1*90XCHAR ; 1-90 characters
                         nValueLength = 1;
                         nValueLengthMax = 90;
-                        listNotAllowedAppId.Add("(7253)"); listNotAllowedAppId.Add("(7254)"); listNotAllowedAppId.Add("(7255)"); listNotAllowedAppId.Add("(7259)");
+                        listNotAllowedAppId.AddRange(new[] { "(7253)", "(7254)", "(7255)", "(7259)" });
                         break;
                     case "4307":                // shipToEmail-code 4307 - Ship-to email address = 
                     case "4317":                // rtnToEmail-code 4317 - Return-to email address =
@@ -509,19 +509,16 @@ namespace BarcodeGenerator
                     case "3900" or "3901" or "3902" or "3903" or "3904" or "3905" or "3906" or "3907" or "3908" or "3909":  // amount = 1-15 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 15;
-                        listNotAllowedAppId.Add("(3910)"); listNotAllowedAppId.Add("(3911)"); listNotAllowedAppId.Add("(3912)"); listNotAllowedAppId.Add("(3913)"); listNotAllowedAppId.Add("(3914)");
-                        listNotAllowedAppId.Add("(3915)"); listNotAllowedAppId.Add("(3916)"); listNotAllowedAppId.Add("(3917)"); listNotAllowedAppId.Add("(3918)"); listNotAllowedAppId.Add("(3919)");
-                        listNotAllowedAppId.Add("(3940)"); listNotAllowedAppId.Add("(3941)"); listNotAllowedAppId.Add("(3942)"); listNotAllowedAppId.Add("(3943)"); listNotAllowedAppId.Add("(3944)");
-                        listNotAllowedAppId.Add("(3945)"); listNotAllowedAppId.Add("(3946)"); listNotAllowedAppId.Add("(3947)"); listNotAllowedAppId.Add("(3948)"); listNotAllowedAppId.Add("(3949)");
-                        listNotAllowedAppId.Add("(8111)");
+                        listNotAllowedAppId.AddRange(new[] { "(3910)", "(3911)", "(3912)", "(3913)", "(3914)", "(3915)", "(3916)",
+                            "(3917)", "(3918)", "(3919)", "(3940)", "(3941)", "(3942)", "(3943)", "(3944)", "(3945)", "(3946)",
+                            "(3947)", "(3948)", "(3949)", "(8111)" });
                         break;
                     case "3920" or "3921" or "3922" or "3923" or "3924" or "3925" or "3926" or "3927" or "3928" or "3929":  // priceCode = 1-15 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 15;
-                        listNotAllowedAppId.Add("(3930)"); listNotAllowedAppId.Add("(3931)"); listNotAllowedAppId.Add("(3932)"); listNotAllowedAppId.Add("(3933)"); listNotAllowedAppId.Add("(3934)");
-                        listNotAllowedAppId.Add("(3935)"); listNotAllowedAppId.Add("(3936)"); listNotAllowedAppId.Add("(3937)"); listNotAllowedAppId.Add("(3938)"); listNotAllowedAppId.Add("(3939)");
-                        listNotAllowedAppId.Add("(3950)"); listNotAllowedAppId.Add("(3951)"); listNotAllowedAppId.Add("(3952)"); listNotAllowedAppId.Add("(3953)"); listNotAllowedAppId.Add("(3954)");
-                        listNotAllowedAppId.Add("(3955)"); listNotAllowedAppId.Add("(3956)"); listNotAllowedAppId.Add("(3957)"); listNotAllowedAppId.Add("(3958)"); listNotAllowedAppId.Add("(3959)");
+                        listNotAllowedAppId.AddRange(new[] { "(3930)", "(3931)", "(3932)", "(3933)", "(3934)", "(3935)", "(3936)",
+                            "(3937)", "(3938)", "(3939)", "(3950)", "(3951)", "(3952)", "(3953)", "(3954)", "(3955)", "(3956)",
+                            "(3957)", "(3958)", "(3959)" });
                         break;
                     case "20":                  // variant-code = 2 DIGIT
                     case "7241":                // aidcMediaType = 2 DIGIT
@@ -560,7 +557,7 @@ namespace BarcodeGenerator
                         break;
                     case "8026":                // itipContent = 14 DIGIT 2 DIGIT 2  DIGIT
                         nValueLength = 18;
-                        listNotAllowedAppId.Add("(02)"); listNotAllowedAppId.Add("(8006)");
+                        listNotAllowedAppId.AddRange(new[] { "(02)", "(8006)" });
                         break;
                     case "4309":                // shipToGeo = 20 DIGIT
                         nValueLength = 20;
@@ -709,8 +706,7 @@ namespace BarcodeGenerator
                 }
 
                 // Check if the GS1 identifier has a missing application identifier
-                listMissingAppId.Add("(415)");
-                listMissingAppId.Add("(8020)");
+                listNotAllowedAppId.AddRange(new[] { "(415)", "(8020)" });
             }
 
             // 1 * 90 ZCHAR - digSig
@@ -945,11 +941,9 @@ namespace BarcodeGenerator
                 // Check if the GS1 application ID has a not allowed application ID in the GS1 identifier
                 if (cKey is "3950" or "3951" or "3952" or "3953" or "3954" or "3955")
                 {
-                    listNotAllowedAppId.Add("(8005)");
-                    listNotAllowedAppId.Add("(3920)"); listNotAllowedAppId.Add("(3921)"); listNotAllowedAppId.Add("(3922)"); listNotAllowedAppId.Add("(3923)"); listNotAllowedAppId.Add("(3924)");
-                    listNotAllowedAppId.Add("(3925)"); listNotAllowedAppId.Add("(3926)"); listNotAllowedAppId.Add("(3927)"); listNotAllowedAppId.Add("(3928)"); listNotAllowedAppId.Add("(3929)");
-                    listNotAllowedAppId.Add("(3930)"); listNotAllowedAppId.Add("(3931)"); listNotAllowedAppId.Add("(3932)"); listNotAllowedAppId.Add("(3933)"); listNotAllowedAppId.Add("(3934)");
-                    listNotAllowedAppId.Add("(3935)"); listNotAllowedAppId.Add("(3936)"); listNotAllowedAppId.Add("(3937)"); listNotAllowedAppId.Add("(3938)"); listNotAllowedAppId.Add("(3939)");
+                    listNotAllowedAppId.AddRange(new[] { "(8005)", "(3920)", "(3921)", "(3922)", "(3923)", "(3924)", "(3925)",
+                        "(3926)", "(3927)", "(3928)", "(3929)", "(3930)", "(3931)", "(3932)", "(3933)", "(3934)", "(3935)",
+                        "(3936)", "(3937)", "(3938)", "(3939)" });
                 }
             }
 
