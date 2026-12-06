@@ -1156,10 +1156,13 @@ Chcete-li změnit velikost QR kódu uvnitř kruhu, upravte v nastavení tzv. tic
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Hodnota nebo kontrolní znaky nejsou platné.</value>
   </data>
-  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
     <value>Povinný identifikátor přidružené aplikace: {0}</value>
   </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Identifikátor aplikace {0} se může vyskytovat pouze jednou.</value>
+  </data>
+  <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
+    <value>Nepovolený identifikátor aplikace: {0}</value>
   </data>
 </root>

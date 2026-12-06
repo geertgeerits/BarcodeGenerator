@@ -1156,10 +1156,13 @@ Microsoft، Microsoft Store، Microsoft Store لوگو اور Windows Microsoft 
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>ویلیو یا چیک کریکٹرز درست نہیں ہیں۔</value>
   </data>
-  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
     <value>لازمی منسلک ایپلیکیشن شناخت کنندہ: {0}</value>
   </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>ایپلیکیشن شناخت کنندہ {0} صرف ایک بار آ سکتا ہے۔</value>
+  </data>
+  <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
+    <value>ناقابلِ اجازت ایپلیکیشن شناخت کنندہ: {0}</value>
   </data>
 </root>

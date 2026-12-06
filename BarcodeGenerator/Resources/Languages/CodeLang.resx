@@ -1156,10 +1156,13 @@ To change the size of the QR code within the circle, adjust the quiet zone in th
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>The value or check characters are not valid.</value>
   </data>
-  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
     <value>Mandatory associated application identifier: {0}</value>
   </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>The application identifier {0} can appear only once.</value>
+  </data>
+  <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
+    <value>Not allowed application identifier: {0}</value>
   </data>
 </root>

@@ -1156,10 +1156,13 @@ Untuk mengubah ukuran kode QR di dalam lingkaran, sesuaikan zona senyap (*quiet 
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Karakter nilai atau karakter pemeriksaan tidak valid.</value>
   </data>
-  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
     <value>Pengidentifikasi aplikasi terkait yang wajib: {0}</value>
   </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Pengidentifikasi aplikasi {0} hanya boleh muncul satu kali.</value>
+  </data>
+  <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
+    <value>Pengidentifikasi aplikasi tidak diizinkan: {0}</value>
   </data>
 </root>

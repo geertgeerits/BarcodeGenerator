@@ -1159,10 +1159,13 @@ Các ngôn ngữ được hỗ trợ bao gồm: tiếng Ả Rập, tiếng Benga
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Các ký tự giá trị hoặc ký tự kiểm tra không hợp lệ.</value>
   </data>
-  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
     <value>Định danh ứng dụng liên kết bắt buộc: {0}</value>
   </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Định danh ứng dụng {0} chỉ có thể xuất hiện một lần.</value>
+  </data>
+  <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
+    <value>Định danh ứng dụng không được phép: {0}</value>
   </data>
 </root>

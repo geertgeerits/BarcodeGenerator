@@ -1156,10 +1156,13 @@ For at ændre størrelsen på QR-koden inde i cirklen skal du justere frizonen i
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Værdien eller kontroltegnene er ikke gyldige.</value>
   </data>
-  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
     <value>Obligatorisk tilknyttet applikations-id: {0}</value>
   </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Applikationsidentifikatoren {0} kan kun optræde én gang.</value>
+  </data>
+  <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
+    <value>Ikke-tilladt applikationsidentifikator: {0}</value>
   </data>
 </root>

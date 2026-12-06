@@ -148,7 +148,8 @@ namespace BarcodeGenerator
             cErrorMessage = string.Empty;
             int nValueLength = 0;
             int nValueLengthMax = 0;
-            List<string> listAssociatedAppId = [];
+            List<string> listMissingAppId = [];
+            List<string> listNotAllowedAppId = [];
 
             // Check if the key in the GS1 identifier exists in the array of valid keys
             if (!IsKnownGs1AppID(cKey))
@@ -200,11 +201,12 @@ namespace BarcodeGenerator
                         break;
                     case "01":                  // gtin-code 01 - Global Trade Item Number (GTIN) = 14DIGIT ; GTIN-8, GTIN-12 and GTIN-13 SHALL be expressed as 14 digits, with leading zeroes serving as filler digits
                         nValueLength = 14;
+                        listNotAllowedAppId.Add("(02)");
                         break;
                     case "02":                  // content 02 = 14DIGIT
                         nValueLength = 14;
-                        listAssociatedAppId.Add("(00)");
-                        listAssociatedAppId.Add("(37)");
+                        listMissingAppId.Add("(00)");
+                        listMissingAppId.Add("(37)");
                         break;
                     case "8006":                // itip-code 8006 - International Ticketing Information Protocol (ITIP) = 14DIGIT 2DIGIT 2DIGIT ; 14 digits then 2 digits then 2 digits
                         nValueLength = 14;
@@ -668,8 +670,8 @@ namespace BarcodeGenerator
                 }
 
                 // For checking if the GS1 application ID has an associated application ID in the GS1 identifier
-                listAssociatedAppId.Add("(415)");
-                listAssociatedAppId.Add("(8020)");
+                listMissingAppId.Add("(415)");
+                listMissingAppId.Add("(8020)");
             }
 
             // 1 * 90 ZCHAR - digSig
@@ -879,8 +881,16 @@ namespace BarcodeGenerator
                 }
             }
 
-            // Check if the GS1 identifier has an associated application identifier
-            if (!HasAssociatedApplicationIdentifier(listAssociatedAppId, gs1Identifier))
+            // Check the GS1 identifier for irregularities
+
+            // Check if the GS1 identifier has a missing application identifier
+            if (!HasMissingApplicationIdentifier(listMissingAppId, gs1Identifier))
+            {
+                return false;
+            }
+
+            // Check if the GS1 application ID has a not allowed application ID in the GS1 identifier
+            if (!HasNotAllowedApplicationIdentifier(listNotAllowedAppId, gs1Identifier))
             {
                 return false;
             }
@@ -1275,35 +1285,35 @@ namespace BarcodeGenerator
         }
 
         /// <summary>
-        /// Check if the GS1 application ID has an associated application ID in the GS1 identifier
+        /// Check if the GS1 application ID has a missing application ID in the GS1 identifier
         /// </summary>
-        /// <param name="listAssociatedAppId"></param>
+        /// <param name="listMissingAppId"></param>
         /// <param name="gs1Identifier"></param>
         /// <returns></returns>
-        private static bool HasAssociatedApplicationIdentifier(List<string> listAssociatedAppId, string gs1Identifier)
+        private static bool HasMissingApplicationIdentifier(List<string> listMissingAppId, string gs1Identifier)
         {
-            if (listAssociatedAppId.Count > 0)
+            if (listMissingAppId.Count > 0)
             {
                 string cAppId = string.Empty;
                 
-                foreach (string associatedAppId in listAssociatedAppId)
+                foreach (string missingAppId in listMissingAppId)
                 {
-                    if (!gs1Identifier.Contains(associatedAppId))
+                    if (!gs1Identifier.Contains(missingAppId) && missingAppId.StartsWith('('))
                     {
                         if (string.IsNullOrEmpty(cAppId))
                         {
-                            cAppId = associatedAppId;
+                            cAppId = missingAppId;
                         }
                         else
                         {
-                            cAppId = $"{cAppId} + {associatedAppId}";
+                            cAppId = $"{cAppId} + {missingAppId}";
                         }
                     }
                 }
                 
                 if (!string.IsNullOrEmpty(cAppId))
                 {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDAssociated_Text, cAppId)}";
+                    cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDMissing_Text, cAppId)}";
                     return false;
                 }
             }
@@ -1311,7 +1321,48 @@ namespace BarcodeGenerator
             return true;
         }
 
-        // Check if the GS1 identifier has any application identifiers that are allowed to appear only once
+        /// <summary>
+        /// Check if the GS1 application ID has a not allowed application ID in the GS1 identifier
+        /// </summary>
+        /// <param name="listNotAllowedAppId"></param>
+        /// <param name="gs1Identifier"></param>
+        /// <returns></returns>
+        private static bool HasNotAllowedApplicationIdentifier(List<string> listNotAllowedAppId, string gs1Identifier)
+        {
+            if (listNotAllowedAppId.Count > 0)
+            {
+                string cAppId = string.Empty;
+
+                foreach (string notAllowedAppId in listNotAllowedAppId)
+                {
+                    if (gs1Identifier.Contains(notAllowedAppId) && notAllowedAppId.StartsWith('('))
+                    {
+                        if (string.IsNullOrEmpty(cAppId))
+                        {
+                            cAppId = notAllowedAppId;
+                        }
+                        else
+                        {
+                            cAppId = $"{cAppId} + {notAllowedAppId}";
+                        }
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(cAppId))
+                {
+                    cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDNotAllowed_Text, cAppId)}";
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Check if the GS1 identifier has any application identifiers that are allowed to appear only once
+        /// </summary>
+        /// <param name="gs1Identifier"></param>
+        /// <returns></returns>
         private static bool CountOccurrencesAppId(string gs1Identifier)
         {
             foreach (string appId in listAllowedOnce)
@@ -1329,7 +1380,7 @@ namespace BarcodeGenerator
 
                     if (count > 1)
                     {
-                        cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDAllowedOnce_Text, $"{appId}x)")}";
+                        cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDAllowedOnce_Text, $"{appId}n)")}";
                         return false;
                     }
                 }

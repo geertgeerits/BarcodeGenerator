@@ -1155,10 +1155,13 @@ Um die Größe des QR-Codes innerhalb des Kreises zu ändern, passen Sie die Ruh
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Die Werte oder Prüfzeichen sind ungültig.</value>
   </data>
-  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
     <value>Erforderliche zugehörige Anwendungskennung: {0}</value>
   </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Die Anwendungskennung {0} darf nur einmal vorkommen.</value>
+  </data>
+  <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
+    <value>Unzulässige Anwendungskennung: {0}</value>
   </data>
 </root>

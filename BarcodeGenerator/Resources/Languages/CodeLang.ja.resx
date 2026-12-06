@@ -1170,10 +1170,13 @@ Microsoft、Microsoft Store、Microsoft Storeロゴ、およびWindowsは、Micr
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>値またはチェック文字が正しくありません。</value>
   </data>
-  <data name="ErrorGS1AppIDAssociated_Text" xml:space="preserve">
+  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
     <value>必須の関連アプリケーション識別子: {0}</value>
   </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>アプリケーション識別子 {0} は、一度しか出現できません。</value>
+  </data>
+  <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
+    <value>許可されていないアプリケーション識別子: {0}</value>
   </data>
 </root>
