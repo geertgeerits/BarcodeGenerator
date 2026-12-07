@@ -353,66 +353,74 @@ namespace BarcodeGenerator
              */
 
             string gs1Identifier = string.Empty;
+
+            // Add all the GS1 Application Identifiers (AIs) in the order they were scanned, regardless of whether they are primary identification keys, key qualifiers, or data attributes.
+            foreach (KeyValuePair<string, string> kvp in ClassLoadDataFromFile.dicGs1)
+            {
+                gs1Identifier += $"({kvp.Key}){GetdicGs1Value(kvp.Key)}";
+            }
             
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("00")) gs1Identifier = $"(00){GetdicGs1Value("00")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("01")) gs1Identifier += $"(01){GetdicGs1Value("01")}";
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("8006")) gs1Identifier += $"(8006){GetdicGs1Value("8006")}";
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("22")) gs1Identifier += $"(22){GetdicGs1Value("22")}";
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("10")) gs1Identifier += $"(10){GetdicGs1Value("10")}";
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("21")) gs1Identifier += $"(21){GetdicGs1Value("21")}";
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("01"))
-            {
-                if (ClassLoadDataFromFile.dicGs1.ContainsKey("235")) gs1Identifier += $"(235){GetdicGs1Value("235")}";
-            }
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("8013")) gs1Identifier += $"(8013){GetdicGs1Value("8013")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("8010")) gs1Identifier += $"(8010){GetdicGs1Value("8010")}";
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("8011")) gs1Identifier += $"(8011){GetdicGs1Value("8011")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("414")) gs1Identifier += $"(414){GetdicGs1Value("414")}";
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("254")) gs1Identifier += $"(254){GetdicGs1Value("254")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("415")) gs1Identifier += $"(415){GetdicGs1Value("415")}";
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("8020")) gs1Identifier += $"(8020){GetdicGs1Value("8020")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("417")) gs1Identifier += $"(417){GetdicGs1Value("417")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("8017")) gs1Identifier += $"(8017){GetdicGs1Value("8017")}";
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("8018")) gs1Identifier += $"(8018){GetdicGs1Value("8018")}";
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("8019")) gs1Identifier += $"(8019){GetdicGs1Value("8019")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("255")) gs1Identifier += $"(255){GetdicGs1Value("255")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("253")) gs1Identifier += $"(253){GetdicGs1Value("253")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("401")) gs1Identifier += $"(401){GetdicGs1Value("401")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("402")) gs1Identifier += $"(402){GetdicGs1Value("402")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("8003")) gs1Identifier += $"(8003){GetdicGs1Value("8003")}";
-
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("8004")) gs1Identifier += $"(8004){GetdicGs1Value("8004")}";
-            if (ClassLoadDataFromFile.dicGs1.ContainsKey("7040")) gs1Identifier += $"(7040){GetdicGs1Value("7040")}";
-
-            // Make a sorted dictionary by key and then iterate through it to ensure that the AIs are added in order
-            // This way, you can maintain the order of the AIs in the GS1 identifier string
-            IOrderedEnumerable<KeyValuePair<string, string>> sortedDicGs1Order = ClassLoadDataFromFile.dicGs1.OrderBy(static kvp => kvp.Key);
-
-            // Add any remaining GS1 Application Identifiers (AIs) that are not part of the primary identification keys or key qualifiers
-            foreach (KeyValuePair<string, string> kvp in sortedDicGs1Order)
-            {
-                if (kvp.Key is not "01" and not "8006" and not "8013" and not "8010" and not "414" and not "415" and not "417"
-                    and not "8017" and not "8018" and not "255" and not "00" and not "253" and not "401" and not "402" and not "8003" and not "8004"
-                    and not "22" and not "10" and not "21" and not "8011" and not "254" and not "8020" and not "8019" and not "235" and not "7040")
-                {
-                    gs1Identifier += $"({kvp.Key}){GetdicGs1Value(kvp.Key)}";
-                }
-            }
-
-            // Return the ordered GS1 identifier
             return gs1Identifier;
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("00")) gs1Identifier = $"(00){GetdicGs1Value("00")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("01")) gs1Identifier += $"(01){GetdicGs1Value("01")}";
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("8006")) gs1Identifier += $"(8006){GetdicGs1Value("8006")}";
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("22")) gs1Identifier += $"(22){GetdicGs1Value("22")}";
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("10")) gs1Identifier += $"(10){GetdicGs1Value("10")}";
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("21")) gs1Identifier += $"(21){GetdicGs1Value("21")}";
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("01"))
+            //{
+            //    if (ClassLoadDataFromFile.dicGs1.ContainsKey("235")) gs1Identifier += $"(235){GetdicGs1Value("235")}";
+            //}
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("8013")) gs1Identifier += $"(8013){GetdicGs1Value("8013")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("8010")) gs1Identifier += $"(8010){GetdicGs1Value("8010")}";
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("8011")) gs1Identifier += $"(8011){GetdicGs1Value("8011")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("414")) gs1Identifier += $"(414){GetdicGs1Value("414")}";
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("254")) gs1Identifier += $"(254){GetdicGs1Value("254")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("415")) gs1Identifier += $"(415){GetdicGs1Value("415")}";
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("8020")) gs1Identifier += $"(8020){GetdicGs1Value("8020")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("417")) gs1Identifier += $"(417){GetdicGs1Value("417")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("8017")) gs1Identifier += $"(8017){GetdicGs1Value("8017")}";
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("8018")) gs1Identifier += $"(8018){GetdicGs1Value("8018")}";
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("8019")) gs1Identifier += $"(8019){GetdicGs1Value("8019")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("255")) gs1Identifier += $"(255){GetdicGs1Value("255")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("253")) gs1Identifier += $"(253){GetdicGs1Value("253")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("401")) gs1Identifier += $"(401){GetdicGs1Value("401")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("402")) gs1Identifier += $"(402){GetdicGs1Value("402")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("8003")) gs1Identifier += $"(8003){GetdicGs1Value("8003")}";
+
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("8004")) gs1Identifier += $"(8004){GetdicGs1Value("8004")}";
+            //if (ClassLoadDataFromFile.dicGs1.ContainsKey("7040")) gs1Identifier += $"(7040){GetdicGs1Value("7040")}";
+
+            //// Make a sorted dictionary by key and then iterate through it to ensure that the AIs are added in order
+            //// This way, you can maintain the order of the AIs in the GS1 identifier string
+            //IOrderedEnumerable<KeyValuePair<string, string>> sortedDicGs1Order = ClassLoadDataFromFile.dicGs1.OrderBy(static kvp => kvp.Key);
+
+            //// Add any remaining GS1 Application Identifiers (AIs) that are not part of the primary identification keys or key qualifiers
+            //foreach (KeyValuePair<string, string> kvp in sortedDicGs1Order)
+            //{
+            //    if (kvp.Key is not "01" and not "8006" and not "8013" and not "8010" and not "414" and not "415" and not "417"
+            //        and not "8017" and not "8018" and not "255" and not "00" and not "253" and not "401" and not "402" and not "8003" and not "8004"
+            //        and not "22" and not "10" and not "21" and not "8011" and not "254" and not "8020" and not "8019" and not "235" and not "7040")
+            //    {
+            //        gs1Identifier += $"({kvp.Key}){GetdicGs1Value(kvp.Key)}";
+            //    }
+            //}
+
+            //// Return the ordered GS1 identifier
+            //return gs1Identifier;
         }
 
         /// <summary>
