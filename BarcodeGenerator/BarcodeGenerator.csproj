@@ -122,7 +122,7 @@
         <PackageReference Include="QRCoder" Version="1.9.0" />
         <PackageReference Include="SkiaSharp" Version="4.159.0" />
         <PackageReference Include="SkiaSharp.QrCode" Version="1.2.0" />
-		<PackageReference Include="FeatherQR.GS1" Version="2.0.0-rc.1" />
+		<PackageReference Include="FeatherQR.GS1" Version="2.0.0-rc.2" />
 		<PackageReference Include="ZXing.Net.Maui" Version="0.10.4" />
 		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.10.4" />
 		<PackageReference Include="BarcodeScanning.Native.Maui" Version="3.1.0" />
