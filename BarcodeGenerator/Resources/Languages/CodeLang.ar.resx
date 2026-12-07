@@ -1157,9 +1157,6 @@
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>القيمة أو رموز التحقق غير صالحة.</value>
   </data>
-  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
-    <value>معرّف التطبيق المرتبط الإلزامي: {0}</value>
-  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>لا يمكن أن يظهر مُعرِّف التطبيق {0} إلا مرة واحدة فقط.</value>
   </data>

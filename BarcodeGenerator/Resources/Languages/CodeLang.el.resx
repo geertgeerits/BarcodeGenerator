@@ -1156,9 +1156,6 @@
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Οι χαρακτήρες τιμής ή ελέγχου δεν είναι έγκυροι.</value>
   </data>
-  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
-    <value>Υποχρεωτικό αναγνωριστικό συσχετισμένης εφαρμογής: {0}</value>
-  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Το αναγνωριστικό εφαρμογής {0} μπορεί να εμφανιστεί μόνο μία φορά.</value>
   </data>

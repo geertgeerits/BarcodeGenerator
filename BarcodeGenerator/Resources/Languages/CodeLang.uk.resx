@@ -1154,9 +1154,6 @@ Microsoft, Microsoft Store, логотип Microsoft Store та Windows є то�
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Значення або контрольні символи є недійсними.</value>
   </data>
-  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
-    <value>Обов’язковий ідентифікатор пов’язаної програми: {0}</value>
-  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Ідентифікатор програми {0} може зустрічатися лише один раз.</value>
   </data>

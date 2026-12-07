@@ -1156,9 +1156,6 @@ Voit muuttaa ympyrän sisällä olevan QR-koodin kokoa säätämällä asetusten
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Arvo- tai tarkistusmerkit eivät ole kelvollisia.</value>
   </data>
-  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
-    <value>Pakollinen liittyvän sovelluksen tunniste: {0}</value>
-  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Sovellustunniste {0} voi esiintyä vain kerran.</value>
   </data>

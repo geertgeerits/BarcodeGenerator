@@ -1115,11 +1115,29 @@ namespace BarcodeGenerator.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Mandatory associated application identifier: {0}.
+        ///   Looks up a localized string similar to Missing all of the application identifiers: {0}.
         /// </summary>
-        internal static string ErrorGS1AppIDMissing_Text {
+        internal static string ErrorGS1AppIDMissingAND_Text {
             get {
-                return ResourceManager.GetString("ErrorGS1AppIDMissing_Text", resourceCulture);
+                return ResourceManager.GetString("ErrorGS1AppIDMissingAND_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missing one or a combination of the application identifiers: {0}.
+        /// </summary>
+        internal static string ErrorGS1AppIDMissingOR_Text {
+            get {
+                return ResourceManager.GetString("ErrorGS1AppIDMissingOR_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exactly one of these application identifiers must be present: {0}.
+        /// </summary>
+        internal static string ErrorGS1AppIDMissingXOR_Text {
+            get {
+                return ResourceManager.GetString("ErrorGS1AppIDMissingXOR_Text", resourceCulture);
             }
         }
         

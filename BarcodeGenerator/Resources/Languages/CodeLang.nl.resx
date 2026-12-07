@@ -1156,9 +1156,6 @@ Pas de 'quiet zone' (vrije ruimte) in de instellingen aan om de grootte van de Q
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>De waarde- of controletekens zijn niet geldig.</value>
   </data>
-  <data name="ErrorGS1AppIDMissing_Text" xml:space="preserve">
-    <value>Verplichte bijbehorende applicatie-identificatie: {0}</value>
-  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>De applicatie-identificatie {0} mag slechts één keer voorkomen.</value>
   </data>
