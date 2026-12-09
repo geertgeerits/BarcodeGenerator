@@ -1124,7 +1124,7 @@
     <value>Αναγνωριστικό Εφαρμογής (AI) GS1</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>Το αναγνωριστικό εφαρμογής GS1 δεν είναι έγκυρο.</value>
+    <value>Αυτά τα αναγνωριστικά εφαρμογής δεν επιτρέπονται: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>Τα αναγνωριστικά εφαρμογής GS1 δεν βρίσκονται στη σωστή σειρά.</value>
@@ -1156,10 +1156,19 @@
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Οι χαρακτήρες τιμής ή ελέγχου δεν είναι έγκυροι.</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>Πρέπει να υπάρχουν όλα τα ακόλουθα αναγνωριστικά εφαρμογής: {0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Το αναγνωριστικό εφαρμογής {0} μπορεί να εμφανιστεί μόνο μία φορά.</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>Μη επιτρεπόμενο αναγνωριστικό εφαρμογής: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>Πρέπει να υπάρχει ένα ή ένας συνδυασμός αυτών των αναγνωριστικών εφαρμογής: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>Πρέπει να υπάρχει ακριβώς ένα από αυτά τα αναγνωριστικά εφαρμογής: {0}</value>
   </data>
 </root>

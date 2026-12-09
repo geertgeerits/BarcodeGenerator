@@ -1124,7 +1124,7 @@ To change the size of the QR code within the circle, adjust the quiet zone in th
     <value>GS1 Application Identifier (AI)</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>GS1 application identifier is not valid.</value>
+    <value>These application identifiers are not allowed: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>GS1 application identifiers are not in the correct order.</value>
@@ -1157,16 +1157,16 @@ To change the size of the QR code within the circle, adjust the quiet zone in th
     <value>The value or check characters are not valid.</value>
   </data>
   <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
-    <value>Missing all of the application identifiers: {0}</value>
+    <value>All of the following application identifiers must be present: {0}</value>
   </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>The application identifier {0} can appear only once.</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
-    <value>Not allowed application identifier: {0}</value>
+    <value>Not allowed application identifiers: {0}</value>
   </data>
   <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
-    <value>Missing one or a combination of the application identifiers: {0}</value>
+    <value>One or a combination of these application identifiers must be present: {0}</value>
   </data>
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Exactly one of these application identifiers must be present: {0}</value>

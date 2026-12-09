@@ -1106,7 +1106,7 @@ namespace BarcodeGenerator.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to GS1 application identifier is not valid..
+        ///   Looks up a localized string similar to These application identifiers are not allowed: {0}.
         /// </summary>
         internal static string ErrorGS1AppIDInvalid_Text {
             get {
@@ -1115,7 +1115,7 @@ namespace BarcodeGenerator.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Missing all of the application identifiers: {0}.
+        ///   Looks up a localized string similar to All of the following application identifiers must be present: {0}.
         /// </summary>
         internal static string ErrorGS1AppIDMissingAND_Text {
             get {
@@ -1124,7 +1124,7 @@ namespace BarcodeGenerator.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Missing one or a combination of the application identifiers: {0}.
+        ///   Looks up a localized string similar to One or a combination of these application identifiers must be present: {0}.
         /// </summary>
         internal static string ErrorGS1AppIDMissingOR_Text {
             get {
@@ -1142,7 +1142,7 @@ namespace BarcodeGenerator.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Not allowed application identifier: {0}.
+        ///   Looks up a localized string similar to Not allowed application identifiers: {0}.
         /// </summary>
         internal static string ErrorGS1AppIDNotAllowed_Text {
             get {

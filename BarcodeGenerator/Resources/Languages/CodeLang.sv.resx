@@ -1124,7 +1124,7 @@ För att ändra storleken på QR-koden inuti cirkeln justerar du tyst zon i inst
     <value>GS1-applikationsidentifierare (AI)</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>GS1-applikationsidentifieraren är ogiltig.</value>
+    <value>Dessa applikationsidentifierare är inte tillåtna: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>GS1-applikationsidentifierarna är inte i rätt ordning.</value>
@@ -1156,10 +1156,19 @@ För att ändra storleken på QR-koden inuti cirkeln justerar du tyst zon i inst
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Värdet eller kontrolltecknen är ogiltiga.</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>Alla följande applikationsidentifierare måste finnas med: {0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Applikationsidentifieraren {0} får endast förekomma en gång.</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>Otillåten applikationsidentifierare: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>En eller en kombination av dessa applikationsidentifierare måste finnas med: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>Exakt en av dessa applikationsidentifierare måste finnas med: {0}</value>
   </data>
 </root>

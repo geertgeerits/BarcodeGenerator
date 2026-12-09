@@ -1124,7 +1124,7 @@ A körön belüli QR-kód méretének módosításához állítsa be a „csende
     <value>GS1 alkalmazásazonosító (AI)</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>A GS1 alkalmazásazonosító érvénytelen.</value>
+    <value>Ezek az alkalmazásazonosítók nem engedélyezettek: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>A GS1 alkalmazásazonosítók sorrendje nem megfelelő.</value>
@@ -1156,10 +1156,19 @@ A körön belüli QR-kód méretének módosításához állítsa be a „csende
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Az érték vagy az ellenőrző karakterek nem érvényesek.</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>Az alábbi alkalmazásazonosítók mindegyikének szerepelnie kell: {0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>A(z) {0} alkalmazásazonosító csak egyszer szerepelhet.</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>Nem engedélyezett alkalmazásazonosító: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>Ezen alkalmazásazonosítók közül legalább egynek vagy ezek valamilyen kombinációjának szerepelnie kell: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>Ezen alkalmazásazonosítók közül pontosan egynek kell szerepelnie: {0}</value>
   </data>
 </root>

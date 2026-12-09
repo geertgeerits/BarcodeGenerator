@@ -1124,7 +1124,7 @@ Voit muuttaa ympyrän sisällä olevan QR-koodin kokoa säätämällä asetusten
     <value>GS1-sovellustunniste (AI)</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>GS1-sovellustunniste ei ole kelvollinen.</value>
+    <value>Seuraavat sovellustunnisteet eivät ole sallittuja: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>GS1-sovellustunnisteet eivät ole oikeassa järjestyksessä.</value>
@@ -1156,10 +1156,19 @@ Voit muuttaa ympyrän sisällä olevan QR-koodin kokoa säätämällä asetusten
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Arvo- tai tarkistusmerkit eivät ole kelvollisia.</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>Kaikkien seuraavien sovellustunnisteiden on oltava mukana: {0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Sovellustunniste {0} voi esiintyä vain kerran.</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>Ei-sallittu sovellustunniste: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>Yhden tai useamman näistä sovellustunnisteista on oltava mukana: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>Tasan yhden näistä sovellustunnisteista on oltava mukana: {0}</value>
   </data>
 </root>

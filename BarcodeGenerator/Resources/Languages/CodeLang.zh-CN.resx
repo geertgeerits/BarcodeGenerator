@@ -1124,7 +1124,7 @@ Microsoft、Microsoft Store、Microsoft Store 徽标和 Windows 是 Microsoft Co
     <value>GS1 应用标识符 (AI)</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>GS1 应用标识符无效。</value>
+    <value>不允许使用这些应用程序标识符：{0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>GS1 应用标识符的顺序不正确。</value>
@@ -1156,10 +1156,19 @@ Microsoft、Microsoft Store、Microsoft Store 徽标和 Windows 是 Microsoft Co
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>数值或校验字符无效。</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>必须包含以下所有应用程序标识符：{0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>应用程序标识符 {0} 只能出现一次。</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>不允许的应用程序标识符：{0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>必须包含这些应用程序标识符中的一个或若干个：{0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>必须且仅能包含这些应用程序标识符中的一个：{0}</value>
   </data>
 </root>

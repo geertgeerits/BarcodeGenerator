@@ -1125,7 +1125,7 @@ Microsoft, Microsoft Store, Microsoft Store 로고 및 Windows는 Microsoft Corp
     <value>GS1 애플리케이션 식별자(AI)</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>GS1 애플리케이션 식별자가 유효하지 않습니다.</value>
+    <value>다음 애플리케이션 식별자는 허용되지 않습니다: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>GS1 애플리케이션 식별자들의 순서가 올바르지 않습니다.</value>
@@ -1157,10 +1157,19 @@ Microsoft, Microsoft Store, Microsoft Store 로고 및 Windows는 Microsoft Corp
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>값 또는 검사 문자가 유효하지 않습니다.</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>다음 애플리케이션 식별자가 모두 포함되어야 합니다: {0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>애플리케이션 식별자 {0}은(는) 한 번만 나타날 수 있습니다.</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>허용되지 않는 애플리케이션 식별자: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>다음 애플리케이션 식별자 중 하나 이상이 포함되어야 합니다: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>다음 애플리케이션 식별자 중 정확히 하나가 포함되어야 합니다: {0}</value>
   </data>
 </root>

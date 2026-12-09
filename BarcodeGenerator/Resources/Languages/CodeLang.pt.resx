@@ -1124,7 +1124,7 @@ Para alterar o tamanho do código QR dentro do círculo, ajuste a zona de silên
     <value>Identificador de Aplicação (IA) da GS1</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>O identificador de aplicação GS1 não é válido.</value>
+    <value>Estes identificadores de aplicação não são permitidos: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>Os identificadores de aplicação GS1 não estão na ordem correta.</value>
@@ -1156,10 +1156,19 @@ Para alterar o tamanho do código QR dentro do círculo, ajuste a zona de silên
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Os caracteres de valor ou de verificação não são válidos.</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>Todos os seguintes identificadores de aplicação devem estar presentes: {0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>O identificador de aplicativo {0} pode aparecer apenas uma vez.</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>Identificador de aplicativo não permitido: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>Um ou uma combinação destes identificadores de aplicação deve estar presente: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>Exatamente um destes identificadores de aplicação deve estar presente: {0}</value>
   </data>
 </root>

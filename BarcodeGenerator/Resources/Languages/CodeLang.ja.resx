@@ -1138,7 +1138,7 @@ Microsoft、Microsoft Store、Microsoft Storeロゴ、およびWindowsは、Micr
     <value>GS1アプリケーション識別子（AI）</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>GS1アプリケーション識別子が有効ではありません。</value>
+    <value>以下のアプリケーション識別子は許可されていません: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>GS1アプリケーション識別子の順序が正しくありません。</value>
@@ -1170,10 +1170,19 @@ Microsoft、Microsoft Store、Microsoft Storeロゴ、およびWindowsは、Micr
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>値またはチェック文字が正しくありません。</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>以下のアプリケーション識別子をすべて含める必要があります: {0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>アプリケーション識別子 {0} は、一度しか出現できません。</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>許可されていないアプリケーション識別子: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>以下のアプリケーション識別子のうち、1つまたは複数を組み合わせたものを含める必要があります: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>以下のアプリケーション識別子のうち、いずれか1つだけを含める必要があります: {0}</value>
   </data>
 </root>

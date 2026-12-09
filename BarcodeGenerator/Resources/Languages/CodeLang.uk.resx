@@ -1122,7 +1122,7 @@ Microsoft, Microsoft Store, логотип Microsoft Store та Windows є то�
     <value>Ідентифікатор застосування GS1 (AI)</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>Ідентифікатор застосування GS1 є недійсним.</value>
+    <value>Ці ідентифікатори застосунків заборонені: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>Ідентифікатори застосування GS1 розташовані в неправильному порядку.</value>
@@ -1154,10 +1154,19 @@ Microsoft, Microsoft Store, логотип Microsoft Store та Windows є то�
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Значення або контрольні символи є недійсними.</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>Мають бути присутні всі наведені нижче ідентифікатори застосунків: {0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Ідентифікатор програми {0} може зустрічатися лише один раз.</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>Недозволений ідентифікатор програми: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>Має бути присутній один із цих ідентифікаторів застосунків або їх комбінація: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>Має бути присутній рівно один із цих ідентифікаторів застосунків: {0}</value>
   </data>
 </root>

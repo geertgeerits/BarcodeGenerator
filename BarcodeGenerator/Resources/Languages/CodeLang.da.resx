@@ -1124,7 +1124,7 @@ For at ændre størrelsen på QR-koden inde i cirklen skal du justere frizonen i
     <value>GS1-applikationsidentifikator (AI)</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>GS1-applikationsidentifikator er ikke gyldig.</value>
+    <value>Disse applikationsidentifikatorer er ikke tilladt: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>GS1-applikationsidentifikatorer er ikke i den korrekte rækkefølge.</value>
@@ -1156,10 +1156,19 @@ For at ændre størrelsen på QR-koden inde i cirklen skal du justere frizonen i
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Værdien eller kontroltegnene er ikke gyldige.</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>Alle følgende applikationsidentifikatorer skal være til stede: {0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Applikationsidentifikatoren {0} kan kun optræde én gang.</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>Ikke-tilladt applikationsidentifikator: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>En eller en kombination af disse applikationsidentifikatorer skal være til stede: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>Præcis én af disse applikationsidentifikatorer skal være til stede: {0}</value>
   </data>
 </root>

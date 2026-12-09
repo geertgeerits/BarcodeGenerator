@@ -1124,7 +1124,7 @@ Pas de 'quiet zone' (vrije ruimte) in de instellingen aan om de grootte van de Q
     <value>GS1-toepassings-id (AI)</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>De GS1-toepassingsidentificator is niet geldig.</value>
+    <value>Deze applicatie-identificatoren zijn niet toegestaan: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>De GS1-toepassingsidentificatoren staan ​​niet in de juiste volgorde.</value>
@@ -1156,10 +1156,19 @@ Pas de 'quiet zone' (vrije ruimte) in de instellingen aan om de grootte van de Q
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>De waarde- of controletekens zijn niet geldig.</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>Al deze applicatie-identificatoren moeten aanwezig zijn: {0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>De applicatie-identificatie {0} mag slechts één keer voorkomen.</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>Niet toegestane applicatie-identificatie: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>Eén of een combinatie van deze applicatie-identificatoren moet aanwezig zijn: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>Precies één van deze applicatie-identificatoren moet aanwezig zijn: {0}</value>
   </data>
 </root>

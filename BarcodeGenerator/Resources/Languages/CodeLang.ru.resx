@@ -1124,7 +1124,7 @@ Microsoft, Microsoft Store, логотип Microsoft Store и Windows являю
     <value>Идентификатор применения (AI) GS1</value>
   </data>
   <data name="ErrorGS1AppIDInvalid_Text" xml:space="preserve">
-    <value>Идентификатор применения GS1 является недопустимым.</value>
+    <value>Использование этих идентификаторов приложений не допускается: {0}</value>
   </data>
   <data name="ErrorGS1AppIDOrderInvalid_Text" xml:space="preserve">
     <value>Идентификаторы применения GS1 расположены в неправильном порядке.</value>
@@ -1156,10 +1156,19 @@ Microsoft, Microsoft Store, логотип Microsoft Store и Windows являю
   <data name="ErrorGS1CheckCharactersInvalid_Text" xml:space="preserve">
     <value>Значение или контрольные символы недопустимы.</value>
   </data>
+  <data name="ErrorGS1AppIDMissingAND_Text" xml:space="preserve">
+    <value>Должны присутствовать все следующие идентификаторы приложений: {0}</value>
+  </data>
   <data name="ErrorGS1AppIDAllowedOnce_Text" xml:space="preserve">
     <value>Идентификатор приложения {0} может встречаться только один раз.</value>
   </data>
   <data name="ErrorGS1AppIDNotAllowed_Text" xml:space="preserve">
     <value>Недопустимый идентификатор приложения: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingOR_Text" xml:space="preserve">
+    <value>Должен присутствовать один из этих идентификаторов приложений или их комбинация: {0}</value>
+  </data>
+  <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
+    <value>Должен присутствовать ровно один из этих идентификаторов приложений: {0}</value>
   </data>
 </root>
