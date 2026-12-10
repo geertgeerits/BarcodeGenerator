@@ -145,16 +145,15 @@ namespace BarcodeGenerator
 
             // Variables
             string gs1Identifier = editor.Text;
-            string cShowShortAppIds = string.Empty;
             cErrorMessage = string.Empty;
             int nValueLength = 0;
             int nValueLengthMax = 0;
 
             // Lists to store missing and not allowed application IDs
+            List<string> listInvalidAppId = [];
             List<string> listMissingAppIdAND = [];
             List<string> listMissingAppIdOR = [];
             List<string> listMissingAppIdXOR = [];
-            List<string> listInvalidAppId = [];
 
             // Check if the key in the GS1 identifier exists in the array of valid keys
             if (!IsKnownGs1AppID(cKey))
@@ -215,12 +214,10 @@ namespace BarcodeGenerator
                         if (cValue.StartsWith('0'))
                         {
                             listMissingAppIdOR.AddRange(new[] { "(30)", "(3nnn)" });
-                            cShowShortAppIds = "(30) (3nnn)";
                         }
                         else if (cValue.StartsWith('9'))
                         {
                             listMissingAppIdOR.AddRange(new[] { "(30)", "(3nnn)", "(8001)", "(242)" });
-                            cShowShortAppIds = "(30) (3nnn) (8001) (242)";
                         }
                         break;
                     case "02":                  // content 02 = 14DIGIT
@@ -229,7 +226,6 @@ namespace BarcodeGenerator
                         if (cValue.StartsWith('9'))
                         {
                             listMissingAppIdOR.AddRange(new[] { "(30)", "(3nnn)", "(8001)" });
-                            cShowShortAppIds = "(30) (3nnn) (8001)";
                         }
                         break;
                     case "8006":                // itip-code 8006 - International Ticketing Information Protocol (ITIP) = 14DIGIT 2DIGIT 2DIGIT ; 14 digits then 2 digits then 2 digits
@@ -696,20 +692,17 @@ namespace BarcodeGenerator
                         // Amount payable – single monetary area
                         listInvalidAppId.AddRange(new[] { "(3910)", "(3911)", "(3912)", "(3913)", "(3914)", "(3915)", "(3916)",
                             "(3917)", "(3918)", "(3919)" });
-                        cShowShortAppIds = "(391n)";
                         // Coupon value
                         //listInvalidAppId.AddRange(new[] { "(3940)", "(3941)", "(3942)", "(3943)", "(3944)", "(3945)", "(3946)",
                         //    "(3947)", "(3948)", "(3949)", "(8111)" });
-                        //cShowShortAppIds = "(394n) (8111)";
                         listMissingAppIdOR.AddRange(new[] { "(8020)", "(415)", "(255)" });
                         break;
                     case "3920" or "3921" or "3922" or "3923" or "3924" or "3925" or "3926" or "3927" or "3928" or "3929":  // priceCode = 1-15 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 15;
-                        listInvalidAppId.AddRange(new[] { "(3930)", "(3931)", "(3932)", "(3933)", "(3934)", "(3935)", "(3936)",
-                            "(3937)", "(3938)", "(3939)", "(3950)", "(3951)", "(3952)", "(3953)", "(3954)", "(3955)", "(3956)",
-                            "(3957)", "(3958)", "(3959)" });
-                        cShowShortAppIds = "(393n) (395n)";
+                        listInvalidAppId.AddRange(new[] { "(393n)", "(395n)" });
+                        listMissingAppIdAND.Add("(01)");
+                        listMissingAppIdXOR.AddRange(new[] { "(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)" });
                         break;
                     case "20":                  // variant-code = 2 DIGIT
                         nValueLength = 2;
@@ -979,6 +972,12 @@ namespace BarcodeGenerator
                 }
 
                 listMissingAppIdAND.AddRange(new[] { "(8020)", "(415)" });
+
+                if (cKey.StartsWith("393"))
+                {
+                    listMissingAppIdAND.Add("(01)");
+                    listMissingAppIdXOR.AddRange(new[] { "(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)" });
+                }
             }
 
             // 6 DIGIT ["-"] - maxTempFParameter, maxTempCParameter, minTempFParameter, minTempCParameter - 6DIGIT ["-"]
@@ -1229,11 +1228,9 @@ namespace BarcodeGenerator
 
                 if (cKey is "3950" or "3951" or "3952" or "3953" or "3954" or "3955")
                 {
-                    listInvalidAppId.AddRange(new[] { "(8005)", "(3920)", "(3921)", "(3922)", "(3923)", "(3924)", "(3925)",
-                        "(3926)", "(3927)", "(3928)", "(3929)", "(3930)", "(3931)", "(3932)", "(3933)", "(3934)", "(3935)",
-                        "(3936)", "(3937)", "(3938)", "(3939)" });
-                    cShowShortAppIds = "(8005) (392n) (393n)";
-                    listMissingAppIdXOR.AddRange(new[] { "(01)", "(02)", "(00)" });
+                    listInvalidAppId.AddRange(new[] { "(8005)", "(392n)", "(393n)" });
+                    listMissingAppIdAND.Add("(01)");
+                    listMissingAppIdXOR.AddRange(new[] { "(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)" });
                 }
                 
                 else if (cKey == "8005")
@@ -1243,31 +1240,6 @@ namespace BarcodeGenerator
             }
 
             // Check the GS1 identifier for specific validation rules based on the application identifier (AI)
-
-            // Check if the GS1 identifier has a missing application identifier (AI) based on the application identifier (AI)
-            if (cKey.StartsWith("392") || cKey.StartsWith("393") || cKey.StartsWith("395"))
-            {
-                listMissingAppIdAND.Add("(01)");
-                listMissingAppIdXOR.AddRange(new[] { "(30)", "(3100)", "(3101)", "(3102)", "(3103)", "(3104)", "(3105)",
-                            "(3110)", "(3111)", "(3112)", "(3113)", "(3114)", "(3115)", "(3120)", "(3121)", "(3122)", "(3123)", "(3124)", "(3125)",
-                            "(3130)", "(3131)", "(3132)", "(3133)", "(3134)", "(3135)", "(3140)", "(3141)", "(3142)", "(3143)", "(3144)", "(3145)",
-                            "(3150)", "(3151)", "(3152)", "(3153)", "(3154)", "(3155)", "(3160)", "(3161)", "(3162)", "(3163)", "(3164)", "(3165)",
-                            "(3200)", "(3201)", "(3202)", "(3203)", "(3204)", "(3205)", "(3210)", "(3211)", "(3212)", "(3213)", "(3214)", "(3215)",
-                            "(3230)", "(3231)", "(3232)", "(3233)", "(3234)", "(3235)", "(3240)", "(3241)", "(3242)", "(3243)", "(3244)", "(3245)",
-                            "(3250)", "(3251)", "(3252)", "(3253)", "(3254)", "(3255)", "(3260)", "(3261)", "(3262)", "(3263)", "(3264)", "(3265)",
-                            "(3270)", "(3271)", "(3272)", "(3273)", "(3274)", "(3275)", "(3280)", "(3281)", "(3282)", "(3283)", "(3284)", "(3285)",
-                            "(3290)", "(3291)", "(3292)", "(3293)", "(3294)", "(3295)",
-                            "(3500)", "(3501)", "(3502)", "(3503)", "(3504)", "(3505)", "(3510)", "(3511)", "(3512)", "(3513)", "(3514)", "(3515)",
-                            "(3520)", "(3521)", "(3522)", "(3523)", "(3524)", "(3525)", "(3530)", "(3531)", "(3532)", "(3533)", "(3534)", "(3535)",
-                            "(3540)", "(3541)", "(3542)", "(3543)", "(3544)", "(3545)", "(3550)", "(3551)", "(3552)", "(3553)", "(3554)", "(3555)",
-                            "(3560)", "(3561)", "(3562)", "(3563)", "(3564)", "(3565)", "(3570)", "(3571)", "(3572)", "(3573)", "(3574)", "(3575)",
-                            "(3600)", "(3601)", "(3602)", "(3603)", "(3604)", "(3605)", "(3610)", "(3611)", "(3612)", "(3613)", "(3614)", "(3615)",
-                            "(3620)", "(3621)", "(3622)", "(3623)", "(3624)", "(3625)", "(3630)", "(3631)", "(3632)", "(3633)", "(3634)", "(3635)",
-                            "(3640)", "(3641)", "(3642)", "(3643)", "(3644)", "(3645)", "(3650)", "(3651)", "(3652)", "(3653)", "(3654)", "(3655)",
-                            "(3660)", "(3661)", "(3662)", "(3663)", "(3664)", "(3665)", "(3670)", "(3671)", "(3672)", "(3673)", "(3674)", "(3675)",
-                            "(3680)", "(3681)", "(3682)", "(3683)", "(3684)", "(3685)", "(3690)", "(3691)", "(3692)", "(3693)", "(3694)", "(3695)" });
-                cShowShortAppIds = "(30) (31nn) (32nn) (35nn) (36nn)";
-            }
 
             // dimensions = 14 DIGIT - AI (8001) - Roll products - width, length, core diameter, direction, splices 
             // N1 to N4: slit width in millimetres (width of the roll) 
@@ -1290,7 +1262,7 @@ namespace BarcodeGenerator
             // Check the GS1 identifier for irregularities
 
             // Check if the GS1 application ID has an invalid application ID in the GS1 identifier
-            if (!HasInvalidApplicationIdentifier(listInvalidAppId, gs1Identifier, cShowShortAppIds))
+            if (!HasInvalidApplicationIdentifier(listInvalidAppId, gs1Identifier))
             {
                 return false;
             }
@@ -1302,13 +1274,13 @@ namespace BarcodeGenerator
             }
 
             // Check if the GS1 identifier has a missing application identifier OR
-            if (!HasMissingApplicationIdentifierOR(listMissingAppIdOR, gs1Identifier, cShowShortAppIds))
+            if (!HasMissingApplicationIdentifierOR(listMissingAppIdOR, gs1Identifier))
             {
                 return false;
             }
 
             // Check if the GS1 identifier has a missing application identifier XOR
-            if (!HasMissingApplicationIdentifierXOR(listMissingAppIdXOR, gs1Identifier, cShowShortAppIds))
+            if (!HasMissingApplicationIdentifierXOR(listMissingAppIdXOR, gs1Identifier))
             {
                 return false;
             }
@@ -1708,7 +1680,7 @@ namespace BarcodeGenerator
         /// <param name="listInvalidAppId"></param>
         /// <param name="gs1Identifier"></param>
         /// <returns></returns>
-        private static bool HasInvalidApplicationIdentifier(List<string> listInvalidAppId, string gs1Identifier, string cShowShortAppIds)
+        private static bool HasInvalidApplicationIdentifier(List<string> listInvalidAppId, string gs1Identifier)
         {
             if (listInvalidAppId.Count > 0)
             {
@@ -1727,21 +1699,47 @@ namespace BarcodeGenerator
                             cAppId = $"{cAppId} {invalidAppId}";
                         }
                     }
+
+                    else if (invalidAppId == "(392n)" && gs1Identifier.Contains("(392"))
+                    {
+                        if (string.IsNullOrEmpty(cAppId))
+                        {
+                            cAppId = invalidAppId;
+                        }
+                        else
+                        {
+                            cAppId = $"{cAppId} {invalidAppId}";
+                        }
+                    }
+                    else if (invalidAppId == "(393n)" && gs1Identifier.Contains("(393"))
+                    {
+                        if (string.IsNullOrEmpty(cAppId))
+                        {
+                            cAppId = invalidAppId;
+                        }
+                        else
+                        {
+                            cAppId = $"{cAppId} {invalidAppId}";
+                        }
+                    }
+                    else if (invalidAppId == "(395n)" && gs1Identifier.Contains("(395"))
+                    {
+                        if (string.IsNullOrEmpty(cAppId))
+                        {
+                            cAppId = invalidAppId;
+                        }
+                        else
+                        {
+                            cAppId = $"{cAppId} {invalidAppId}";
+                        }
+                    }
                 }
 
-                // If there are to many application identifiers present, do not show the whole list, but only a short version of them
-                if (!string.IsNullOrEmpty(cShowShortAppIds))
-                {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDNotAllowed_Text, cShowShortAppIds)}";
-                    return false;
-                }
-
-                else
+                if (!string.IsNullOrEmpty(cAppId))
                 {
                     cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDNotAllowed_Text, cAppId)}";
                     return false;
                 }
-
             }
 
             return true;
@@ -1792,7 +1790,7 @@ namespace BarcodeGenerator
         /// <param name="listMissingAppIdOR">The list of alternative GS1 application IDs.</param>
         /// <param name="gs1Identifier">The GS1 identifier string to validate.</param>
         /// <returns>True if at least one ID is found; otherwise, false.</returns>
-        private static bool HasMissingApplicationIdentifierOR(List<string> listMissingAppIdOR, string gs1Identifier, string cShowShortAppIds)
+        private static bool HasMissingApplicationIdentifierOR(List<string> listMissingAppIdOR, string gs1Identifier)
         {
             // If there are no rules to check, it implicitly passes
             if (listMissingAppIdOR == null || listMissingAppIdOR.Count == 0)
@@ -1803,21 +1801,17 @@ namespace BarcodeGenerator
             // "OR" logic: True if ANY of the IDs are contained in the identifier
             bool hasAny = listMissingAppIdOR.Any(appId => gs1Identifier.Contains(appId));
 
+            if (listMissingAppIdOR.Contains("(3nnn)") && gs1Identifier.Contains("(3"))
+            {
+                hasAny = true;
+            }
+
             if (!hasAny)
             {
                 string combinedAppIds = string.Empty;
 
                 // If NONE were found, construct the error message with all missing IDs
-                if (!string.IsNullOrEmpty(cShowShortAppIds))
-                {
-                    combinedAppIds = string.Join(" ", cShowShortAppIds);
-                }
-
-                else
-                {
-                    combinedAppIds = string.Join(" ", listMissingAppIdOR);
-                }
-
+                combinedAppIds = string.Join(" ", listMissingAppIdOR);
                 cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingOR_Text, combinedAppIds);
                 return false;
             }
@@ -1825,14 +1819,14 @@ namespace BarcodeGenerator
             return true;
         }
 
-    /// <summary>
-    /// Check whether exactly one of the application identifiers in the GS1 identifier XOR is present.
-    /// XOR means that one of the element strings SHALL appear on the physical entity and the other element string SHALL NOT.
-    /// </summary>
-    /// <param name="listMissingAppIdXOR"></param>
-    /// <param name="gs1Identifier"></param>
-    /// <returns></returns>
-    private static bool HasMissingApplicationIdentifierXOR(List<string> listMissingAppIdXOR, string gs1Identifier, string cShowShortAppIds)
+        /// <summary>
+        /// Check whether exactly one of the application identifiers in the GS1 identifier XOR is present.
+        /// XOR means that one of the element strings SHALL appear on the physical entity and the other element string SHALL NOT.
+        /// </summary>
+        /// <param name="listMissingAppIdXOR"></param>
+        /// <param name="gs1Identifier"></param>
+        /// <returns></returns>
+        private static bool HasMissingApplicationIdentifierXOR(List<string> listMissingAppIdXOR, string gs1Identifier)
         {
             if (listMissingAppIdXOR.Count == 0)
             {
@@ -1847,6 +1841,23 @@ namespace BarcodeGenerator
                 {
                     presentAppIdCount++;
                 }
+
+                else if (appId == "(31nn)" && gs1Identifier.Contains("(31"))
+                {
+                    presentAppIdCount++;
+                }
+                else if (appId == "(32nn)" && gs1Identifier.Contains("(32"))
+                {
+                    presentAppIdCount++;
+                }
+                else if (appId == "(35nn)" && gs1Identifier.Contains("(35"))
+                {
+                    presentAppIdCount++;
+                }
+                else if (appId == "(36nn)" && gs1Identifier.Contains("(36"))
+                {
+                    presentAppIdCount++;
+                }
             }
 
             if (presentAppIdCount == 1)
@@ -1854,19 +1865,8 @@ namespace BarcodeGenerator
                 return true;
             }
 
-            // If there are to many application identifiers present, do not show the whole list, but only a short version of them
             string appIds;
-            
-            if (!string.IsNullOrEmpty(cShowShortAppIds))
-            {
-                appIds = string.Join(" ", cShowShortAppIds);
-            }
-            
-            else
-            {
-                appIds = string.Join(" ", listMissingAppIdXOR);
-            }
-
+            appIds = string.Join(" ", listMissingAppIdXOR);
             cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingXOR_Text, appIds);
             return false;
         }
@@ -1900,84 +1900,6 @@ namespace BarcodeGenerator
             }
 
             return true;
-        }
-
-        private static List<string> AddApplicationIdentifierToList(List<string> listAppId, string appIdStart)
-        {
-            if (appIdStart == "3nnn")
-            {
-                listAppId.AddRange(new[] { "(3100)", "(3101)", "(3102)", "(3103)", "(3104)", "(3105)",
-                    "(3200)", "(3201)", "(3202)", "(3203)", "(3204)", "(3205)",
-                    "(3560)", "(3561)", "(3562)", "(3563)", "(3564)", "(3565)",
-                    "(3570)", "(3571)", "(3572)", "(3573)", "(3574)", "(3575)",
-                    "(3110)", "(3111)", "(3112)", "(3113)", "(3114)", "(3115)",
-                    "(3210)", "(3211)", "(3212)", "(3213)", "(3214)", "(3215)",
-                    "(3220)", "(3221)", "(3222)", "(3223)", "(3224)", "(3225)",
-                    "(3230)", "(3231)", "(3232)", "(3233)", "(3234)", "(3235)",
-                    "(3120)", "(3121)", "(3122)", "(3123)", "(3124)", "(3125)",
-                    "(3240)", "(3241)", "(3242)", "(3243)", "(3244)", "(3245)",
-                    "(3250)", "(3251)", "(3252)", "(3253)", "(3254)", "(3255)",
-                    "(3260)", "(3261)", "(3262)", "(3263)", "(3264)", "(3265)",
-                    "(3130)", "(3131)", "(3132)", "(3133)", "(3134)", "(3135)",
-                    "(3270)", "(3271)", "(3272)", "(3273)", "(3274)", "(3275)",
-                    "(3280)", "(3281)", "(3282)", "(3283)", "(3284)", "(3285)",
-                    "(3290)", "(3291)", "(3292)", "(3293)", "(3294)", "(3295)",
-                    "(3140)", "(3141)", "(3142)", "(3143)", "(3144)", "(3145)",
-                    "(3500)", "(3501)", "(3502)", "(3503)", "(3504)", "(3505)",
-                    "(3510)", "(3511)", "(3512)", "(3513)", "(3514)", "(3515)",
-                    "(3520)", "(3521)", "(3522)", "(3523)", "(3524)", "(3525)",
-                    "(3150)", "(3151)", "(3152)", "(3153)", "(3154)", "(3155)",
-                    "(3160)", "(3161)", "(3162)", "(3163)", "(3164)", "(3165)",
-                    "(3600)", "(3601)", "(3602)", "(3603)", "(3604)", "(3605)",
-                    "(3610)", "(3611)", "(3612)", "(3613)", "(3614)", "(3615)",
-                    "(3640)", "(3641)", "(3642)", "(3643)", "(3644)", "(3645)",
-                    "(3650)", "(3651)", "(3652)", "(3653)", "(3654)", "(3655)",
-                    "(3660)", "(3661)", "(3662)", "(3663)", "(3664)", "(3665)",
-                    "(3370)", "(3371)", "(3372)", "(3373)", "(3374)", "(3375)",
-                    "(3300)", "(3301)", "(3302)", "(3303)", "(3304)", "(3305)",
-                    "(3400)", "(3401)", "(3402)", "(3403)", "(3404)", "(3405)",
-                    "(3310)", "(3311)", "(3312)", "(3313)", "(3314)", "(3315)",
-                    "(3410)", "(3411)", "(3412)", "(3413)", "(3414)", "(3415)",
-                    "(3420)", "(3421)", "(3422)", "(3423)", "(3424)", "(3425)",
-                    "(3430)", "(3431)", "(3432)", "(3433)", "(3434)", "(3435)",
-                    "(3320)", "(3321)", "(3322)", "(3323)", "(3324)", "(3325)",
-                    "(3440)", "(3441)", "(3442)", "(3443)", "(3444)", "(3445)",
-                    "(3450)", "(3451)", "(3452)", "(3453)", "(3454)", "(3455)",
-                    "(3460)", "(3461)", "(3462)", "(3463)", "(3464)", "(3465)",
-                    "(3330)", "(3331)", "(3332)", "(3333)", "(3334)", "(3335)",
-                    "(3470)", "(3471)", "(3472)", "(3473)", "(3474)", "(3475)",
-                    "(3480)", "(3481)", "(3482)", "(3483)", "(3484)", "(3485)",
-                    "(3490)", "(3491)", "(3492)", "(3493)", "(3494)", "(3495)",
-                    "(3340)", "(3341)", "(3342)", "(3343)", "(3344)", "(3345)",
-                    "(3530)", "(3531)", "(3532)", "(3533)", "(3534)", "(3535)",
-                    "(3540)", "(3541)", "(3542)", "(3543)", "(3544)", "(3545)",
-                    "(3550)", "(3551)", "(3552)", "(3553)", "(3554)", "(3555)",
-                    "(3350)", "(3351)", "(3352)", "(3353)", "(3354)", "(3355)",
-                    "(3360)", "(3361)", "(3362)", "(3363)", "(3364)", "(3365)",
-                    "(3620)", "(3621)", "(3622)", "(3623)", "(3624)", "(3625)",
-                    "(3630)", "(3631)", "(3632)", "(3633)", "(3634)", "(3635)",
-                    "(3670)", "(3671)", "(3672)", "(3673)", "(3674)", "(3675)",
-                    "(3680)", "(3681)", "(3682)", "(3683)", "(3684)", "(3685)",
-                    "(3690)", "(3691)", "(3692)", "(3693)", "(3694)", "(3695)",
-                    "(3900)", "(3901)", "(3902)", "(3903)", "(3904)",
-                    "(3905)", "(3906)", "(3907)", "(3908)", "(3909)",
-                    "(3910)", "(3911)", "(3912)", "(3913)", "(3914)",
-                    "(3915)", "(3916)", "(3917)", "(3918)", "(3919)",
-                    "(3920)", "(3921)", "(3922)", "(3923)", "(3924)",
-                    "(3925)", "(3926)", "(3927)", "(3928)", "(3929)",
-                    "(3930)", "(3931)", "(3932)", "(3933)", "(3934)",
-                    "(3935)", "(3936)", "(3937)", "(3938)", "(3939)",
-                    "(3940)", "(3941)", "(3942)", "(3943)", "(3944)",
-                    "(3950)", "(3951)", "(3952)", "(3953)", "(3954)", "(3955)"
-                });
-            }
-            
-            if (appIdStart == "31nn")
-            {
-                //string cAppId31 = new("(3950)", "(3951)");
-            }
-
-            return listAppId;
         }
     }
 }

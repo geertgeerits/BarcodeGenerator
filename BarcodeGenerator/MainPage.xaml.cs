@@ -2,7 +2,7 @@
  * Author ......: Geert Geerits - E-mail: geertgeerits@gmail.com
  * Copyright ...: (C) 2022-2026
  * Version .....: 1.0.55
- * Date ........: 2026-12-09 (YYYY-MM-DD)
+ * Date ........: 2026-12-10 (YYYY-MM-DD)
  * Language ....: Microsoft Visual Studio 2026: .NET 11.0 MAUI C# 15.0
  * Description .: Barcode Generator: ZXing - Barcode Scanner: Native Android and iOS
  * Note ........: zxing:CameraBarcodeReaderView -> ex. WidthRequest="300" -> Grid RowDefinitions="400" (300 x 1.3333) = 3:4 aspect ratio
@@ -15,7 +15,7 @@
  *                NuGet Package: ZXingCpp by Axxel - https://github.com/zxing-cpp/zxing-cpp ; https://www.nuget.org/packages/ZXingCpp#readme-body-tab ;https://www.nuget.org/packages/ZXingCpp
  *                NuGet Package: QRCoder by Raffael Herrmann, Shane Krueger - https://github.com/Shane32/QRCoder - https://github.com/Shane32/QRCoder/wiki
  *                NuGet Package: SkiaSharp by Microsoft - https://github.com/mono/SkiaSharp
- *                NuGet Package: SkiaSharp.QrCode by Ikiru Yoshizaki - https://github.com/guitarrapc/FeatherQR
+ *                NuGet Package: SkiaSharp.QrCode by Ikiru Yoshizaki - https://github.com/guitarrapc/FeatherQR - https://github.com/guitarrapc/FeatherQR/releases - https://github.com/guitarrapc/FeatherQR/releases/tag/2.0.0-rc.2
  *                NuGet Package: BarcodeScanner.Native.Maui by Alen Friščić - https://github.com/afriscic/BarcodeScanning.Native.Maui
  *                NuGet Package: Solidsoft.Reply.Gs1DigitalLinkLib by cnayoung - https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
  *                NuGet Package: Sentry.Maui - https://sentry.io ; https://geerits.sentry.io/issues/ ; https://www.youtube.com/watch?v=9-50zH8fqYA
