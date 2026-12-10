@@ -176,6 +176,17 @@ namespace BarcodeGenerator
             8018:   (8018)195201234567891232 is valid - (8018)195201234567891230 is invalid
             */
 
+            // If the GS1 identifier contains AI (3nnn) and does not contain AI (01) or (02), show error message and return false
+            if (gs1Identifier.Contains("(3") && !gs1Identifier.Contains("(01)") && !gs1Identifier.Contains("(02)"))
+            {
+                // Trade measures SHALL occur in combination with: a GTIN; or a GTIN of contained trade items
+                cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingXOR_Text, "(01) (02)");
+
+                // Logistic measures SHALL occur in combination with: an SSCC and a GTIN
+                //cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingXOR_Text, "(00) (01)");
+                return false;
+            }
+
             if (cKey is "00" or "01" or "02" or "253" or "255" or "402" or "410" or "411" or "412" or "413" or "414" or "415"
                 or "416" or "417" or "8003" or "8006" or "8017" or "8018")
             {
@@ -217,7 +228,8 @@ namespace BarcodeGenerator
                         }
                         else if (cValue.StartsWith('9'))
                         {
-                            listMissingAppIdOR.AddRange(new[] { "(30)", "(3nnn)", "(8001)", "(242)" });
+                            listMissingAppIdAND.Add("(242)");
+                            listMissingAppIdOR.AddRange(new[] { "(30)", "(3nnn)", "(8001)" });
                         }
                         break;
                     case "02":                  // content 02 = 14DIGIT
@@ -647,23 +659,26 @@ namespace BarcodeGenerator
                     case "242":                 // mtoVariant = 1-6 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 6;
-                        //if (gs1Identifier.Contains("(01)9"))
-                        //{
-                        //    listMissingAppIdAND.Add("(01)");
-                        //}
-                        //else if (gs1Identifier.Contains("(02)9"))
-                        //{
-                        //    listMissingAppIdAND.Add("(02)");
-                        //}
-                        //else if (gs1Identifier.Contains("(8006)9"))
-                        //{
-                        //    listMissingAppIdAND.Add("(8006)");
-                        //}
-                        //else if (gs1Identifier.Contains("(8026)9"))
-                        //{
-                        //    listMissingAppIdAND.Add("(8026)");
-                        //}
-                        listMissingAppIdXOR.AddRange(new[] { "(01)", "(02)", "(8006)", "(8026)" });
+                        if (gs1Identifier.Contains("(01)9"))
+                        {
+                            listMissingAppIdXOR.AddRange(new[] { "(02)", "(8006)", "(8026)" });
+                        }
+                        else if (gs1Identifier.Contains("(02)9"))
+                        {
+                            listMissingAppIdXOR.AddRange(new[] { "(01)", "(8006)", "(8026)" });
+                        }
+                        else if (gs1Identifier.Contains("(8006)9"))
+                        {
+                            listMissingAppIdXOR.AddRange(new[] { "(01)", "(02)", "(8026)" });
+                        }
+                        else if (gs1Identifier.Contains("(8026)9"))
+                        {
+                            listMissingAppIdXOR.AddRange(new[] { "(01)", "(02)", "(8006)" });
+                        }
+                        else
+                        {
+                            listMissingAppIdXOR.AddRange(new[] { "(01)", "(02)", "(8006)", "(8026)" });
+                        }
                         break;
                     case "30":                  // varCount = 1-8 DIGIT
                         nValueLength = 1;
@@ -692,16 +707,16 @@ namespace BarcodeGenerator
                         // Amount payable – single monetary area
                         listInvalidAppId.AddRange(new[] { "(3910)", "(3911)", "(3912)", "(3913)", "(3914)", "(3915)", "(3916)",
                             "(3917)", "(3918)", "(3919)" });
+                        listMissingAppIdAND.AddRange(new[] { "(8020)", "(415)" });
                         // Coupon value
                         //listInvalidAppId.AddRange(new[] { "(3940)", "(3941)", "(3942)", "(3943)", "(3944)", "(3945)", "(3946)",
                         //    "(3947)", "(3948)", "(3949)", "(8111)" });
-                        listMissingAppIdOR.AddRange(new[] { "(8020)", "(415)", "(255)" });
+                        //listMissingAppIdAND.Add("(255)");
                         break;
                     case "3920" or "3921" or "3922" or "3923" or "3924" or "3925" or "3926" or "3927" or "3928" or "3929":  // priceCode = 1-15 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 15;
                         listInvalidAppId.AddRange(new[] { "(393n)", "(395n)" });
-                        listMissingAppIdAND.Add("(01)");
                         listMissingAppIdXOR.AddRange(new[] { "(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)" });
                         break;
                     case "20":                  // variant-code = 2 DIGIT
@@ -1229,7 +1244,6 @@ namespace BarcodeGenerator
                 if (cKey is "3950" or "3951" or "3952" or "3953" or "3954" or "3955")
                 {
                     listInvalidAppId.AddRange(new[] { "(8005)", "(392n)", "(393n)" });
-                    listMissingAppIdAND.Add("(01)");
                     listMissingAppIdXOR.AddRange(new[] { "(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)" });
                 }
                 
