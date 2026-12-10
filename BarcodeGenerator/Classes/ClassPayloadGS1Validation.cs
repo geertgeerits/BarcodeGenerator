@@ -176,15 +176,33 @@ namespace BarcodeGenerator
             8018:   (8018)195201234567891232 is valid - (8018)195201234567891230 is invalid
             */
 
-            // If the GS1 identifier contains AI (3nnn) and does not contain AI (01) or (02), show error message and return false
-            if (gs1Identifier.Contains("(3") && !gs1Identifier.Contains("(01)") && !gs1Identifier.Contains("(02)"))
+            // Get the position of the opening '(3' and closing parenthesis in the GS1 identifier, the length between the opening and closing parenthesis must be four
+            if (gs1Identifier.Contains("(3"))
             {
-                // Trade measures SHALL occur in combination with: a GTIN; or a GTIN of contained trade items
-                cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingXOR_Text, "(01) (02)");
+                int openingParenIndex = gs1Identifier.IndexOf("(3");
+                int closingParenIndex = gs1Identifier.IndexOf(')', openingParenIndex);
+                if (closingParenIndex > openingParenIndex && closingParenIndex - openingParenIndex - 1 == 4)
+                {
+                    string ai3nnn = gs1Identifier.Substring(openingParenIndex + 1, 4);
+                    if (!IsKnownGs1AppID(ai3nnn))
+                    {
+                        cErrorMessage = CodeLang.ErrorGS1AppIDInvalid_Text;
+                        return false;
+                    }
+                    else
+                    {
+                        // If the GS1 identifier contains AI (3nnn) and does not contain AI (01) or (02), show error message and return false
+                        if (gs1Identifier.Contains("(3") && !gs1Identifier.Contains("(01)") && !gs1Identifier.Contains("(02)"))
+                        {
+                            // Trade measures SHALL occur in combination with: a GTIN; or a GTIN of contained trade items
+                            cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingXOR_Text, "(01) (02)");
 
-                // Logistic measures SHALL occur in combination with: an SSCC and a GTIN
-                //cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingXOR_Text, "(00) (01)");
-                return false;
+                            // Logistic measures SHALL occur in combination with: an SSCC and a GTIN
+                            //cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingXOR_Text, "(00) (01)");
+                            return false;
+                        }
+                    }
+                }
             }
 
             if (cKey is "00" or "01" or "02" or "253" or "255" or "402" or "410" or "411" or "412" or "413" or "414" or "415"
