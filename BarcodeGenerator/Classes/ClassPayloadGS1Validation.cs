@@ -253,15 +253,15 @@ namespace BarcodeGenerator
                     case "01":                  // gtin-code 01 - Global Trade Item Number (GTIN) = 14DIGIT ; GTIN-8, GTIN-12 and GTIN-13 SHALL be expressed as 14 digits, with leading zeroes serving as filler digits
                         nValueLength = 14;
                         listInvalidAppId.AddRange(["(02)", "(37)", "(255)"]);
-                        if (cValue.StartsWith('0'))
-                        {
-                            listMissingAppIdOR.AddRange(["(30)", "(3nnn)"]);
-                        }
-                        else if (cValue.StartsWith('9'))
-                        {
-                            listMissingAppIdAND.Add("(242)");
-                            listMissingAppIdOR.AddRange(["(30)", "(3nnn)", "(8001)"]);
-                        }
+                        //if (cValue.StartsWith('0'))
+                        //{
+                        //    listMissingAppIdOR.AddRange(["(30)", "(3nnn)"]);
+                        //}
+                        //else if (cValue.StartsWith('9'))
+                        //{
+                        //    listMissingAppIdAND.Add("(242)");
+                        //    listMissingAppIdOR.AddRange(["(30)", "(3nnn)", "(8001)"]);
+                        //}
                         break;
                     case "02":                  // content 02 = 14DIGIT
                         nValueLength = 14;
@@ -740,7 +740,7 @@ namespace BarcodeGenerator
                         nValueLengthMax = 12;
                         listMissingAppIdAND.Add("(8010)");
                         break;
-                    case "3900" or "3901" or "3902" or "3903" or "3904" or "3905" or "3906" or "3907" or "3908" or "3909":  // amount = 1-15 DIGIT
+                    case "3900" or "3901" or "3902" or "3903" or "3904" or "3905" or "3906" or "3907" or "3908" or "3909":  // coupon value = 1-15 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 15;
                         // Amount payable – single monetary area
@@ -786,12 +786,12 @@ namespace BarcodeGenerator
                         nValueLength = 3;
                         listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
-                    case "3940" or "3941" or "3942" or "3943":  // percentOffCode = 4 DIGIT
+                    case "3940" or "3941" or "3942" or "3943":  // percentOffCode coupon = 4 DIGIT
                         nValueLength = 4;
                         listInvalidAppId.Add("(8111)");
                         listMissingAppIdAND.Add("(255)");
                         break;
-                    case "8111":                // points = 4 DIGIT
+                    case "8111":                // Loyalty points of a coupons = 4 DIGIT
                         nValueLength = 4;
                         listMissingAppIdAND.Add("(255)");
                         break;
@@ -1145,7 +1145,10 @@ namespace BarcodeGenerator
                         listMissingAppIdAND.AddRange(["(8020)", "(415)"]);
                         break;
                     case "17":
-                        listMissingAppIdAND.Add("(255)");
+                        if (cSelectAmountCoupon == "Coupon")
+                        {
+                            listMissingAppIdAND.Add("(255)");
+                        }
                         listMissingAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
                         break;
                 }
