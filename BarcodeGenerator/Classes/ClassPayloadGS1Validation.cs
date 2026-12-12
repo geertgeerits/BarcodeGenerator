@@ -412,6 +412,7 @@ namespace BarcodeGenerator
                     case "7255":                // suffix-code 7255 - Suffix = 1*10XCHAR ; 1-10 characters
                         nValueLength = 1;
                         nValueLengthMax = 10;
+                        listInvalidAppId.AddRange(["(7256)", "(7259)"]);
                         listMandatoryAppIdXOR.AddRange(["(8017)", "(8018)"]);
                         break;
                     case "7005":                // catchArea-code 7005 - Catch Area = 1*12XCHAR ; 1-12 characters
@@ -577,6 +578,7 @@ namespace BarcodeGenerator
                     case "7254":                // givenName-code 7254 - Given Name = 1*40XCHAR ; 1-40 characters
                         nValueLength = 1;
                         nValueLengthMax = 40;
+                        listInvalidAppId.AddRange(["(7256)", "(7259)"]);
                         listMandatoryAppIdXOR.AddRange(["(8017)", "(8018)"]);
                         break;
                     case "7259":                // baby-code 7259 - Baby Name = 1*40XCHAR ; 1-40 characters
@@ -644,13 +646,10 @@ namespace BarcodeGenerator
                         listInvalidAppId.AddRange(["(7253)", "(7254)", "(7255)", "(7259)"]);
                         listMandatoryAppIdXOR.AddRange(["(8017)", "(8018)"]);
                         break;
-                    case "4307":                // shipToEmail-code 4307 - Ship-to email address = 
+                    case "4307":                // shipToCountry-code 4307 - Ship-to / Deliver-to country code = 
+                    case "4317":                // rtnToEmail-code 4317 - Return-to email address =
                         nValueLength = 2;
                         listMandatoryAppIdAND.Add("(00)");
-                        break;
-                    case "4317":                // rtnToEmail-code 4317 - Return-to email address =
-                        nValueLength = 3;
-                        nValueLengthMax = 30;
                         break;
                     case "7230" or "7231" or "7232" or "7233" or "7234" or "7235" or "7236" or "7237" or "7238" or "7239":  // certificationRefCode = 2XCHAR 1*28XCHAR
                         nValueLength = 3;
@@ -1154,11 +1153,11 @@ namespace BarcodeGenerator
                         listMandatoryAppIdAND.AddRange(["(8020)", "(415)"]);
                         break;
                     case "17":
-                        if (cSelectAmountCoupon == "Coupon")
-                        {
-                            listMandatoryAppIdAND.Add("(255)");
-                        }
-                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
+                        //if (cSelectAmountCoupon == "Coupon")
+                        //{
+                        //    listMandatoryAppIdAND.Add("(255)");
+                        //}
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(255)","(8006)", "(8026)"]);
                         break;
                 }
 
@@ -1270,6 +1269,7 @@ namespace BarcodeGenerator
                     return false;
                 }
 
+                listInvalidAppId.Add("(7250)");
                 listMandatoryAppIdAND.Add("(8018)");
             }
 
@@ -1330,7 +1330,7 @@ namespace BarcodeGenerator
                 listMandatoryAppIdAND.Add("(01)");
             }
 
-            // Check the GS1 identifier for irregularities
+            // Check the GS1 identifier for Invalid pairings and Mandatory associations
 
             // Check if the GS1 application ID has an invalid application ID in the GS1 identifier
             if (!HasInvalidApplicationIdentifier(listInvalidAppId, gs1Identifier))
