@@ -101,8 +101,14 @@ namespace BarcodeGenerator
             foreach (KeyValuePair<string, string> kvp in ClassLoadDataFromFile.dicGs1)
             {
                 Debug.WriteLine($"AI: {kvp.Key}, Value: {kvp.Value}, Value length: {kvp.Value.Length}");
-                bIsValid &= await IsValidGS1IdentifierPart2Async(editor, kvp.Key, kvp.Value);
 
+                // For validation without the validation in 'IsValidGS1IdentifierPart2Async',
+                // comment out the line below and uncomment 'bIsValid = true;'. This is useful for testing and debugging purposes.
+                // To enable the validation in 'IsValidGS1IdentifierPart2Async', uncomment the line below
+                // and comment out 'bIsValid = true;'.
+                bIsValid &= await IsValidGS1IdentifierPart2Async(editor, kvp.Key, kvp.Value);
+                //bIsValid = true;
+                
                 // If the GS1 identifier is not valid, display an error message and return false to indicate that the validation failed
                 if (!bIsValid)
                 {
@@ -157,9 +163,9 @@ namespace BarcodeGenerator
 
             // Lists to store missing and not allowed application IDs
             List<string> listInvalidAppId = [];
-            List<string> listMissingAppIdAND = [];
-            List<string> listMissingAppIdOR = [];
-            List<string> listMissingAppIdXOR = [];
+            List<string> listMandatoryAppIdAND = [];
+            List<string> listMandatoryAppIdOR = [];
+            List<string> listMandatoryAppIdXOR = [];
 
             // Check if the key in the GS1 identifier exists in the array of valid keys
             if (!IsKnownGs1AppID(cKey))
@@ -232,7 +238,7 @@ namespace BarcodeGenerator
                         break;
                     case "415":                 // payTo-code 415 - GLN of invoicing party = 13DIGIT ; exactly 13 digits
                         nValueLength = 13;
-                        listMissingAppIdAND.Add("(8020)");
+                        listMandatoryAppIdAND.Add("(8020)");
                         break;
                     case "416":                 // prodServLoc-code 416 - GLN of product / service location = 13DIGIT ; exactly 13 digits
                     case "417":                 // partyGln-code 417 - Party GLN = 13DIGIT ; exactly 13 digits
@@ -249,26 +255,28 @@ namespace BarcodeGenerator
                     case "255":                 // gcn-code 255 - Global Coupon Number (GCN) = 13DIGIT [1*12DIGIT] ; 13 digits then optional 1 - 12 digits
                         nValueLength = 13;
                         nValueLengthMax = 25;
+                        listInvalidAppId.AddRange(["(01)", "(02)", "(415)", "(8006)", "(8020)", "(8026)"]);
                         break;
                     case "01":                  // gtin-code 01 - Global Trade Item Number (GTIN) = 14DIGIT ; GTIN-8, GTIN-12 and GTIN-13 SHALL be expressed as 14 digits, with leading zeroes serving as filler digits
                         nValueLength = 14;
                         listInvalidAppId.AddRange(["(02)", "(37)", "(255)"]);
                         //if (cValue.StartsWith('0'))
                         //{
-                        //    listMissingAppIdOR.AddRange(["(30)", "(3nnn)"]);
+                        //    listMandatoryAppIdOR.AddRange(["(30)", "(3nnn)"]);
                         //}
                         //else if (cValue.StartsWith('9'))
                         //{
-                        //    listMissingAppIdAND.Add("(242)");
-                        //    listMissingAppIdOR.AddRange(["(30)", "(3nnn)", "(8001)"]);
+                        //    listMandatoryAppIdAND.Add("(242)");
+                        //    listMandatoryAppIdOR.AddRange(["(30)", "(3nnn)", "(8001)"]);
                         //}
                         break;
                     case "02":                  // content 02 = 14DIGIT
                         nValueLength = 14;
-                        listMissingAppIdAND.AddRange(["(00)", "(37)"]);
+                        listInvalidAppId.Add("(01)");
+                        listMandatoryAppIdAND.AddRange(["(00)", "(37)"]);
                         if (cValue.StartsWith('9'))
                         {
-                            listMissingAppIdOR.AddRange(["(30)", "(3nnn)", "(8001)"]);
+                            listMandatoryAppIdOR.AddRange(["(30)", "(3nnn)", "(8001)"]);
                         }
                         break;
                     case "8006":                // itip-code 8006 - International Ticketing Information Protocol (ITIP) = 14DIGIT 2DIGIT 2DIGIT ; 14 digits then 2 digits then 2 digits
@@ -378,54 +386,54 @@ namespace BarcodeGenerator
                     case "7010":                // prodMethod-code 7010 - Production Method = 1*2XCHAR ; 1-2 characters
                         nValueLength = 1;
                         nValueLengthMax = 2;
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
                     case "427":                 // originSubdivision-code 427 - Country Subdivision Code = 1*3XCHAR ; 1-3 characters
                         nValueLength = 1;
                         nValueLengthMax = 3;
-                        listMissingAppIdAND.Add("(422)");
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                        listMandatoryAppIdAND.Add("(422)");
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
                     case "7008":                // aquaticSpecies-code 7008 - Aquatic Species = 1*3XCHAR ; 1-3 characters
                         nValueLength = 1;
                         nValueLengthMax = 3;
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
                     case "7041":                // ufrgtUnitType-code 7041 - Unit of Freight Type = 1*4XCHAR ; 1-4 characters
                         nValueLength = 1;
                         nValueLengthMax = 4;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "7009":                // fishingGearType-code 7009 - Fishing Gear Type = 1*10XCHAR ; 1-10 characters
                         nValueLength = 1;
                         nValueLengthMax = 10;
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
                     case "7255":                // suffix-code 7255 - Suffix = 1*10XCHAR ; 1-10 characters
                         nValueLength = 1;
                         nValueLengthMax = 10;
-                        listMissingAppIdXOR.AddRange(["(8017)", "(8018)"]);
+                        listMandatoryAppIdXOR.AddRange(["(8017)", "(8018)"]);
                         break;
                     case "7005":                // catchArea-code 7005 - Catch Area = 1*12XCHAR ; 1-12 characters
                         nValueLength = 1;
                         nValueLengthMax = 12;
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
                     case "10":                  // lot-code 10 - Batch/Lot identifier = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
                         break;
                     case "22":                  // cpv-code 22 - Consumer Product Variant (CPV) = 1*20XCHAR ; 1-20 characters
                     case "243":                 // pcn-code 243 - Product Component / Part Number = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
-                        listMissingAppIdAND.Add("(01)");
+                        listMandatoryAppIdAND.Add("(01)");
                         break;
                     case "254":                 // glnx-code 254 - GLN extension = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
-                        listMissingAppIdAND.Add("(414)");
+                        listMandatoryAppIdAND.Add("(414)");
                         break;
                     case "710":                 // nhrnPZN-code 710 - National Health Reimbursement Number (NHRN) / Pharmazentralnummer (PZN) = 1*20XCHAR ; 1-20 characters
                     case "711":                 // nhrnCIP-code 711 - National Health Reimbursement Number (NHRN) / Classification of Pharmaceutical Products (CIP) = 1*20XCHAR ; 1-20 characters
@@ -437,34 +445,34 @@ namespace BarcodeGenerator
                     case "717":                 // nhrnSRN-code 717 - National Health Reimbursement Number (NHRN) / Swedish Reimbursement Number (SRN) = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
-                        listMissingAppIdAND.Add("(01)");
+                        listMandatoryAppIdAND.Add("(01)");
                         break;
                     case "4318":                // rtnToPost-code 4318 - Return-to postal code = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "7020":                // refurbLot-code 7020 - Refurbished Lot Number = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
-                        listMissingAppIdAND.Add("(416)");
-                        listMissingAppIdXOR.AddRange(["(01)", "(8006)"]);
+                        listMandatoryAppIdAND.Add("(416)");
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(8006)"]);
                         break;
                     case "7021":                // funcStat-code 7021 - Functional Status = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
-                        listMissingAppIdXOR.AddRange(["(01)", "(8006)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(8006)"]);
                         break;
                     case "7022":                // revStat-code 7022 - Revision Status = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
-                        listMissingAppIdAND.Add("(7021)");
-                        listMissingAppIdXOR.AddRange(["(01)", "(8006)"]);
+                        listMandatoryAppIdAND.Add("(7021)");
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(8006)"]);
                         break;
                     case "7240":                // protocol-code 7240 - Protocol Identifier = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
-                        listMissingAppIdXOR.AddRange(["(01)", "(8006)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(8006)"]);
                         break;
                     case "8002":                // cmtNo-code 8002 - Component / Part Number = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
@@ -473,13 +481,13 @@ namespace BarcodeGenerator
                     case "8012":                // version-code 8012 - Version / Model Number = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
-                        listMissingAppIdXOR.AddRange(["(01)", "(8006)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(8006)"]);
                         break;
                     case "21":                  // ser-code 21 - GTIN Serial Number = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
                         nValueLengthMax = 20;
                         listInvalidAppId.Add("(235)");
-                        listMissingAppIdXOR.AddRange(["(01)", "(8006)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(8006)"]);
                         break;
                     case "420":                 // shipToPost-code 420 - Ship-to postal code = 1*20XCHAR ; 1-20 characters
                         nValueLength = 1;
@@ -489,17 +497,17 @@ namespace BarcodeGenerator
                     case "7242":                // vcn-code 7242 - Version Control Number = 1*25XCHAR ; 1-25 characters
                         nValueLength = 1;
                         nValueLengthMax = 25;
-                        listMissingAppIdXOR.AddRange(["(8017)", "(8018)"]);
+                        listMandatoryAppIdXOR.AddRange(["(8017)", "(8018)"]);
                         break;
                     case "8020":                // refno-code 8020 - Payment Reference Number = 1*25XCHAR ; 1-25 characters
                         nValueLength = 1;
                         nValueLengthMax = 25;
-                        listMissingAppIdAND.Add("(415)");
+                        listMandatoryAppIdAND.Add("(415)");
                         break;
                     case "235":                 // tpx-code 235 - third-party controlled serialised extension to GTIN = 1*28XCHAR ; 1-28 characters
                         nValueLength = 1;
                         nValueLengthMax = 28;
-                        listMissingAppIdAND.Add("(01)");
+                        listMandatoryAppIdAND.Add("(01)");
                         break;
                     case "90":                  // mutual-code 90 - Mutually Defined = 1*30XCHAR ; 1-30 characters
                         nValueLength = 1;
@@ -509,18 +517,18 @@ namespace BarcodeGenerator
                     case "241":                 // custPartNo-code 241 - Customer Part Number = 1*30XCHAR ; 1-30 characters
                         nValueLength = 1;
                         nValueLengthMax = 30;
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
                         break;
                     case "250":                 // secondarySerial Number-code 250 - Secondary Serial Number = 1*30XCHAR ; 1-30 characters
                         nValueLength = 1;
                         nValueLengthMax = 30;
-                        listMissingAppIdAND.Add("(21)");
-                        listMissingAppIdXOR.AddRange(["(01)", "(8006)"]);
+                        listMandatoryAppIdAND.Add("(21)");
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(8006)"]);
                         break;
                     case "251":                 // refToSourceParameter-code 251 - Reference to Source Parameter = 1*30XCHAR ; 1-30 characters
                         nValueLength = 1;
                         nValueLengthMax = 30;
-                        listMissingAppIdXOR.AddRange(["(01)", "(8006)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(8006)"]);
                         break;
                     case "400":                 // orderNumber-code 400 - Purchase Order Number = 1*30XCHAR ; 1-30 characters
                     case "401":                 // ginc-code 401 - Global Identification Number for Consignment (GINC) = 1*30XCHAR ; 1 - 30 characters
@@ -530,22 +538,22 @@ namespace BarcodeGenerator
                     case "403":                 // route-code 403 - Route Code = 1*30XCHAR ; 1-30 characters
                         nValueLength = 1;
                         nValueLengthMax = 30;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "4308":                // shipToPhone-code 4308 - Ship-to phone number = 1*30XCHAR ; 1-30 characters
                         nValueLength = 1;
                         nValueLengthMax = 30;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "4319":                // rtnToPhone-code 4319 - Return-to phone number = 1*30XCHAR ; 1-30 characters
                         nValueLength = 1;
                         nValueLengthMax = 30;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "7002":                // meatCut-code 7002 - Meat Cut Code = 1*30XCHAR ; 1-30 characters
                         nValueLength = 1;
                         nValueLengthMax = 30;
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
                     case "7023":                // giaiAssembly-code 7023 - Global Individual Asset Identifier (GIAI) Assembly = 1*30XCHAR ; 1-30 characters
                     case "8004":                // giai-code 8004 - Global Individual Asset Identifier (GIAI) = 1*30XCHAR  ; 1-30 characters
@@ -556,70 +564,70 @@ namespace BarcodeGenerator
                     case "4301":                // shipToName-code 4301 - Ship-to name = 1*35XCHAR ; 1-35 characters
                         nValueLength = 1;
                         nValueLengthMax = 35;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "4310":                // rtnToComp-code 4310 - Return-to company name = 1*35XCHAR ; 1-35 characters
                     case "4311":                // rtnToName-code 4311 - Return-to name = 1*35XCHAR ; 1-35 characters
                     case "4320":                // srvDescription-code 4320 - Service Description = 1*35XCHAR ; 1-35 characters
                         nValueLength = 1;
                         nValueLengthMax = 35;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "7253":                // familyName-code 7253 - Family Name = 1*40XCHAR ; 1-40 characters
                     case "7254":                // givenName-code 7254 - Given Name = 1*40XCHAR ; 1-40 characters
                         nValueLength = 1;
                         nValueLengthMax = 40;
-                        listMissingAppIdXOR.AddRange(["(8017)", "(8018)"]);
+                        listMandatoryAppIdXOR.AddRange(["(8017)", "(8018)"]);
                         break;
                     case "7259":                // baby-code 7259 - Baby Name = 1*40XCHAR ; 1-40 characters
                         nValueLength = 1;
                         nValueLengthMax = 40;
                         listInvalidAppId.AddRange(["(7253)", "(7254)", "(7255)", "(7256)"]);
-                        listMissingAppIdAND.Add("(8018)");
+                        listMandatoryAppIdAND.Add("(8018)");
                         break;
                     case "8009":                // gsln-code 8009 - Global Shipment Location Number (GSLN) = 1*50XCHAR ; 1-50 characters
                         nValueLength = 1;
                         nValueLengthMax = 50;
-                        listMissingAppIdOR.AddRange(["(01)", "(00)"]);
+                        listMandatoryAppIdOR.AddRange(["(01)", "(00)"]);
                         break;
                     case "4302":                // shipToAdd1-code 4302 - Ship-to address line 1 = 1*70XCHAR ; 1-70 characters
                         nValueLength = 1;
                         nValueLengthMax = 70;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "4303":                // shipToAdd2-code 4303 - Ship-to address line 2 = 1*70XCHAR ; 1-70 characters
                         nValueLength = 1;
                         nValueLengthMax = 70;
-                        listMissingAppIdAND.AddRange(["(4302)", "(00)"]);
+                        listMandatoryAppIdAND.AddRange(["(4302)", "(00)"]);
                         break;
                     case "4304":                // shipToSub-code 4304 - Ship-to sub-division = 1*70XCHAR ; 1-70 characters
                     case "4305":                // shipToLocality-code 4305 - Ship-to locality = 1*70XCHAR ; 1-70 characters
                     case "4306":                // shipToReg-code 4306 - Ship-to region = 1*70XCHAR ; 1-70 characters
                         nValueLength = 1;
                         nValueLengthMax = 70;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "4312":                // rtnToAdd1-code 4312 - Return-to address line 1 = 1*70XCHAR ; 1-70 characters
                         nValueLength = 1;
                         nValueLengthMax = 70;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "4313":                // rtnToAdd2-code 4313 - Return-to address line 2 = 1*70XCHAR ; 1-70 characters
                         nValueLength = 1;
                         nValueLengthMax = 70;
-                        listMissingAppIdAND.AddRange(["(00)", "(4312)"]);
+                        listMandatoryAppIdAND.AddRange(["(00)", "(4312)"]);
                         break;
                     case "4314":                // rtnToSub-code 4314 - Return-to sub-division = 1*70XCHAR ; 1-70 characters
                     case "4315":                // rtnToLoc-code 4315 - Return-to locality = 1*70XCHAR ; 1-70 characters
                     case "4316":                // rtnToReg-code 4316 - Return-to region = 1*70XCHAR ; 1-70 characters
                         nValueLength = 1;
                         nValueLengthMax = 70;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "7257":                // personAddr-code 7257 - Person Address = 1*70XCHAR ; 1-70 characters
                         nValueLength = 1;
                         nValueLengthMax = 70;
-                        listMissingAppIdAND.Add("(8018)");
+                        listMandatoryAppIdAND.Add("(8018)");
                         break;
                     case "8110":                // couponIDNA-code 8110 - Coupon Identification Number (CIN) = 1*70XCHAR ; 1-70 characters
                     case "8112":                // paperlessCouponIDNA-code 8112 - Paperless Coupon Identification Number (CIN) = 1*70XCHAR ; 1-70 characters
@@ -634,11 +642,11 @@ namespace BarcodeGenerator
                         nValueLength = 1;
                         nValueLengthMax = 90;
                         listInvalidAppId.AddRange(["(7253)", "(7254)", "(7255)", "(7259)"]);
-                        listMissingAppIdXOR.AddRange(["(8017)", "(8018)"]);
+                        listMandatoryAppIdXOR.AddRange(["(8017)", "(8018)"]);
                         break;
                     case "4307":                // shipToEmail-code 4307 - Ship-to email address = 
                         nValueLength = 2;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "4317":                // rtnToEmail-code 4317 - Return-to email address =
                         nValueLength = 3;
@@ -647,7 +655,7 @@ namespace BarcodeGenerator
                     case "7230" or "7231" or "7232" or "7233" or "7234" or "7235" or "7236" or "7237" or "7238" or "7239":  // certificationRefCode = 2XCHAR 1*28XCHAR
                         nValueLength = 3;
                         nValueLengthMax = 30;
-                        listMissingAppIdXOR.AddRange(["(01)", "(8004)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(8004)"]);
                         break;
                 }
 
@@ -688,57 +696,58 @@ namespace BarcodeGenerator
                 {
                     case "7252":                // bioSex = 1 DIGIT
                         nValueLength = 1;
-                        listMissingAppIdAND.Add("(8018)");
+                        listMandatoryAppIdAND.Add("(8018)");
                         break;
                     case "7004":                // activePotency = 1-4 DIGIT 
                         nValueLength = 1;
                         nValueLengthMax = 4;
-                        listMissingAppIdAND.AddRange(["(01)", "(10)"]);
+                        listMandatoryAppIdAND.AddRange(["(01)", "(10)"]);
                         break;
                     case "242":                 // mtoVariant = 1-6 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 6;
-                        if (gs1Identifier.Contains("(01)9"))
-                        {
-                            listMissingAppIdXOR.AddRange(["(02)", "(8006)", "(8026)"]);
-                        }
-                        else if (gs1Identifier.Contains("(02)9"))
-                        {
-                            listMissingAppIdXOR.AddRange(["(01)", "(8006)", "(8026)"]);
-                        }
-                        else if (gs1Identifier.Contains("(8006)9"))
-                        {
-                            listMissingAppIdXOR.AddRange(["(01)", "(02)", "(8026)"]);
-                        }
-                        else if (gs1Identifier.Contains("(8026)9"))
-                        {
-                            listMissingAppIdXOR.AddRange(["(01)", "(02)", "(8006)"]);
-                        }
-                        else
-                        {
-                            listMissingAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
-                        }
+                        //if (gs1Identifier.Contains("(01)9"))
+                        //{
+                        //    listMandatoryAppIdXOR.AddRange(["(02)", "(8006)", "(8026)"]);
+                        //}
+                        //else if (gs1Identifier.Contains("(02)9"))
+                        //{
+                        //    listMandatoryAppIdXOR.AddRange(["(01)", "(8006)", "(8026)"]);
+                        //}
+                        //else if (gs1Identifier.Contains("(8006)9"))
+                        //{
+                        //    listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8026)"]);
+                        //}
+                        //else if (gs1Identifier.Contains("(8026)9"))
+                        //{
+                        //    listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8006)"]);
+                        //}
+                        //else
+                        //{
+                        //    listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
+                        //}
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
                         break;
                     case "30":                  // varCount = 1-8 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 8;
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
                     case "37":                  // count = 1-8 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 8;
-                        listMissingAppIdAND.Add("(00)");
-                        listMissingAppIdXOR.AddRange(["(02)", "(8026)"]);
+                        listMandatoryAppIdAND.Add("(00)");
+                        listMandatoryAppIdXOR.AddRange(["(02)", "(8026)"]);
                         break;
                     case "8019":                // srin code = 1-10 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 10;
-                        listMissingAppIdOR.AddRange(["(8017)", "(8018)"]);
+                        listMandatoryAppIdOR.AddRange(["(8017)", "(8018)"]);
                         break;
                     case "8011":                // cpsn code = 1-12 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 12;
-                        listMissingAppIdAND.Add("(8010)");
+                        listMandatoryAppIdAND.Add("(8010)");
                         break;
                     case "3900" or "3901" or "3902" or "3903" or "3904" or "3905" or "3906" or "3907" or "3908" or "3909":  // coupon value = 1-15 DIGIT
                         nValueLength = 1;
@@ -748,88 +757,88 @@ namespace BarcodeGenerator
                         {
                             listInvalidAppId.AddRange(["(3910)", "(3911)", "(3912)", "(3913)", "(3914)", "(3915)", "(3916)",
                                 "(3917)", "(3918)", "(3919)"]);
-                            listMissingAppIdAND.AddRange(["(8020)", "(415)"]);
+                            listMandatoryAppIdAND.AddRange(["(8020)", "(415)"]);
                         }
                         // Coupon value - single monetary area
                         else if (cSelectAmountCoupon == "Coupon")
                         {
                             listInvalidAppId.AddRange(["(3940)", "(3941)", "(3942)", "(3943)", "(3944)", "(3945)", "(3946)",
                                 "(3947)", "(3948)", "(3949)", "(8111)"]);
-                            listMissingAppIdAND.Add("(255)");
+                            listMandatoryAppIdAND.Add("(255)");
                         }
                         break;
                     case "3920" or "3921" or "3922" or "3923" or "3924" or "3925" or "3926" or "3927" or "3928" or "3929":  // priceCode = 1-15 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 15;
                         listInvalidAppId.AddRange(["(393n)", "(395n)"]);
-                        listMissingAppIdXOR.AddRange(["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"]);
+                        listMandatoryAppIdXOR.AddRange(["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"]);
                         break;
                     case "20":                  // variant-code = 2 DIGIT
                         nValueLength = 2;
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
                         break;
                     case "7241":                // aidcMediaType = 2 DIGIT
                         nValueLength = 2;
-                        listMissingAppIdXOR.AddRange(["(8017)", "(8018)"]);
+                        listMandatoryAppIdXOR.AddRange(["(8017)", "(8018)"]);
                         break;
                     case "422":                 // origin = 3 DIGIT
                         nValueLength = 3;
                         listInvalidAppId.Add("(426)");
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
                         break;
                     case "424":                 // countryProcess = 3 DIGIT
                         nValueLength = 3;
                         listInvalidAppId.Add("(426)");
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
                     case "426":                 // countryFullProcess = 3 DIGIT
                         nValueLength = 3;
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
                     case "3940" or "3941" or "3942" or "3943":  // percentOffCode coupon = 4 DIGIT
                         nValueLength = 4;
                         listInvalidAppId.Add("(8111)");
-                        listMissingAppIdAND.Add("(255)");
+                        listMandatoryAppIdAND.Add("(255)");
                         break;
                     case "8111":                // Loyalty points of a coupons = 4 DIGIT
                         nValueLength = 4;
-                        listMissingAppIdAND.Add("(255)");
+                        listMandatoryAppIdAND.Add("(255)");
                         break;
                     case "7001":                // nsn-code = 13 DIGIT
                         nValueLength = 13;
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
                         break;
                     case "8001":                // dimensions = 14 DIGIT - AI (8001) - Roll products - width, length, core diameter, direction, splices
                         nValueLength = 14;
-                        listMissingAppIdAND.Add("(01)");
+                        listMandatoryAppIdAND.Add("(01)");
                         break;
                     case "8040":                // imei = 15 DIGIT
                         nValueLength = 15;
-                        listMissingAppIdAND.AddRange(["(01)", "(21)"]);
+                        listMandatoryAppIdAND.AddRange(["(01)", "(21)"]);
                         break;
                     case "8041":                // imei2 = 15 DIGIT
                         nValueLength = 15;
-                        listMissingAppIdAND.AddRange(["(01)", "(21)", "(8040)"]);
+                        listMandatoryAppIdAND.AddRange(["(01)", "(21)", "(8040)"]);
                         break;
                     case "423":                 // scountryInitialProcess = 3 DIGIT 1-12 DIGIT
                     case "425":                 // countryDisassembly = 3 DIGIT 1-12 DIGIT
                         nValueLength = 4;
                         nValueLengthMax = 15;
                         listInvalidAppId.Add("(426)");
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
                     case "8026":                // itipContent = 14 DIGIT 2 DIGIT 2  DIGIT
                         nValueLength = 18;
                         listInvalidAppId.AddRange(["(02)", "(8006)"]);
-                        listMissingAppIdAND.AddRange(["(00)", "(37)"]);
+                        listMandatoryAppIdAND.AddRange(["(00)", "(37)"]);
                         break;
                     case "4309":                // shipToGeo = 20 DIGIT
                         nValueLength = 20;
-                        listMissingAppIdAND.Add("(00)");
+                        listMandatoryAppIdAND.Add("(00)");
                         break;
                     case "8042":                // eSim = 32 DIGIT
                         nValueLength = 32;
-                        listMissingAppIdAND.AddRange(["(01)", "(21)", "(8040)"]);
+                        listMandatoryAppIdAND.AddRange(["(01)", "(21)", "(8040)"]);
                         break;
                 }
 
@@ -953,7 +962,7 @@ namespace BarcodeGenerator
                     return false;
                 }
 
-                listMissingAppIdAND.Add("(00)");
+                listMandatoryAppIdAND.Add("(00)");
             }
 
             // Characters
@@ -973,7 +982,7 @@ namespace BarcodeGenerator
                     return false;
                 }
 
-                listMissingAppIdAND.AddRange(["(8020)", "(415)"]);
+                listMandatoryAppIdAND.AddRange(["(8020)", "(415)"]);
             }
 
             // 1 * 90 ZCHAR - digSig
@@ -988,21 +997,21 @@ namespace BarcodeGenerator
 
                 if (gs1Identifier.Contains("(01)") || gs1Identifier.Contains("(8006)"))
                 {
-                    listMissingAppIdAND.Add("(21)");
+                    listMandatoryAppIdAND.Add("(21)");
                 }
                 else if (gs1Identifier.Contains("(21)"))
                 {
-                    listMissingAppIdXOR.AddRange(["(01)", "(8006)"]);
+                    listMandatoryAppIdXOR.AddRange(["(01)", "(8006)"]);
                 }
                 else
                 {
-                    listMissingAppIdAND.AddRange(["(8010)", "(8011)"]);
+                    listMandatoryAppIdAND.AddRange(["(8010)", "(8011)"]);
                 }
                 
                 if (!gs1Identifier.Contains("(01)") && !gs1Identifier.Contains("(8006)") && !gs1Identifier.Contains("(21)")
                     && !gs1Identifier.Contains("(8010)") && !gs1Identifier.Contains("(8011)"))
                 {
-                    listMissingAppIdXOR.AddRange(["(8003)", "(8004)", "(8017)", "(8018)", "(00)", "(253)", "(255)"]);
+                    listMandatoryAppIdXOR.AddRange(["(8003)", "(8004)", "(8017)", "(8018)", "(00)", "(253)", "(255)"]);
                 }
             }
 
@@ -1018,7 +1027,7 @@ namespace BarcodeGenerator
                     return false;
                 }
 
-                listMissingAppIdAND.AddRange(["(8018)", "(7259)"]);
+                listMandatoryAppIdAND.AddRange(["(8018)", "(7259)"]);
             }
 
             // 3 DIGIT 1 * 15 DIGIT - ISO currency code - amountISOCode, priceISOCode
@@ -1032,11 +1041,11 @@ namespace BarcodeGenerator
                     return false;
                 }
 
-                listMissingAppIdAND.AddRange(["(8020)", "(415)"]);
+                listMandatoryAppIdAND.AddRange(["(8020)", "(415)"]);
 
                 if (cKey.StartsWith("393"))
                 {
-                    listMissingAppIdXOR.AddRange(["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"]);
+                    listMandatoryAppIdXOR.AddRange(["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"]);
                 }
             }
 
@@ -1073,7 +1082,7 @@ namespace BarcodeGenerator
                         break;
                 }
 
-                listMissingAppIdAND.Add("(00)");
+                listMandatoryAppIdAND.Add("(00)");
             }
 
             // 18 DIGIT [1 * 2 DIGIT] - pSimParameter - = "8043=" 18DIGIT [1*2DIGIT]
@@ -1092,7 +1101,7 @@ namespace BarcodeGenerator
                         return false;
                 }
 
-                listMissingAppIdAND.AddRange(["(01)", "(21)", "(8040)"]);
+                listMandatoryAppIdAND.AddRange(["(01)", "(21)", "(8040)"]);
             }
 
             // Mixed/others: digits and characters
@@ -1121,7 +1130,7 @@ namespace BarcodeGenerator
                     return false;
                 }
 
-                listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
             }
 
             // Dates / times (x 16)
@@ -1139,27 +1148,27 @@ namespace BarcodeGenerator
                 switch (cKey)
                 {
                     case "11" or "13" or "15" or "16":
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
                         break;
                     case "12":
-                        listMissingAppIdAND.AddRange(["(8020)", "(415)"]);
+                        listMandatoryAppIdAND.AddRange(["(8020)", "(415)"]);
                         break;
                     case "17":
                         if (cSelectAmountCoupon == "Coupon")
                         {
-                            listMissingAppIdAND.Add("(255)");
+                            listMandatoryAppIdAND.Add("(255)");
                         }
-                        listMissingAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(8006)", "(8026)"]);
                         break;
                 }
 
                 if (cKey == "4326")
                 {
-                    listMissingAppIdAND.Add("(00)");
+                    listMandatoryAppIdAND.Add("(00)");
                 }
                 else if (cKey == "7006")
                 {
-                    listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                    listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                 }
             }
 
@@ -1177,7 +1186,7 @@ namespace BarcodeGenerator
                         return false;
                 }
 
-                listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
             }
 
             // 6 DIGIT [6 DIGIT] (date YYMMDD[YYMMDD]) - harvestDateParameter = "7007=" 6DIGIT[6DIGIT]
@@ -1194,7 +1203,7 @@ namespace BarcodeGenerator
                         return false;
                 }
 
-                listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
             }
 
             // 8 DIGIT (date YYYYMMDD) - dobParameter = "7250=" 8DIGIT 
@@ -1209,7 +1218,7 @@ namespace BarcodeGenerator
 
                 // Check if the GS1 application ID has a not allowed application ID in the GS1 identifier
                 listInvalidAppId.Add("(7251)");
-                listMissingAppIdAND.Add("(8018)");
+                listMandatoryAppIdAND.Add("(8018)");
             }
 
             // 8 DIGIT [2 DIGIT] [2 DIGIT] (date/time YYMMDDhh[mm][ss]) - prodTimeParameter = "8008=" 8DIGIT[2DIGIT][2DIGIT]
@@ -1228,7 +1237,7 @@ namespace BarcodeGenerator
                         return false;
                 }
 
-                listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
             }
 
             // 10 DIGIT (date/time YYMMDDhhmm)
@@ -1243,11 +1252,11 @@ namespace BarcodeGenerator
 
                 if (cKey is "4324" or "4325")
                 {
-                    listMissingAppIdAND.Add("(00)");
+                    listMandatoryAppIdAND.Add("(00)");
                 }
                 else if(cKey is "7003")
                 {
-                    listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                    listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                 }
             }
 
@@ -1261,7 +1270,7 @@ namespace BarcodeGenerator
                     return false;
                 }
 
-                listMissingAppIdAND.Add("(8018)");
+                listMandatoryAppIdAND.Add("(8018)");
             }
 
             // Default 6 digits - Except for the following keys, which have specific validation rules and are handled separately above.
@@ -1286,18 +1295,18 @@ namespace BarcodeGenerator
                 // Check if the GS1 application ID has missing or not allowed application ID in the GS1 identifier
                 if ((cKey.StartsWith("337") && cKey.Length == 4))
                 {
-                    listMissingAppIdAND.Add("(01)");
+                    listMandatoryAppIdAND.Add("(01)");
                 }
 
                 if (cKey is "3950" or "3951" or "3952" or "3953" or "3954" or "3955")
                 {
                     listInvalidAppId.AddRange(["(8005)", "(392n)", "(393n)"]);
-                    listMissingAppIdXOR.AddRange(["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"]);
+                    listMandatoryAppIdXOR.AddRange(["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"]);
                 }
                 
                 else if (cKey == "8005")
                 {
-                    listMissingAppIdXOR.AddRange(["(01)", "(02)"]);
+                    listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                 }
             }
 
@@ -1318,7 +1327,7 @@ namespace BarcodeGenerator
                     return false;
                 }
 
-                listMissingAppIdAND.Add("(01)");
+                listMandatoryAppIdAND.Add("(01)");
             }
 
             // Check the GS1 identifier for irregularities
@@ -1330,19 +1339,19 @@ namespace BarcodeGenerator
             }
 
             // Check if the GS1 identifier has a missing application identifier AND
-            if (!HasMissingApplicationIdentifierAND(listMissingAppIdAND, gs1Identifier))
+            if (!HasMandatoryApplicationIdentifierAND(listMandatoryAppIdAND, gs1Identifier))
             {
                 return false;
             }
 
             // Check if the GS1 identifier has a missing application identifier OR
-            if (!HasMissingApplicationIdentifierOR(listMissingAppIdOR, gs1Identifier))
+            if (!HasMandatoryApplicationIdentifierOR(listMandatoryAppIdOR, gs1Identifier))
             {
                 return false;
             }
 
             // Check if the GS1 identifier has a missing application identifier XOR
-            if (!HasMissingApplicationIdentifierXOR(listMissingAppIdXOR, gs1Identifier))
+            if (!HasMandatoryApplicationIdentifierXOR(listMandatoryAppIdXOR, gs1Identifier))
             {
                 return false;
             }
@@ -1785,16 +1794,16 @@ namespace BarcodeGenerator
         /// Check if the GS1 application ID has a missing application ID in the GS1 identifier AND.
         /// AND means that all element strings SHALL appear on the physical entity.
         /// </summary>
-        /// <param name="listMissingAppIdAND"></param>
+        /// <param name="listMandatoryAppIdAND"></param>
         /// <param name="gs1Identifier"></param>
         /// <returns></returns>
-        private static bool HasMissingApplicationIdentifierAND(List<string> listMissingAppIdAND, string gs1Identifier)
+        private static bool HasMandatoryApplicationIdentifierAND(List<string> listMandatoryAppIdAND, string gs1Identifier)
         {
-            if (listMissingAppIdAND.Count > 0)
+            if (listMandatoryAppIdAND.Count > 0)
             {
                 string cAppId = string.Empty;
                 
-                foreach (string missingAppId in listMissingAppIdAND)
+                foreach (string missingAppId in listMandatoryAppIdAND)
                 {
                     if (!gs1Identifier.Contains(missingAppId))
                     {
@@ -1816,21 +1825,21 @@ namespace BarcodeGenerator
         /// Check if the GS1 application ID satisfies the OR requirement.
         /// At least one of the element strings in the list SHALL appear on the physical entity.
         /// </summary>
-        /// <param name="listMissingAppIdOR">The list of alternative GS1 application IDs.</param>
+        /// <param name="listMandatoryAppIdOR">The list of alternative GS1 application IDs.</param>
         /// <param name="gs1Identifier">The GS1 identifier string to validate.</param>
         /// <returns>True if at least one ID is found; otherwise, false.</returns>
-        private static bool HasMissingApplicationIdentifierOR(List<string> listMissingAppIdOR, string gs1Identifier)
+        private static bool HasMandatoryApplicationIdentifierOR(List<string> listMandatoryAppIdOR, string gs1Identifier)
         {
             // If there are no rules to check, it implicitly passes
-            if (listMissingAppIdOR == null || listMissingAppIdOR.Count == 0)
+            if (listMandatoryAppIdOR == null || listMandatoryAppIdOR.Count == 0)
             {
                 return true;
             }
 
             // "OR" logic: True if ANY of the IDs are contained in the identifier
-            bool hasAny = listMissingAppIdOR.Any(appId => gs1Identifier.Contains(appId));
+            bool hasAny = listMandatoryAppIdOR.Any(appId => gs1Identifier.Contains(appId));
 
-            if (listMissingAppIdOR.Contains("(3nnn)") && gs1Identifier.Contains("(3"))
+            if (listMandatoryAppIdOR.Contains("(3nnn)") && gs1Identifier.Contains("(3"))
             {
                 hasAny = true;
             }
@@ -1840,7 +1849,7 @@ namespace BarcodeGenerator
                 string combinedAppIds = string.Empty;
 
                 // If NONE were found, construct the error message with all missing IDs
-                combinedAppIds = string.Join(" ", listMissingAppIdOR);
+                combinedAppIds = string.Join(" ", listMandatoryAppIdOR);
                 cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingOR_Text, combinedAppIds);
                 return false;
             }
@@ -1852,19 +1861,19 @@ namespace BarcodeGenerator
         /// Check whether exactly one of the application identifiers in the GS1 identifier XOR is present.
         /// XOR means that one of the element strings SHALL appear on the physical entity and the other element string SHALL NOT.
         /// </summary>
-        /// <param name="listMissingAppIdXOR"></param>
+        /// <param name="listMandatoryAppIdXOR"></param>
         /// <param name="gs1Identifier"></param>
         /// <returns></returns>
-        private static bool HasMissingApplicationIdentifierXOR(List<string> listMissingAppIdXOR, string gs1Identifier)
+        private static bool HasMandatoryApplicationIdentifierXOR(List<string> listMandatoryAppIdXOR, string gs1Identifier)
         {
-            if (listMissingAppIdXOR.Count == 0)
+            if (listMandatoryAppIdXOR.Count == 0)
             {
                 return true;
             }
 
             int presentAppIdCount = 0;
 
-            foreach (string appId in listMissingAppIdXOR)
+            foreach (string appId in listMandatoryAppIdXOR)
             {
                 if (gs1Identifier.Contains(appId))
                 {
@@ -1895,7 +1904,7 @@ namespace BarcodeGenerator
             }
 
             string appIds;
-            appIds = string.Join(" ", listMissingAppIdXOR);
+            appIds = string.Join(" ", listMandatoryAppIdXOR);
             cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingXOR_Text, appIds);
             return false;
         }
