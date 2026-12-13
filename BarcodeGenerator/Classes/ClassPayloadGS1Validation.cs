@@ -133,7 +133,7 @@ namespace BarcodeGenerator
             // Format the GS1 identifier to a valid GS1 Digital Link
             gs1DigitalLink = await ClassBarcodeFormat.FormatGS1DigitalLink(cPayloadTypeURL, gs1DigitalLink);
 
-            if (gs1DigitalLink == "")
+            if (string.IsNullOrEmpty(gs1DigitalLink))
             {
                 _ = editor.Focus();
                 return false;
@@ -176,19 +176,6 @@ namespace BarcodeGenerator
             }
 
             // Numeric identification formats with check digit modulo 10 (18 AIs)
-            /* Examples of valid and invalid GS1 identifiers:
-            00:     (00)195201234567891232(02)09520123456788(37)25(10)ABC123 is valid - (02)09520123456789 is invalid
-            01:     (01)09520123456788 is valid - (01)09520123456789 is invalid
-            02:     (00)195201234567891232(02)09520123456788(37)25(10)ABC123 is valid - (02)09520123456789 is invalid
-            255:    (255)0952012345678 is valid - (255)0952012345679 is invalid
-            402:    (402)9520123456788 is valid - (402)09520123456789000 is invalid
-            414:    (414)9520123456788 is valid - (414)9520123456780 is invalid
-            8003:   (8003)9520123456788 is valid - (8003)9520123456789 is invalid
-            8006:   (8006)095201234567881122 is valid - (8006)095201234567891122 is invalid
-            8007:   (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid - (415)0000000000123(8020)ABC(8007)DE75512108001245126195 is invalid
-            8018:   (8018)195201234567891232 is valid - (8018)195201234567891230 is invalid
-            */
-
             if (cKey is "00" or "01" or "02" or "253" or "255" or "402" or "410" or "411" or "412" or "413" or "414" or "415"
                 or "416" or "417" or "8003" or "8006" or "8017" or "8018")
             {
@@ -1006,9 +993,12 @@ namespace BarcodeGenerator
                     return false;
                 }
 
-                listMandatoryAppIdAND.AddRange(["(8020)", "(415)"]);
+                if (cKey.StartsWith("391"))
+                {
+                    listMandatoryAppIdAND.AddRange(["(8020)", "(415)"]);
+                }
 
-                if (cKey.StartsWith("393"))
+                else if (cKey.StartsWith("393"))
                 {
                     listMandatoryAppIdXOR.AddRange(["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"]);
                 }
@@ -1257,16 +1247,6 @@ namespace BarcodeGenerator
                     return false;
                 }
 
-                if (cKey == "8005")
-                {
-                    listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
-                }
-            }
-
-            // Check the GS1 identifier for specific validation rules based on the application identifier (AI)
-
-            if (cKey.StartsWith('3') && cKey.Length == 4)
-            {
                 switch (cKey)
                 {
                     case var _ when cKey.StartsWith("31"):
@@ -1308,9 +1288,14 @@ namespace BarcodeGenerator
                         listInvalidAppId.AddRange(["(8005)", "(392n)", "(393n)"]);
                         listMandatoryAppIdXOR.AddRange(["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"]);
                         break;
+                    case "8005":
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
+                        break;
                 }
             }
-                
+
+            // Check the GS1 identifier for specific validation rules based on the application identifier (AI)
+
             // dimensions = 14 DIGIT - AI (8001) - Roll products - width, length, core diameter, direction, splices 
             // N1 to N4: slit width in millimetres (width of the roll) 
             // N5 to N9: actual length in metres
@@ -1943,13 +1928,25 @@ namespace BarcodeGenerator
 
 /*
 Note that the following data attributes are intentionally omitted: 
-■ Extended Packaging URL [ AI (8200) ] is not expected to be used within a GS1 Digital Link URI, 
+- Extended Packaging URL [ AI (8200) ] is not expected to be used within a GS1 Digital Link URI, 
 as it is an alternate approach to enable extended packaging applications pre-dating the 
 development of the GS1 Digital Link Standard: URI Syntax.  
-■ Identification of a Made-to-order (MtO) trade item (GTIN) [AI (03)] and Highly Individualised 
+- Identification of a Made-to-order (MtO) trade item (GTIN) [AI (03)] and Highly Individualised 
 Device Registration Identifier (HIDRI) [AI (8014)] are defined for the Master Unique Device 
 Identifier - Device Identifier (M-UDI-DI) restricted application, and as such are not permitted for 
 use in a GS1 Digital Link URI syntax.
+
+Examples of valid and invalid GS1 identifiers:
+00:     (00)195201234567891232(02)09520123456788(37)25(10)ABC123 is valid - (02)09520123456789 is invalid
+01:     (01)09520123456788 is valid - (01)09520123456789 is invalid
+02:     (00)195201234567891232(02)09520123456788(37)25(10)ABC123 is valid - (02)09520123456789 is invalid
+255:    (255)0952012345672 is valid - (255)0952012345679 is invalid
+402:    (402)9520123456788 is valid - (402)09520123456789000 is invalid
+414:    (414)9520123456788 is valid - (414)9520123456780 is invalid
+8003:   (8003)9520123456788 is valid - (8003)9520123456789 is invalid
+8006:   (8006)095201234567881122 is valid - (8006)095201234567891122 is invalid
+8007:   (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid - (415)0000000000123(8020)ABC(8007)DE75512108001245126195 is invalid
+8018:   (8018)195201234567891232 is valid - (8018)195201234567891230 is invalid
 
 Manual: https://ref.gs1.org/standards/digital-link/uri-syntax/1.7.0/GS1-Digital-Link-Standard-URI-Syntax-i1-7-r-2026-08-06.pdf
 

@@ -306,15 +306,23 @@ namespace BarcodeGenerator
         }
 
         /// <summary>
-        /// Calculate the gtin check digit (Modulo10) and validate the value against the check digit
+        /// Calculate the gtin check digit (Modulo 10) and validate the value against the check digit
         /// </summary>
         /// <param name="value">The GTIN value to validate.</param>
         /// <param name="length">The expected length of the GTIN value.</param>
         /// <returns>`true` if the GTIN value is valid; otherwise, `false`.</returns>
         internal static bool ValidateValueCheckDigitModulo10(string value, int length)
         {
-            // Validate input: the value must be a non-empty string containing only digits
-            if (string.IsNullOrWhiteSpace(value) || !value.All(char.IsDigit))
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return false;
+            }
+
+            // If the value has more characters than length then remove these characters from the value
+            value = value.Length > length ? value[..length] : value;
+
+            // Validate input: the value must be containing only digits
+            if (!value.All(char.IsDigit))
             {
                 ClassPayloadGS1Validation.cErrorMessage = CodeLang.ErrorGS1NumberOnlyDigits_Text;
                 return false;
