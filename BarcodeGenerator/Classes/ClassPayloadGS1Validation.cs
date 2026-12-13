@@ -200,9 +200,9 @@ namespace BarcodeGenerator
                         nValueLength = 13;
                         nValueLengthMax = 30;
                         break;
-                    case "8003":                // grai-code 8003 - Global Returnable Asset Identifier (GRAI) = 13DIGIT [1*16XCHAR] ; 13 digits then optional 1 - 16 characters ; from the 82-character subset
-                        nValueLength = 13;
-                        nValueLengthMax = 29;
+                    case "8003":                // grai-code 8003 - Global Returnable Asset Identifier (GRAI) = 0 + 13DIGIT [1*16XCHAR] ; 13 digits then optional 1 - 16 characters ; from the 82-character subset
+                        nValueLength = 14;
+                        nValueLengthMax = 30;
                         break;
                     case "255":                 // gcn-code 255 - Global Coupon Number (GCN) = 13DIGIT [1*12DIGIT] ; 13 digits then optional 1 - 12 digits
                         nValueLength = 13;
@@ -248,6 +248,26 @@ namespace BarcodeGenerator
                         nValueLength = 18;
                         listInvalidAppId.Add("(8017)");
                         break;
+                }
+
+                if (cKey == "8003")
+                {
+                    /* Why the confusion about "13 or 14 digits" for AI 8003?
+                    The core asset identity (Company Prefix +Asset Type + Check Digit) technically totals 13 digits of unique payload data.
+                    However, GS1 standard data structures always require a mandatory leading filler zero in the leftmost position when
+                    encoding AI 8003. This zero pads the field to an absolute total of 14 digits, making it structurally consistent
+                    for processing systems and barcode symbologies.
+                    ABNF syntax for GRAI [AI (8003)] corrected to align with GS1 General Specifications,
+                    use of "0" as pad character, not as part of GRAI value */
+
+                    if (cValue[0] != '0' && cValue.Length < nValueLengthMax)
+                    {
+                        int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
+                        int originalLength = cValue.Length;
+                        cValue = $"0{cValue}";
+                        gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
+                        editor.Text = gs1Identifier;
+                    }
                 }
 
                 // Pad the value to nValueLength digits and replace only the value belonging to AI
@@ -297,23 +317,6 @@ namespace BarcodeGenerator
                     {
                         return false;
                     }
-                }
-
-                if (cKey == "8003")
-                {
-                    /* Why the confusion about "13 or 14 digits" for AI 8003?
-                    The core asset identity (Company Prefix +Asset Type + Check Digit) technically totals 13 digits of unique payload data.
-                    However, GS1 standard data structures always require a mandatory leading filler zero in the leftmost position when
-                    encoding AI 8003. This zero pads the field to an absolute total of 14 digits, making it structurally consistent
-                    for processing systems and barcode symbologies.
-                    ABNF syntax for GRAI [AI (8003)] corrected to align with GS1 General Specifications,
-                    use of "0" as pad character, not as part of GRAI value */
-
-                    int valueStart = GetValueStart(gs1Identifier, cKey, cValue);
-                    int originalLength = cValue.Length;
-                    cValue = $"0{cValue}";
-                    gs1Identifier = gs1Identifier.Remove(valueStart, originalLength).Insert(valueStart, cValue);
-                    editor.Text = gs1Identifier;
                 }
 
                 if (cKey == "8006" && cValue.Length < nValueLengthMax)
@@ -1943,7 +1946,7 @@ Examples of valid and invalid GS1 identifiers:
 255:    (255)0952012345672 is valid - (255)0952012345679 is invalid
 402:    (402)9520123456788 is valid - (402)09520123456789000 is invalid
 414:    (414)9520123456788 is valid - (414)9520123456780 is invalid
-8003:   (8003)9520123456788 is valid - (8003)9520123456789 is invalid
+8003:   (8003)95201234567881122 is valid - (8003)95201234567891122 is invalid
 8006:   (8006)095201234567881122 is valid - (8006)095201234567891122 is invalid
 8007:   (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid - (415)0000000000123(8020)ABC(8007)DE75512108001245126195 is invalid
 8018:   (8018)195201234567891232 is valid - (8018)195201234567891230 is invalid
