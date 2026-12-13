@@ -28,7 +28,7 @@ namespace BarcodeGenerator
         private static string cSelectAmountCoupon = "Amount";
 
         // Selection between trade and logistic measures for the application identifier (AI) 3nnn - "Trade" or "Logistic"
-        private static string cSelectTradeLogistic = "Trade";
+        //private static string cSelectTradeLogistic = "Trade";
 
         // Error message for GS1 identifier validation
         internal static string cErrorMessage = string.Empty;
@@ -37,7 +37,8 @@ namespace BarcodeGenerator
         private static readonly List<string> listAllowedOnce = [ "(310", "(320", "(356", "(357", "(311", "(321", "(322", "(323",
             "(312", "(324", "(325", "(326", "(313", "(327", "(328", "(329", "(314", "(350", "(351", "(352", "(315", "(316", "(360",
             "(361", "(364", "(365", "(366", "(337", "(330", "(340", "(331", "(341", "(342", "(343", "(332", "(344", "(345", "(346",
-            "(333", "(347", "(348", "(349", "(334", "(353", "(354", "(355", "(335", "(336", "(362", "(363", "(367", "(368", "(369" ];
+            "(333", "(347", "(348", "(349", "(334", "(353", "(354", "(355", "(335", "(336", "(362", "(363", "(367", "(368", "(369",
+            "(390", "(391", "(392", "(393", "(394", "(395" ];
 
         /// <summary>
         /// Splits the GS1 identifier into key-value pairs, where the key is surrounded by and left parenthesis and
@@ -188,42 +189,6 @@ namespace BarcodeGenerator
             8018:   (8018)195201234567891232 is valid - (8018)195201234567891230 is invalid
             */
 
-            // Get the position of the opening '(3' and closing parenthesis in the GS1 identifier, the length between the opening and closing parenthesis must be four
-            if (gs1Identifier.Contains("(3"))
-            {
-                int openingParenIndex = gs1Identifier.IndexOf("(3");
-                int closingParenIndex = gs1Identifier.IndexOf(')', openingParenIndex);
-                if (closingParenIndex > openingParenIndex && closingParenIndex - openingParenIndex - 1 == 4)
-                {
-                    string ai3nnn = gs1Identifier.Substring(openingParenIndex + 1, 4);
-                    if (!IsKnownGs1AppID(ai3nnn))
-                    {
-                        cErrorMessage = CodeLang.ErrorGS1AppIDInvalid_Text;
-                        return false;
-                    }
-                    else
-                    {
-                        // If the GS1 identifier contains AI (3nnn) and does not contain AI (01)/(00) or (02), show error message and return false
-                        if (gs1Identifier.Contains("(3") && !gs1Identifier.Contains("(01)") && !gs1Identifier.Contains("(02)"))
-                        {
-                            // Trade measures SHALL occur in combination with: a GTIN; or a GTIN of contained trade items
-                            if (cSelectTradeLogistic == "Trade")
-                            {
-                                cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingXOR_Text, "(01) (02)");
-                            }
-
-                            // Logistic measures SHALL occur in combination with: an SSCC and a GTIN
-                            else if (cSelectTradeLogistic == "Logistic")
-                            {
-                                cErrorMessage = string.Format(CodeLang.ErrorGS1AppIDMissingXOR_Text, "(00) (01)");
-                            }
-
-                            return false;
-                        }
-                    }
-                }
-            }
-
             if (cKey is "00" or "01" or "02" or "253" or "255" or "402" or "410" or "411" or "412" or "413" or "414" or "415"
                 or "416" or "417" or "8003" or "8006" or "8017" or "8018")
             {
@@ -290,6 +255,7 @@ namespace BarcodeGenerator
                     case "00":                  // sscc-code 00 - Serial Shipping Container Code (SSCC) = 18DIGIT ; exactly 18 digits 
                     case "8017":                // gsrnp-code 8017 -  GSRN of the Provider = 18DIGIT ; exactly 18 digits
                         nValueLength = 18;
+                        listInvalidAppId.Add("(8018)");
                         break;
                     case "8018":                // gsrn-code 8018 - GSRN of the Recipient = 18DIGIT ; exactly 18 digits
                         nValueLength = 18;
@@ -741,7 +707,7 @@ namespace BarcodeGenerator
                     case "8019":                // srin code = 1-10 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 10;
-                        listMandatoryAppIdOR.AddRange(["(8017)", "(8018)"]);
+                        listMandatoryAppIdXOR.AddRange(["(8017)", "(8018)"]);
                         break;
                     case "8011":                // cpsn code = 1-12 DIGIT
                         nValueLength = 1;
@@ -769,7 +735,7 @@ namespace BarcodeGenerator
                     case "3920" or "3921" or "3922" or "3923" or "3924" or "3925" or "3926" or "3927" or "3928" or "3929":  // priceCode = 1-15 DIGIT
                         nValueLength = 1;
                         nValueLengthMax = 15;
-                        listInvalidAppId.AddRange(["(393n)", "(395n)"]);
+                        listInvalidAppId.Add("(393n)");
                         listMandatoryAppIdXOR.AddRange(["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"]);
                         break;
                     case "20":                  // variant-code = 2 DIGIT
@@ -794,7 +760,7 @@ namespace BarcodeGenerator
                         nValueLength = 3;
                         listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                         break;
-                    case "3940" or "3941" or "3942" or "3943":  // percentOffCode coupon = 4 DIGIT
+                    case "3940" or "3941" or "3942" or "3943":  // percentOffCode coupon = 4 DIGIT - The fourth digit of this AI indicates the number of decimal places
                         nValueLength = 4;
                         listInvalidAppId.Add("(8111)");
                         listMandatoryAppIdAND.Add("(255)");
@@ -1276,8 +1242,7 @@ namespace BarcodeGenerator
             // Default 6 digits - Except for the following keys, which have specific validation rules and are handled separately above.
 
             // 6 DIGIT
-            else if ((cKey.StartsWith('3') && cKey.Length == 4)
-                || cKey is "8005" or "3950" or "3951" or "3952" or "3953" or "3954" or "3955")
+            else if ((cKey.StartsWith('3') && cKey.Length == 4) || cKey is "8005")
             {
                 // Pad the value to nValueLength digits and replace only the value belonging to AI
                 if (cValue.Length < 6)
@@ -1292,19 +1257,7 @@ namespace BarcodeGenerator
                     return false;
                 }
 
-                // Check if the GS1 application ID has missing or not allowed application ID in the GS1 identifier
-                if ((cKey.StartsWith("337") && cKey.Length == 4))
-                {
-                    listMandatoryAppIdAND.Add("(01)");
-                }
-
-                if (cKey is "3950" or "3951" or "3952" or "3953" or "3954" or "3955")
-                {
-                    listInvalidAppId.AddRange(["(8005)", "(392n)", "(393n)"]);
-                    listMandatoryAppIdXOR.AddRange(["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"]);
-                }
-                
-                else if (cKey == "8005")
+                if (cKey == "8005")
                 {
                     listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                 }
@@ -1312,6 +1265,52 @@ namespace BarcodeGenerator
 
             // Check the GS1 identifier for specific validation rules based on the application identifier (AI)
 
+            if (cKey.StartsWith('3') && cKey.Length == 4)
+            {
+                switch (cKey)
+                {
+                    case var _ when cKey.StartsWith("31"):
+                    case var _ when cKey.StartsWith("32"):
+                    case var _ when cKey.StartsWith("350"):
+                    case var _ when cKey.StartsWith("351"):
+                    case var _ when cKey.StartsWith("352"):
+                    case var _ when cKey.StartsWith("356"):
+                    case var _ when cKey.StartsWith("357"):
+                    case var _ when cKey.StartsWith("360"):
+                    case var _ when cKey.StartsWith("361"):
+                    case var _ when cKey.StartsWith("364"):
+                    case var _ when cKey.StartsWith("365"):
+                    case var _ when cKey.StartsWith("366"):
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
+                        break;
+                    case var _ when cKey.StartsWith("330"):
+                    case var _ when cKey.StartsWith("331"):
+                    case var _ when cKey.StartsWith("332"):
+                    case var _ when cKey.StartsWith("333"):
+                    case var _ when cKey.StartsWith("334"):
+                    case var _ when cKey.StartsWith("335"):
+                    case var _ when cKey.StartsWith("336"):
+                    case var _ when cKey.StartsWith("34"):
+                    case var _ when cKey.StartsWith("353"):
+                    case var _ when cKey.StartsWith("354"):
+                    case var _ when cKey.StartsWith("355"):
+                    case var _ when cKey.StartsWith("362"):
+                    case var _ when cKey.StartsWith("363"):
+                    case var _ when cKey.StartsWith("367"):
+                    case var _ when cKey.StartsWith("368"):
+                    case var _ when cKey.StartsWith("369"):
+                        listMandatoryAppIdXOR.AddRange(["(00)", "(01)"]);
+                        break;
+                    case var _ when cKey.StartsWith("337"):
+                        listMandatoryAppIdXOR.Add("(01)");
+                        break;
+                    case var _ when cKey.StartsWith("395"):
+                        listInvalidAppId.AddRange(["(8005)", "(392n)", "(393n)"]);
+                        listMandatoryAppIdXOR.AddRange(["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"]);
+                        break;
+                }
+            }
+                
             // dimensions = 14 DIGIT - AI (8001) - Roll products - width, length, core diameter, direction, splices 
             // N1 to N4: slit width in millimetres (width of the roll) 
             // N5 to N9: actual length in metres
