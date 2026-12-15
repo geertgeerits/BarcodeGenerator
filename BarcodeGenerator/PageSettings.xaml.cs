@@ -35,6 +35,25 @@ namespace BarcodeGenerator
                 // Format the text with the current values and colors based on the theme and language
                 FormatText();
             };
+#if IOS
+            // !!!BUG!!! in iOS since .NET 11 ???: The ColumnDefinitions in the Style 'gridStyleSettings' are
+            // not applied correctly, so they are defined in the grid
+            grdSettings.ColumnDefinitions.Clear();
+            
+            if (DeviceInfo.Idiom == DeviceIdiom.Phone)
+            {
+                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150, GridUnitType.Star) });
+                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(190, GridUnitType.Star) });
+                grdSettings.Margin = new Thickness(15, 0, 15, 0);
+
+            }
+            else    // idiom == DeviceIdiom.Tablet
+            {
+                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(290, GridUnitType.Star) });
+                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(330, GridUnitType.Star) });
+                grdSettings.Margin = new Thickness(50, 0, 50, 0);
+            }
+#endif
 
 #if ANDROID
             // Android !!!BUG!!! SafeAreaEdges not behaving as expected #33922 - https://github.com/dotnet/maui/issues/33922
