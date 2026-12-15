@@ -10,7 +10,7 @@
     BackgroundColor="{AppThemeBinding Light={StaticResource LightGray}, Dark={StaticResource DarkGray}}"
     VerticalOptions="Start"
     MaximumHeightRequest="600"
-    MinimumWidthRequest="340"
+    MinimumWidthRequest="{OnIdiom Phone=340, Tablet=450, Desktop=450}"
     CanBeDismissedByTappingOutsideOfPopup="False">
 
     <!--!!!BUG!!! Android since update to Microsoft.Maui.Controls Version 10.0.120 - Popup is not centered anymore, need to set the margin of the Popup for Android-->
@@ -29,14 +29,11 @@
         x:Name="scrollViewPayloadTypes"
         Style="{StaticResource scrollviewStylePopup}">
 
-        <!--!!!BUG!!! in iOS since .NET 11 ???: The ColumnDefinitions in the Style 'gridStylePopup' are
-        not applied correctly, so they are defined explicitly in the grid-->
         <Grid
             x:Name="grdSettingsPayloadTypes"
             Style="{StaticResource gridStylePopup}"
             RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, 20"
-            VerticalOptions="Start"
-            ColumnDefinitions="{OnIdiom Phone='150, *', Tablet='250, *', Desktop='250, *'}">
+            VerticalOptions="Start">
 
             <Label
                 Style="{StaticResource labelStyleDefault}"

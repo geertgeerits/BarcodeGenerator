@@ -47,11 +47,11 @@ namespace BarcodeGenerator
                 grdSettings.Margin = new Thickness(15, 0, 15, 0);
 
             }
-            else    // idiom == DeviceIdiom.Tablet
+            else    // idiom == DeviceIdiom.Tablet or DeviceIdiom.Desktop
             {
                 grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(290, GridUnitType.Star) });
                 grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(330, GridUnitType.Star) });
-                grdSettings.Margin = new Thickness(50, 0, 50, 0);
+                grdSettings.Margin = new Thickness(90, 0, 90, 0);
             }
 #endif
 
