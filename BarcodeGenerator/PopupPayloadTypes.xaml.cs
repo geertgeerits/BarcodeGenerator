@@ -22,25 +22,27 @@ namespace BarcodeGenerator
             BarcodeGenerator.Platforms.iOS.NumericKeyboardHandler.ConfigureNumbersAndPunctuation(entPayloadTypeLongitude);
 #endif
 
-#if IOS
-            // !!!BUG!!! in iOS since .NET 11 ???: The ColumnDefinitions in the Style 'gridStylePopup' are
-            // not applied correctly, so they are defined in the grid
-            grdSettingsPayloadTypes.ColumnDefinitions.Clear();
-            
-            if (DeviceInfo.Idiom == DeviceIdiom.Phone)
-            {
-                grdSettingsPayloadTypes.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) });
-                grdSettingsPayloadTypes.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(190) });
-                grdSettingsPayloadTypes.Margin = new Thickness(5, 0, 5, 0);
+            //#if IOS
+            //            // !!!BUG!!! in iOS since .NET 11 ???: The ColumnDefinitions in the Style 'gridStylePopup' are
+            //            // not applied correctly, so they are defined here in the code behind to workaround this issue.
+            //            // Bug: Microsoft.Maui.Controls version 11.0.10 and 11.0.20
+            //            // Have to downgrade to Microsoft.Maui.Controls version 11.0.0 and CommunityToolkit.Maui version 17.0.0
+            //            grdSettingsPayloadTypes.ColumnDefinitions.Clear();
 
-            }
-            else    // idiom == DeviceIdiom.Tablet or DeviceIdiom.Desktop
-            {
-                grdSettingsPayloadTypes.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(250) });
-                grdSettingsPayloadTypes.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(290) });
-                grdSettingsPayloadTypes.Margin = new Thickness(5, 0, 5, 0);
-            }
-#endif
+            //            if (DeviceInfo.Idiom == DeviceIdiom.Phone)
+            //            {
+            //                grdSettingsPayloadTypes.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) });
+            //                grdSettingsPayloadTypes.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(190) });
+            //                grdSettingsPayloadTypes.Margin = new Thickness(5, 0, 5, 0);
+
+            //            }
+            //            else    // idiom == DeviceIdiom.Tablet or DeviceIdiom.Desktop
+            //            {
+            //                grdSettingsPayloadTypes.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(250) });
+            //                grdSettingsPayloadTypes.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(290) });
+            //                grdSettingsPayloadTypes.Margin = new Thickness(5, 0, 5, 0);
+            //            }
+            //#endif
             // Ensure any existing barcode files are deleted before generating new ones to avoid confusion and manage storage
             ClassFileUtilities.DeleteFileIfExists(ClassBarcodes.cFileBarcodePng);
             ClassFileUtilities.DeleteFileIfExists(ClassBarcodes.cFileBarcodeSvg);

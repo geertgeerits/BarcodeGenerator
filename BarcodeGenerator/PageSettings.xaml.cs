@@ -35,25 +35,27 @@ namespace BarcodeGenerator
                 // Format the text with the current values and colors based on the theme and language
                 FormatText();
             };
-#if IOS
-            // !!!BUG!!! in iOS since .NET 11 ???: The ColumnDefinitions in the Style 'gridStyleSettings' are
-            // not applied correctly, so they are defined in the grid
-            grdSettings.ColumnDefinitions.Clear();
-            
-            if (DeviceInfo.Idiom == DeviceIdiom.Phone)
-            {
-                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150, GridUnitType.Star) });
-                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(190, GridUnitType.Star) });
-                grdSettings.Margin = new Thickness(15, 0, 15, 0);
+            //#if IOS
+            //            // !!!BUG!!! in iOS since .NET 11 ???: The ColumnDefinitions in the Style 'gridStyleSettings' are
+            //            // not applied correctly, so they are defined here in the code behind to workaround this issue.
+            //            // Bug: Microsoft.Maui.Controls version 11.0.10 and 11.0.20
+            //            // Have to downgrade to Microsoft.Maui.Controls version 11.0.0 and CommunityToolkit.Maui version 17.0.0
+            //            grdSettings.ColumnDefinitions.Clear();
 
-            }
-            else    // idiom == DeviceIdiom.Tablet or DeviceIdiom.Desktop
-            {
-                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(290, GridUnitType.Star) });
-                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(330, GridUnitType.Star) });
-                grdSettings.Margin = new Thickness(90, 0, 90, 0);
-            }
-#endif
+            //            if (DeviceInfo.Idiom == DeviceIdiom.Phone)
+            //            {
+            //                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) });
+            //                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(190) });
+            //                grdSettings.Margin = new Thickness(15, 0, 15, 0);
+
+            //            }
+            //            else    // idiom == DeviceIdiom.Tablet or DeviceIdiom.Desktop
+            //            {
+            //                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(290) });
+            //                grdSettings.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(330) });
+            //                grdSettings.Margin = new Thickness(90, 0, 90, 0);
+            //            }
+            //#endif
 
 #if ANDROID
             // Android !!!BUG!!! SafeAreaEdges not behaving as expected #33922 - https://github.com/dotnet/maui/issues/33922
