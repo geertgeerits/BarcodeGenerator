@@ -2,7 +2,7 @@
  * Author ......: Geert Geerits - E-mail: geertgeerits@gmail.com
  * Copyright ...: (C) 2022-2026
  * Version .....: 1.0.55
- * Date ........: 2026-12-16 (YYYY-MM-DD)
+ * Date ........: 2026-12-18 (YYYY-MM-DD)
  * Language ....: Microsoft Visual Studio 2026: .NET 11.0 MAUI C# 15.0
  * Description .: Barcode Generator: ZXing - Barcode Scanner: Native Android and iOS
  * Note ........: zxing:CameraBarcodeReaderView -> ex. WidthRequest="300" -> Grid RowDefinitions="400" (300 x 1.3333) = 3:4 aspect ratio
@@ -204,6 +204,9 @@ namespace BarcodeGenerator
 
             // Test for GS1 Digital Link generation using the Evebury.Gs1.DigitalLink library
             //ClassEveburyGs1DigitalLink.GenerateGS1DigitalLink();
+            //ClassGS1AIData.AddGS1Data();      // Record
+            //ClassGS1AIData2.AddGS1Data2();    // Class
+            //ClassGS1AIData3.AddGS1Data3();    // Struct
         }
 
         /// <summary>

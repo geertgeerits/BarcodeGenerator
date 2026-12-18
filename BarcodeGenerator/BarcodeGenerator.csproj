@@ -89,6 +89,7 @@
 	<ItemGroup>
 	  <Compile Remove="ClassArtQRCodeWin.cs" />
 	  <Compile Remove="Classes\ClassEveburyGs1DigitalLink.cs" />
+	  <Compile Remove="Classes\ClassGS1AIData.cs" />
 	  <Compile Remove="ClassScanFromImageZX.cs" />
 	  <Compile Remove="ClassValidateBarcodesOLD.cs" />
 	  <Compile Remove="KeyboardAwareBehavior.cs" />
