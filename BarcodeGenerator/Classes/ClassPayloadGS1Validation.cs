@@ -1959,4 +1959,5 @@ https://ref.gs1.org/standards/digital-link/uri-syntax/
 https://github.com/gs1/DigitalLinkDocs
 https://gs1-2027.com/tools-and-libraries-for-working-with-gs1-digital-link/
 https://www.gs1digital.link/digital-link-verification-tool/
+https://github.com/gs1/gs1-syntax-dictionary
 */

@@ -39,8 +39,24 @@ namespace BarcodeGenerator
 
     //    public static void AddGS1Data()
     //    {
-    //        // Add GS1 AI data here
-    //        GS1AIData ai_00 = new(Ai: "00", Title: "SSCC", Description: "Serial Shipping Container Code", Format: "N18", Regex: @"\d{18}", Optional: false, Type: "numeric", FixedLength: true, Length: 18, CheckDigit: true, PrimaryKey: true, DataAttribute: true, Mandatory: [], Invalid: [], Qualifiers: []);
+    //        // Add GS1 AI data here - All of the data must be added to the GS1AIData record type, which is immutable and concise.
+    //        GS1AIData ai_00 = new(
+    //            Ai: "00",
+    //            Title: "SSCC",
+    //            Description: "Serial Shipping Container Code",
+    //            Format: "N18",
+    //            Regex: @"\d{18}",
+    //            Optional: false,
+    //            Type: "numeric",
+    //            FixedLength: true,
+    //            Length: 18,
+    //            CheckDigit: true,
+    //            PrimaryKey: true,
+    //            DataAttribute: true,
+    //            Mandatory: new List<string>(),
+    //            Invalid: new List<string>(),
+    //            Qualifiers: new List<string>());
+
     //        GS1AIData ai_01 = new(Ai: "01", Title: "GTIN", Description: "Global Trade Item Number", Format: "N14", Regex: @"\d{14}", Optional: false, Type: "numeric", FixedLength: true, Length: 14, CheckDigit: true, PrimaryKey: true, DataAttribute: true, Mandatory: [], Invalid: ["02", "03", "255", "37"], Qualifiers: ["22", "10", "21", "235"]);
     //        GS1AIData ai_02 = new(Ai: "02", Title: "CONTENT", Description: "Identification of trade items contained in a logistic unit", Format: "N14", Regex: @"\d{14}", Optional: false, Type: "numeric", FixedLength: true, Length: 14, CheckDigit: true, PrimaryKey: false, DataAttribute: true, Mandatory: ["00", "37"], Invalid: ["01"], Qualifiers: []);
 
@@ -72,6 +88,7 @@ namespace BarcodeGenerator
     //    public List<string>? Invalid { get; set; }
     //    public List<string>? Qualifiers { get; set; }
 
+    //    Add GS1 AI data here - Not all of the data must be added to the GS1AIData record type
     //    public static void AddGS1Data2()
     //    {
     //        var ai_00 = new ClassGS1AIData2
@@ -121,6 +138,7 @@ namespace BarcodeGenerator
     //    public List<string> Qualifiers { get; set; }
 
 
+    //    // Add GS1 AI data here - Not all of the data must be added to the GS1AIData record type
     //    public static void AddGS1Data3()
     //    {
     //        ClassGS1AIData3 ai_00 = new ClassGS1AIData3();
@@ -132,7 +150,6 @@ namespace BarcodeGenerator
     //        ai_00.Optional = false;
     //        ai_00.Type = "numeric";
     //        ai_00.FixedLength = true;
-    //        ai_00.Length = 18;
     //        ai_00.CheckDigit = true;
     //        ai_00.PrimaryKey = true;
     //        ai_00.DataAttribute = true;
@@ -144,4 +161,52 @@ namespace BarcodeGenerator
     //        Debug.WriteLine($"ai_00 struct: {ai_00}");
     //    }
     //}
+
+
+
+    // Using a struct for GS1 AI data to provide value semantics and efficient memory usage
+    internal struct ClassGS1AIData4
+    {
+        public string Ai { get; set; }
+        public string Title { get; set; }
+        public string Flags { get; set; }
+        public string Specification { get; set; }
+        public string Attributes { get; set; }
+
+        // Add GS1 AI data here - Not all of the data must be added to the GS1AIData record type
+        // https://github.com/gs1/gs1-syntax-dictionary
+        // https://github.com/gs1/gs1-syntax-dictionary/blob/2026-01-27/gs1-syntax-dictionary.txt
+        public static void AddGS1Data4()
+        {
+            ClassGS1AIData4 ai_00 = new()
+            {
+                Ai = "00",
+                Title = "SSCC",
+                Flags = "*?",
+                Specification = "N18,csum,gcppos2",
+                Attributes = "dlpkey"
+            };
+
+            ClassGS1AIData4 ai_01 = new()
+            {
+                Ai = "01",
+                Title = "GTIN",
+                Flags = "*?",
+                Specification = "N14,csum,gcppos2",
+                Attributes = "ex=255,37 dlpkey=22,10,21|235"
+            };
+
+            ClassGS1AIData4 ai_02 = new()
+            {
+                Ai = "02",
+                Title = "CONTENT",
+                Flags = "*?",
+                Specification = "N14,csum,gcppos2",
+                Attributes = "ex=01,03 req=37"
+            };
+
+            Debug.WriteLine($"ai_00 struct: {ai_00.Title}");
+            Debug.WriteLine($"ai_00 struct: {ai_00}");
+        }
+    }
 }

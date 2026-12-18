@@ -207,6 +207,7 @@ namespace BarcodeGenerator
             //ClassGS1AIData.AddGS1Data();      // Record
             //ClassGS1AIData2.AddGS1Data2();    // Class
             //ClassGS1AIData3.AddGS1Data3();    // Struct
+            //ClassGS1AIData4.AddGS1Data4();    // Struct
         }
 
         /// <summary>
