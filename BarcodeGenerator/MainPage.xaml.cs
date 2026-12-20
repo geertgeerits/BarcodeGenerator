@@ -204,6 +204,7 @@ namespace BarcodeGenerator
 
             // Test for GS1 Digital Link generation using the Evebury.Gs1.DigitalLink library
             //ClassEveburyGs1DigitalLink.GenerateGS1DigitalLink();
+            //GS1AIData.AddGS1Data();           // Struct
             //ClassGS1AIData.AddGS1Data();      // Record
             //ClassGS1AIData2.AddGS1Data2();    // Class
             //ClassGS1AIData3.AddGS1Data3();    // Struct
