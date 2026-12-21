@@ -4077,6 +4077,523 @@
             DataAttribute = true
         };
 
+        internal static GS1AIData Ai_3630 { get; } = new()
+        {
+            Ai = "3630",
+            Description = "Logistic volume, gallons U.S.",
+            Title = "VOLUME (gal.), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3631 { get; } = new()
+        {
+            Ai = "3631",
+            Description = "Logistic volume, gallons U.S.",
+            Title = "VOLUME (gal.), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3632 { get; } = new()
+        {
+            Ai = "3632",
+            Description = "Logistic volume, gallons U.S.",
+            Title = "VOLUME (gal.), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3633 { get; } = new()
+        {
+            Ai = "3633",
+            Description = "Logistic volume, gallons U.S.",
+            Title = "VOLUME (gal.), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3634 { get; } = new()
+        {
+            Ai = "3634",
+            Description = "Logistic volume, gallons U.S.",
+            Title = "VOLUME (gal.), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3635 { get; } = new()
+        {
+            Ai = "3635",
+            Description = "Logistic volume, gallons U.S.",
+            Title = "VOLUME (gal.), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3640 { get; } = new()
+        {
+            Ai = "3640",
+            Description = "Net volume, cubic inches (variable measure trade item)",
+            Title = "NET VOLUME (in³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3641 { get; } = new()
+        {
+            Ai = "3641",
+            Description = "Net volume, cubic inches (variable measure trade item)",
+            Title = "NET VOLUME (in³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3642 { get; } = new()
+        {
+            Ai = "3642",
+            Description = "Net volume, cubic inches (variable measure trade item)",
+            Title = "NET VOLUME (in³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3643 { get; } = new()
+        {
+            Ai = "3643",
+            Description = "Net volume, cubic inches (variable measure trade item)",
+            Title = "NET VOLUME (in³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3644 { get; } = new()
+        {
+            Ai = "3644",
+            Description = "Net volume, cubic inches (variable measure trade item)",
+            Title = "NET VOLUME (in³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3645 { get; } = new()
+        {
+            Ai = "3645",
+            Description = "Net volume, cubic inches (variable measure trade item)",
+            Title = "NET VOLUME (in³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3650 { get; } = new()
+        {
+            Ai = "3650",
+            Description = "Net volume, cubic feet (variable measure trade item)",
+            Title = "NET VOLUME (ft³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3651 { get; } = new()
+        {
+            Ai = "3651",
+            Description = "Net volume, cubic feet (variable measure trade item)",
+            Title = "NET VOLUME (ft³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3652 { get; } = new()
+        {
+            Ai = "3652",
+            Description = "Net volume, cubic feet (variable measure trade item)",
+            Title = "NET VOLUME (ft³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3653 { get; } = new()
+        {
+            Ai = "3653",
+            Description = "Net volume, cubic feet (variable measure trade item)",
+            Title = "NET VOLUME (ft³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3654 { get; } = new()
+        {
+            Ai = "3654",
+            Description = "Net volume, cubic feet (variable measure trade item)",
+            Title = "NET VOLUME (ft³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3655 { get; } = new()
+        {
+            Ai = "3655",
+            Description = "Net volume, cubic feet (variable measure trade item)",
+            Title = "NET VOLUME (ft³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3660 { get; } = new()
+        {
+            Ai = "3660",
+            Description = "Net volume, cubic yards (variable measure trade item)",
+            Title = "NET VOLUME (yd³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3661 { get; } = new()
+        {
+            Ai = "3661",
+            Description = "Net volume, cubic yards (variable measure trade item)",
+            Title = "NET VOLUME (yd³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3662 { get; } = new()
+        {
+            Ai = "3662",
+            Description = "Net volume, cubic yards (variable measure trade item)",
+            Title = "NET VOLUME (yd³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3663 { get; } = new()
+        {
+            Ai = "3663",
+            Description = "Net volume, cubic yards (variable measure trade item)",
+            Title = "NET VOLUME (yd³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3664 { get; } = new()
+        {
+            Ai = "3664",
+            Description = "Net volume, cubic yards (variable measure trade item)",
+            Title = "NET VOLUME (yd³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3665 { get; } = new()
+        {
+            Ai = "3665",
+            Description = "Net volume, cubic yards (variable measure trade item)",
+            Title = "NET VOLUME (yd³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3670 { get; } = new()
+        {
+            Ai = "3670",
+            Description = "Logistic volume, cubic inches",
+            Title = "VOLUME (in³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3671 { get; } = new()
+        {
+            Ai = "3671",
+            Description = "Logistic volume, cubic inches",
+            Title = "VOLUME (in³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3672 { get; } = new()
+        {
+            Ai = "3672",
+            Description = "Logistic volume, cubic inches",
+            Title = "VOLUME (in³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3673 { get; } = new()
+        {
+            Ai = "3673",
+            Description = "Logistic volume, cubic inches",
+            Title = "VOLUME (in³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3674 { get; } = new()
+        {
+            Ai = "3674",
+            Description = "Logistic volume, cubic inches",
+            Title = "VOLUME (in³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3675 { get; } = new()
+        {
+            Ai = "3675",
+            Description = "Logistic volume, cubic inches",
+            Title = "VOLUME (in³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3680 { get; } = new()
+        {
+            Ai = "3680",
+            Description = "Logistic volume, cubic feet",
+            Title = "VOLUME (ft³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3681 { get; } = new()
+        {
+            Ai = "3681",
+            Description = "Logistic volume, cubic feet",
+            Title = "VOLUME (ft³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3682 { get; } = new()
+        {
+            Ai = "3682",
+            Description = "Logistic volume, cubic feet",
+            Title = "VOLUME (ft³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3683 { get; } = new()
+        {
+            Ai = "3683",
+            Description = "Logistic volume, cubic feet",
+            Title = "VOLUME (ft³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3684 { get; } = new()
+        {
+            Ai = "3684",
+            Description = "Logistic volume, cubic feet",
+            Title = "VOLUME (ft³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3685 { get; } = new()
+        {
+            Ai = "3685",
+            Description = "Logistic volume, cubic feet",
+            Title = "VOLUME (ft³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3690 { get; } = new()
+        {
+            Ai = "3690",
+            Description = "Logistic volume, cubic yards",
+            Title = "VOLUME (yd³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3691 { get; } = new()
+        {
+            Ai = "3691",
+            Description = "Logistic volume, cubic yards",
+            Title = "VOLUME (yd³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3692 { get; } = new()
+        {
+            Ai = "3692",
+            Description = "Logistic volume, cubic yards",
+            Title = "VOLUME (yd³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3693 { get; } = new()
+        {
+            Ai = "3693",
+            Description = "Logistic volume, cubic yards",
+            Title = "VOLUME (yd³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3694 { get; } = new()
+        {
+            Ai = "3694",
+            Description = "Logistic volume, cubic yards",
+            Title = "VOLUME (yd³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3695 { get; } = new()
+        {
+            Ai = "3695",
+            Description = "Logistic volume, cubic yards",
+            Title = "VOLUME (yd³), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3900 { get; } = new()
+        {
+            Ai = "3900",
+            Description = "Amount payable or coupon value - Single monetary area",
+            Title = "AMOUNT",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(255, (8020 AND 415))",
+            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            DataAttribute = true
+        };
+
 
 
 
