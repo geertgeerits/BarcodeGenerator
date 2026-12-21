@@ -1,16 +1,4 @@
-﻿/*
-When deciding whether to use classes, structs, or records in C#, consider their intended usage, features,
-equality comparison, immutability, and performance characteristics.
-In a nutshell, classes are suitable when you need objects with behavior and complex logic,
-structs are suitable for lightweight values and minimal behavior,
-and records are ideal for immutable data structures with straightforward equality rules.
-
-Kort gezegd zijn classes geschikt wanneer je objecten met gedrag en complexe logica nodig hebt,
-structs zijn geschikt voor lichtgewicht waarden met minimaal gedrag,
-en records zijn ideaal voor onveranderlijke datastructuren met eenvoudige gelijkheidsregels.
-*/
-
-namespace BarcodeGenerator
+﻿namespace BarcodeGenerator
 {
     // Using a class for GS1 AI data because the type contains nested GS1AIData values.
     // https://ref.gs1.org/ai/
@@ -3297,6 +3285,805 @@ namespace BarcodeGenerator
             DataAttribute = true
         };
 
+        internal static GS1AIData Ai_3500 { get; } = new()
+        {
+            Ai = "3500",
+            Description = "Area, square inches (variable measure trade item)",
+            Title = "AREA (in²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3501 { get; } = new()
+        {
+            Ai = "3501",
+            Description = "Area, square inches (variable measure trade item)",
+            Title = "AREA (in²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3502 { get; } = new()
+        {
+            Ai = "3502",
+            Description = "Area, square inches (variable measure trade item)",
+            Title = "AREA (in²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3503 { get; } = new()
+        {
+            Ai = "3503",
+            Description = "Area, square inches (variable measure trade item)",
+            Title = "AREA (in²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3504 { get; } = new()
+        {
+            Ai = "3504",
+            Description = "Area, square inches (variable measure trade item)",
+            Title = "AREA (in²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3505 { get; } = new()
+        {
+            Ai = "3505",
+            Description = "Area, square inches (variable measure trade item)",
+            Title = "AREA (in²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3510 { get; } = new()
+        {
+            Ai = "3510",
+            Description = "Area, square feet (variable measure trade item)",
+            Title = "AREA (ft²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3511 { get; } = new()
+        {
+            Ai = "3511",
+            Description = "Area, square feet (variable measure trade item)",
+            Title = "AREA (ft²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3512 { get; } = new()
+        {
+            Ai = "3512",
+            Description = "Area, square feet (variable measure trade item)",
+            Title = "AREA (ft²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3513 { get; } = new()
+        {
+            Ai = "3513",
+            Description = "Area, square feet (variable measure trade item)",
+            Title = "AREA (ft²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3514 { get; } = new()
+        {
+            Ai = "3514",
+            Description = "Area, square feet (variable measure trade item)",
+            Title = "AREA (ft²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3515 { get; } = new()
+        {
+            Ai = "3515",
+            Description = "Area, square feet (variable measure trade item)",
+            Title = "AREA (ft²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3520 { get; } = new()
+        {
+            Ai = "3520",
+            Description = "Area, square yards (variable measure trade item)",
+            Title = "AREA (yd²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3521 { get; } = new()
+        {
+            Ai = "3521",
+            Description = "Area, square yards (variable measure trade item)",
+            Title = "AREA (yd²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3522 { get; } = new()
+        {
+            Ai = "3522",
+            Description = "Area, square yards (variable measure trade item)",
+            Title = "AREA (yd²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3523 { get; } = new()
+        {
+            Ai = "3523",
+            Description = "Area, square yards (variable measure trade item)",
+            Title = "AREA (yd²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3524 { get; } = new()
+        {
+            Ai = "3524",
+            Description = "Area, square yards (variable measure trade item)",
+            Title = "AREA (yd²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3525 { get; } = new()
+        {
+            Ai = "3525",
+            Description = "Area, square yards (variable measure trade item)",
+            Title = "AREA (yd²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3530 { get; } = new()
+        {
+            Ai = "3530",
+            Description = "Area, square inches",
+            Title = "AREA (in²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3531 { get; } = new()
+        {
+            Ai = "3531",
+            Description = "Area, square inches",
+            Title = "AREA (in²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3532 { get; } = new()
+        {
+            Ai = "3532",
+            Description = "Area, square inches",
+            Title = "AREA (in²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3533 { get; } = new()
+        {
+            Ai = "3533",
+            Description = "Area, square inches",
+            Title = "AREA (in²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3534 { get; } = new()
+        {
+            Ai = "3534",
+            Description = "Area, square inches",
+            Title = "AREA (in²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3535 { get; } = new()
+        {
+            Ai = "3535",
+            Description = "Area, square inches",
+            Title = "AREA (in²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3540 { get; } = new()
+        {
+            Ai = "3540",
+            Description = "Area, square feet",
+            Title = "AREA (ft²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3541 { get; } = new()
+        {
+            Ai = "3541",
+            Description = "Area, square feet",
+            Title = "AREA (ft²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3542 { get; } = new()
+        {
+            Ai = "3542",
+            Description = "Area, square feet",
+            Title = "AREA (ft²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3543 { get; } = new()
+        {
+            Ai = "3543",
+            Description = "Area, square feet",
+            Title = "AREA (ft²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3544 { get; } = new()
+        {
+            Ai = "3544",
+            Description = "Area, square feet",
+            Title = "AREA (ft²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3545 { get; } = new()
+        {
+            Ai = "3545",
+            Description = "Area, square feet",
+            Title = "AREA (ft²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3550 { get; } = new()
+        {
+            Ai = "3550",
+            Description = "Area, square yards",
+            Title = "AREA (yd²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3551 { get; } = new()
+        {
+            Ai = "3551",
+            Description = "Area, square yards",
+            Title = "AREA (yd²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3552 { get; } = new()
+        {
+            Ai = "3552",
+            Description = "Area, square yards",
+            Title = "AREA (yd²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3553 { get; } = new()
+        {
+            Ai = "3553",
+            Description = "Area, square yards",
+            Title = "AREA (yd²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3554 { get; } = new()
+        {
+            Ai = "3554",
+            Description = "Area, square yards",
+            Title = "AREA (yd²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3555 { get; } = new()
+        {
+            Ai = "3555",
+            Description = "Area, square yards",
+            Title = "AREA (yd²), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3560 { get; } = new()
+        {
+            Ai = "3560",
+            Description = "Net weight, troy ounces (variable measure trade item)",
+            Title = "NET WEIGHT (troy oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3561 { get; } = new()
+        {
+            Ai = "3561",
+            Description = "Net weight, troy ounces (variable measure trade item)",
+            Title = "NET WEIGHT (troy oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3562 { get; } = new()
+        {
+            Ai = "3562",
+            Description = "Net weight, troy ounces (variable measure trade item)",
+            Title = "NET WEIGHT (troy oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3563 { get; } = new()
+        {
+            Ai = "3563",
+            Description = "Net weight, troy ounces (variable measure trade item)",
+            Title = "NET WEIGHT (troy oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3564 { get; } = new()
+        {
+            Ai = "3564",
+            Description = "Net weight, troy ounces (variable measure trade item)",
+            Title = "NET WEIGHT (troy oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3565 { get; } = new()
+        {
+            Ai = "3565",
+            Description = "Net weight, troy ounces (variable measure trade item)",
+            Title = "NET WEIGHT (troy oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3570 { get; } = new()
+        {
+            Ai = "3570",
+            Description = "Net weight (or volume), ounces (variable measure trade item)",
+            Title = "NET VOLUME (oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3571 { get; } = new()
+        {
+            Ai = "3571",
+            Description = "Net weight (or volume), ounces (variable measure trade item)",
+            Title = "NET VOLUME (oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3572 { get; } = new()
+        {
+            Ai = "3572",
+            Description = "Net weight (or volume), ounces (variable measure trade item)",
+            Title = "NET VOLUME (oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3573 { get; } = new()
+        {
+            Ai = "3573",
+            Description = "Net weight (or volume), ounces (variable measure trade item)",
+            Title = "NET VOLUME (oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3574 { get; } = new()
+        {
+            Ai = "3574",
+            Description = "Net weight (or volume), ounces (variable measure trade item)",
+            Title = "NET VOLUME (oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3575 { get; } = new()
+        {
+            Ai = "3575",
+            Description = "Net weight (or volume), ounces (variable measure trade item)",
+            Title = "NET VOLUME (oz)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3600 { get; } = new()
+        {
+            Ai = "3600",
+            Description = "Net volume, quarts (variable measure trade item)",
+            Title = "NET VOLUME (qt)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3601 { get; } = new()
+        {
+            Ai = "3601",
+            Description = "Net volume, quarts (variable measure trade item)",
+            Title = "NET VOLUME (qt)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3602 { get; } = new()
+        {
+            Ai = "3602",
+            Description = "Net volume, quarts (variable measure trade item)",
+            Title = "NET VOLUME (qt)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3603 { get; } = new()
+        {
+            Ai = "3603",
+            Description = "Net volume, quarts (variable measure trade item)",
+            Title = "NET VOLUME (qt)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3604 { get; } = new()
+        {
+            Ai = "3604",
+            Description = "Net volume, quarts (variable measure trade item)",
+            Title = "NET VOLUME (qt)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3605 { get; } = new()
+        {
+            Ai = "3605",
+            Description = "Net volume, quarts (variable measure trade item)",
+            Title = "NET VOLUME (qt)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3610 { get; } = new()
+        {
+            Ai = "3610",
+            Description = "Net volume, gallons U.S. (variable measure trade item)",
+            Title = "NET VOLUME (gal.)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3611 { get; } = new()
+        {
+            Ai = "3611",
+            Description = "Net volume, gallons U.S. (variable measure trade item)",
+            Title = "NET VOLUME (gal.)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3612 { get; } = new()
+        {
+            Ai = "3612",
+            Description = "Net volume, gallons U.S. (variable measure trade item)",
+            Title = "NET VOLUME (gal.)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3613 { get; } = new()
+        {
+            Ai = "3613",
+            Description = "Net volume, gallons U.S. (variable measure trade item)",
+            Title = "NET VOLUME (gal.)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3614 { get; } = new()
+        {
+            Ai = "3614",
+            Description = "Net volume, gallons U.S. (variable measure trade item)",
+            Title = "NET VOLUME (gal.)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3615 { get; } = new()
+        {
+            Ai = "3615",
+            Description = "Net volume, gallons U.S. (variable measure trade item)",
+            Title = "NET VOLUME (gal.)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3620 { get; } = new()
+        {
+            Ai = "3620",
+            Description = "Logistic volume, quarts",
+            Title = "VOLUME (qt), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3621 { get; } = new()
+        {
+            Ai = "3621",
+            Description = "Logistic volume, quarts",
+            Title = "VOLUME (qt), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3622 { get; } = new()
+        {
+            Ai = "3622",
+            Description = "Logistic volume, quarts",
+            Title = "VOLUME (qt), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3623 { get; } = new()
+        {
+            Ai = "3623",
+            Description = "Logistic volume, quarts",
+            Title = "VOLUME (qt), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3624 { get; } = new()
+        {
+            Ai = "3624",
+            Description = "Logistic volume, quarts",
+            Title = "VOLUME (qt), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3625 { get; } = new()
+        {
+            Ai = "3625",
+            Description = "Logistic volume, quarts",
+            Title = "VOLUME (qt), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            DataAttribute = true
+        };
+
+
+
+
+
+
+
+
 
 
 
@@ -3310,3 +4097,15 @@ namespace BarcodeGenerator
 
     }
 }
+
+/*
+When deciding whether to use classes, structs, or records in C#, consider their intended usage, features,
+equality comparison, immutability, and performance characteristics.
+In a nutshell, classes are suitable when you need objects with behavior and complex logic,
+structs are suitable for lightweight values and minimal behavior,
+and records are ideal for immutable data structures with straightforward equality rules.
+
+Kort gezegd zijn classes geschikt wanneer je objecten met gedrag en complexe logica nodig hebt,
+structs zijn geschikt voor lichtgewicht waarden met minimaal gedrag,
+en records zijn ideaal voor onveranderlijke datastructuren met eenvoudige gelijkheidsregels.
+*/
