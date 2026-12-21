@@ -33,8 +33,7 @@ namespace BarcodeGenerator
         //internal List<string> Invalid { get; set; }
         //internal List<string> Qualifiers { get; set; }
 
-        // Add GS1 AI data here - Not all of the data must be added to the GS1AIData record type
-
+        // Add GS1 AI data here - Not all of the data must be added to the GS1AIData struct type
         internal static GS1AIData Ai_00 { get; } = new()
         {
             Ai = "00",
@@ -48,1465 +47,3255 @@ namespace BarcodeGenerator
         };
 
         internal static GS1AIData Ai_01 { get; } = new()
-            {
-                Ai = "01",
-                Description = "Global Trade Item Number",
-                Title = "GTIN",
-                Format = "N14",
-                Regex = @"\d{14}",
-                CheckDigit = true,
-                Invalid = "02 OR 03 OR 255 OR 37",
-                PrimaryKey = true,
-                Qualifiers = "(22 AND 10 AND 21) OR (235)",
-                DataAttribute = true
-            };
+        {
+            Ai = "01",
+            Description = "Global Trade Item Number",
+            Title = "GTIN",
+            Format = "N14",
+            Regex = @"\d{14}",
+            CheckDigit = true,
+            Invalid = "02 OR 03 OR 255 OR 37",
+            PrimaryKey = true,
+            Qualifiers = "(22 AND 10 AND 21) OR (235)",
+            DataAttribute = true
+        };
 
         internal static GS1AIData Ai_02 { get; } = new()
-            {
-                Ai = "02",
-                Description = "Identification of trade items contained in a logistic unit",
-                Title = "CONTENT",
-                Format = "N14",
-                Regex = @"\d{14}",
-                CheckDigit = true,
-                Mandatory = "00 AND 37",
-                Invalid = "01",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_10 { get; } = new()
-            {
-                Ai = "10",
-                Description = "Batch or lot number",
-                Title = "BATCH/LOT",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 02, 8006, 8026)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_11 { get; } = new()
-            {
-                Ai = "11",
-                Description = "Production date (YYMMDD)",
-                Title = "PROD DATE",
-                Format = "N6",
-                Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
-                Mandatory = "oneOf(01, 02, 8006, 8026)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_12 = new()
-            {
-                Ai = "12",
-                Description = "Due date for amount on payment slip (YYMMDD)",
-                Title = "DUE DATE",
-                Format = "N6",
-                Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
-                Mandatory = "8020 AND 415",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_13 { get; } = new()
-            {
-                Ai = "13",
-                Description = "Packaging date (YYMMDD)",
-                Title = "PACK DATE",
-                Format = "N6",
-                Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
-                Mandatory = "oneOf(01, 02, 8006, 8026)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_15 { get; } = new()
-            {
-                Ai = "15",
-                Description = "Best before date (YYMMDD)",
-                Title = "BEST BEFORE or BEST BY",
-                Format = "N6",
-                Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
-                Mandatory = "oneOf(01, 02, 8006, 8026)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_16 { get; } = new()
-            {
-                Ai = "16",
-                Description = "Sell by date (YYMMDD)",
-                Title = "SELL BY",
-                Format = "N6",
-                Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
-                Mandatory = "oneOf(01, 02, 8006, 8026)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_17 { get; } = new()
-            {
-                Ai = "17",
-                Description = "Expiration date (YYMMDD)",
-                Title = "USE BY or EXPIRY",
-                Format = "N6",
-                Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
-                Mandatory = "oneOf(01, 02, 255, 8006, 8026)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_20 { get; } = new()
-            {
-                Ai = "20",
-                Description = "Internal product variant",
-                Title = "VARIANT",
-                Format = "N2",
-                Regex = @"(\d{2})",
-                Mandatory = "oneOf(01, 02, 8006, 8026)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_21 { get; } = new()
-            {
-                Ai = "21",
-                Description = "Serial number",
-                Title = "SERIAL",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 8006)",
-                Invalid = "235"
-            };
-
-            internal static GS1AIData Ai_22 { get; } = new()
-            {
-                Ai = "22",
-                Description = "Consumer product variant",
-                Title = "CPV",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "01"
-            };
-
-            internal static GS1AIData Ai_23 { get; } = new()
-            {
-                Ai = "30",
-                Description = "Variable count of items (variable measure trade item)",
-                Title = "VAR. COUNT",
-                Format = "N..8",
-                Regex = @"(\d{0,8})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 02)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_37 { get; } = new()
-            {
-                Ai = "37",
-                Description = "Count of trade items or trade item pieces contained in a logistic unit",
-                Title = "COUNT",
-                Format = "N..8",
-                Regex = @"(\d{1,8})",
-                Fnc1Required = true,
-                Mandatory = "oneOf((00 AND 02), (00 AND 8026))",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_90 { get; } = new()
-            {
-                Ai = "90",
-                Description = "Information mutually agreed between trading partners",
-                Title = "INTERNAL",
-                Format = "X..30",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_91 { get; } = new()
-            {
-                Ai = "91",
-                Description = "Company internal information",
-                Title = "INTERNAL",
-                Format = "X..90",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_92 { get; } = new()
-            {
-                Ai = "92",
-                Description = "Company internal information",
-                Title = "INTERNAL",
-                Format = "X..90",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_93 { get; } = new()
-            {
-                Ai = "93",
-                Description = "Company internal information",
-                Title = "INTERNAL",
-                Format = "X..90",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_94 { get; } = new()
-            {
-                Ai = "94",
-                Description = "Company internal information",
-                Title = "INTERNAL",
-                Format = "X..90",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_95 { get; } = new()
-            {
-                Ai = "95",
-                Description = "Company internal information",
-                Title = "INTERNAL",
-                Format = "X..90",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_96 { get; } = new()
-            {
-                Ai = "96",
-                Description = "Company internal information",
-                Title = "INTERNAL",
-                Format = "X..90",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_97 { get; } = new()
-            {
-                Ai = "97",
-                Description = "Company internal information",
-                Title = "INTERNAL",
-                Format = "X..90",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_98 { get; } = new()
-            {
-                Ai = "98",
-                Description = "Company internal information",
-                Title = "INTERNAL",
-                Format = "X..90",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_99 { get; } = new()
-            {
-                Ai = "99",
-                Description = "Company internal information",
-                Title = "INTERNAL",
-                Format = "X..90",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_235 { get; } = new()
-            {
-                Ai = "235",
-                Description = "Third Party Controlled, Serialised Extension of Global Trade Item Number",
-                Title = "TPX",
-                Format = "X..28",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,28})",
-                Fnc1Required = true,
-                Mandatory = "01"
-            };
-
-            internal static GS1AIData Ai_240 { get; } = new()
-            {
-                Ai = "240",
-                Description = "Additional product identification assigned by the manufacturer",
-                Title = "ADDITIONAL ID",
-                Format = "X..30",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 02, 8006, 8026)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_241 { get; } = new()
-            {
-                Ai = "241",
-                Description = "Customer part number",
-                Title = "CUST. PART NO.",
-                Format = "X..30",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 02, 8006, 8026)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_242 { get; } = new()
-            {
-                Ai = "242",
-                Description = "Made-to-Order variation number",
-                Title = "MTO VARIANT",
-                Format = "N..6",
-                Regex = @"(\d{1,6})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 02, 8006, 8026)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_243 { get; } = new()
-            {
-                Ai = "243",
-                Description = "Packaging component number",
-                Title = "PCN",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "01",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_250 { get; } = new()
-            {
-                Ai = "250",
-                Description = "Secondary serial number",
-                Title = "SECONDARY SERIAL",
-                Format = "X..30",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
-                Fnc1Required = true,
-                Mandatory = "oneOf((01 AND 21), (8006 AND 21))",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_251 { get; } = new()
-            {
-                Ai = "251",
-                Description = "Reference to source entity",
-                Title = "REF. TO SOURCE",
-                Format = "X..30",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 8006)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_253 { get; } = new()
-            {
-                Ai = "253",
-                Description = "Global Document Type Identifier)",
-                Title = "GDTI",
-                Format = "N13[+X..17]",
-                Regex = @"(\d{13})([!%-?A-Z_a-z\x22]{0,17})",
-                CheckDigit = true,
-                Fnc1Required = true,
-                PrimaryKey = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_254 { get; } = new()
-            {
-                Ai = "254",
-                Description = "Global Location Number extension component",
-                Title = "GLN EXTENSION COMPONENT",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "414"
-            };
-
-            internal static GS1AIData Ai_255 { get; } = new()
-            {
-                Ai = "255",
-                Description = "Global Coupon Number",
-                Title = "GCN",
-                Format = "N13[+N..12]",
-                Regex = @"(\d{13})(\d{0,12})",
-                CheckDigit = true,
-                Fnc1Required = true,
-                Invalid = "01 OR 02 OR 415 OR 8006 OR 8020 OR 8026",
-                PrimaryKey = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_400 { get; } = new()
-            {
-                Ai = "400",
-                Description = "Customer purchase order number",
-                Title = "ORDER NUMBER",
-                Format = "X..30",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_401 { get; } = new()
-            {
-                Ai = "401",
-                Description = "Global Identification Number for Consignment",
-                Title = "GINC",
-                Format = "X..30",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
-                Fnc1Required = true,
-                PrimaryKey = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_402 { get; } = new()
-            {
-                Ai = "402",
-                Description = "Global Shipment Identification Number",
-                Title = "GSIN",
-                Format = "N17",
-                Regex = @"(\d{17})",
-                CheckDigit = true,
-                Fnc1Required = true,
-                PrimaryKey = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_403 { get; } = new()
-            {
-                Ai = "403",
-                Description = "Routing code",
-                Title = "ROUTE",
-                Format = "X..30",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
-                Fnc1Required = true,
-                Mandatory = "00",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_410 { get; } = new()
-            {
-                Ai = "410",
-                Description = "Ship to / Deliver to Global Location Number",
-                Title = "SHIP TO LOC",
-                Format = "N13",
-                Regex = @"(\d{13})",
-                CheckDigit = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_411 { get; } = new()
-            {
-                Ai = "411",
-                Description = "Bill to / Invoice to Global Location Number",
-                Title = "BILL TO",
-                Format = "N13",
-                Regex = @"(\d{13})",
-                CheckDigit = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_412 { get; } = new()
-            {
-                Ai = "412",
-                Description = "Purchased from Global Location Number",
-                Title = "PURCHASE FROM",
-                Format = "N13",
-                Regex = @"(\d{13})",
-                CheckDigit = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_413 { get; } = new()
-            {
-                Ai = "413",
-                Description = "Ship for / Deliver for Global Location Number",
-                Title = "SHIP FOR LOC",
-                Format = "N13",
-                Regex = @"(\d{13})",
-                CheckDigit = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_414 { get; } = new()
-            {
-                Ai = "414",
-                Description = "Identification of a physical location - Global Location Number",
-                Title = "LOC NO.",
-                Format = "N13",
-                Regex = @"(\d{13})",
-                CheckDigit = true,
-                PrimaryKey = true,
-                Qualifiers = "(254) OR (7040)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_415 { get; } = new()
-            {
-                Ai = "415",
-                Description = "Global Location Number of the invoicing party",
-                Title = "PAY TO",
-                Format = "N13",
-                Regex = @"(\d{13})",
-                CheckDigit = true,
-                Mandatory = "8020",
-                PrimaryKey = true,
-                Qualifiers = "8020",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_416 { get; } = new()
-            {
-                Ai = "416",
-                Description = "Global Location Number of the production or service location",
-                Title = "PROD/SERV LOC",
-                Format = "N13",
-                Regex = @"(\d{13})",
-                CheckDigit = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_417 { get; } = new()
-            {
-                Ai = "417",
-                Description = "Party Global Location Number",
-                Title = "PARTY",
-                Format = "N13",
-                Regex = @"(\d{13})",
-                CheckDigit = true,
-                PrimaryKey = true,
-                Qualifiers = "7040",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_420 { get; } = new()
-            {
-                Ai = "420",
-                Description = "Ship to / Deliver to postal code within a single postal authority",
-                Title = "SHIP TO POST",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_421 { get; } = new()
-            {
-                Ai = "421",
-                Description = "Ship to / Deliver to postal code with ISO country code",
-                Title = "SHIP TO POST",
-                Format = "N3+X..9",
-                Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,9})",
-                Fnc1Required = true,
-                Invalid = "4307",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_422 { get; } = new()
-            {
-                Ai = "422",
-                Description = "Country of origin of a trade item",
-                Title = "BILL TO POST",
-                Format = "N3",
-                Regex = @"(\d{3})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 02, 8006, 8026)",
-                Invalid = "426",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_423 { get; } = new()
-            {
-                Ai = "423",
-                Description = "Country of initial processing",
-                Title = "COUNTRY - INITIAL PROCESS",
-                Format = "N3+N..12",
-                Regex = @"((?:\d{3}){1,5})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "426",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_424 { get; } = new()
-            {
-                Ai = "424",
-                Description = "Country of processing",
-                Title = "COUNTRY - PROCESS",
-                Format = "N3",
-                Regex = @"(\d{3})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "426",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_425 { get; } = new()
-            {
-                Ai = "425",
-                Description = "Country of disassembly",
-                Title = "COUNTRY - DISASSEMBLY",
-                Format = "N3+N..12",
-                Regex = @"((?:\d{3}){1,5})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "426",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_426 { get; } = new()
-            {
-                Ai = "426",
-                Description = "Country covering full process chain",
-                Title = "COUNTRY - FULL PROCESS",
-                Format = "N3",
-                Regex = @"(\d{3})",
-                Fnc1Required = true,
-                Mandatory = "oneOf(01, 02)",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_427 { get; } = new()
-            {
-                Ai = "427",
-                Description = "Country subdivision of origin code for a trade item",
-                Title = "ORIGIN SUBDIVISION",
-                Format = "X..3",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,3})",
-                Fnc1Required = true,
-                Mandatory = "oneOf((422 AND 01), (422 AND 02))",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_710 { get; } = new()
-            {
-                Ai = "710",
-                Description = "National Healthcare Reimbursement Number - Germany PZN",
-                Title = "NHRN PZN",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "01",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_711 { get; } = new()
-            {
-                Ai = "711",
-                Description = "National Healthcare Reimbursement Number - France CIP",
-                Title = "NHRN CIP",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "01",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_712 { get; } = new()
-            {
-                Ai = "712",
-                Description = "National Healthcare Reimbursement Number - Spain CN",
-                Title = "NHRN CN",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "01",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_713 { get; } = new()
-            {
-                Ai = "713",
-                Description = "National Healthcare Reimbursement Number - Brasil DRN",
-                Title = "NHRN DRN",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "01",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_714 { get; } = new()
-            {
-                Ai = "714",
-                Description = "National Healthcare Reimbursement Number - Portugal AIM",
-                Title = "NHRN AIC",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "01",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_715 { get; } = new()
-            {
-                Ai = "715",
-                Description = "National Healthcare Reimbursement Number - United States of America NDC",
-                Title = "NHRN NDC",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "01",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_716 { get; } = new()
-            {
-                Ai = "716",
-                Description = "National Healthcare Reimbursement Number - Italy AIC",
-                Title = "NHRN AIC",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "01",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_717 { get; } = new()
-            {
-                Ai = "717",
-                Description = "National Healtcare Reimbursement Number – Costa Rica Sanitary Register Number",
-                Title = "NHRN SRN",
-                Format = "X..20",
-                Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
-                Fnc1Required = true,
-                Mandatory = "01",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3100 { get; } = new()
-            {
-                Ai = "3100",
-                Description = "Net weight, kilograms (variable measure trade item)",
-                Title = "NET WEIGHT (kg)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3101 { get; } = new()
-            {
-                Ai = "3101",
-                Description = "Net weight, kilograms (variable measure trade item)",
-                Title = "NET WEIGHT (kg)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3102 { get; } = new()
-            {
-                Ai = "3102",
-                Description = "Net weight, kilograms (variable measure trade item)",
-                Title = "NET WEIGHT (kg)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3103 { get; } = new()
-            {
-                Ai = "3103",
-                Description = "Net weight, kilograms (variable measure trade item)",
-                Title = "NET WEIGHT (kg)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3104 { get; } = new()
-            {
-                Ai = "3104",
-                Description = "Net weight, kilograms (variable measure trade item)",
-                Title = "NET WEIGHT (kg)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3105 { get; } = new()
-            {
-                Ai = "3105",
-                Description = "Net weight, kilograms (variable measure trade item)",
-                Title = "NET WEIGHT (kg)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3110 { get; } = new()
-            {
-                Ai = "3110",
-                Description = "Length or first dimension, metres (variable measure trade item)",
-                Title = "LENGTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3111 { get; } = new()
-            {
-                Ai = "3111",
-                Description = "Length or first dimension, metres (variable measure trade item)",
-                Title = "LENGTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3112 { get; } = new()
-            {
-                Ai = "3112",
-                Description = "Length or first dimension, metres (variable measure trade item)",
-                Title = "LENGTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3113 { get; } = new()
-            {
-                Ai = "3113",
-                Description = "Length or first dimension, metres (variable measure trade item)",
-                Title = "LENGTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3114 { get; } = new()
-            {
-                Ai = "3114",
-                Description = "Length or first dimension, metres (variable measure trade item)",
-                Title = "LENGTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3115 { get; } = new()
-            {
-                Ai = "3115",
-                Description = "Length or first dimension, metres (variable measure trade item)",
-                Title = "LENGTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3120 { get; } = new()
-            {
-                Ai = "3120",
-                Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
-                Title = "WIDTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3121 { get; } = new()
-            {
-                Ai = "3121",
-                Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
-                Title = "WIDTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3122 { get; } = new()
-            {
-                Ai = "3122",
-                Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
-                Title = "WIDTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3123 { get; } = new()
-            {
-                Ai = "3123",
-                Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
-                Title = "WIDTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3124 { get; } = new()
-            {
-                Ai = "3124",
-                Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
-                Title = "WIDTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3125 { get; } = new()
-            {
-                Ai = "3125",
-                Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
-                Title = "WIDTH (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3130 { get; } = new()
-            {
-                Ai = "3130",
-                Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
-                Title = "HEIGHT (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3131 { get; } = new()
-            {
-                Ai = "3131",
-                Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
-                Title = "HEIGHT (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3132 { get; } = new()
-            {
-                Ai = "3132",
-                Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
-                Title = "HEIGHT (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3133 { get; } = new()
-            {
-                Ai = "3133",
-                Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
-                Title = "HEIGHT (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3134 { get; } = new()
-            {
-                Ai = "3134",
-                Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
-                Title = "HEIGHT (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3135 { get; } = new()
-            {
-                Ai = "3135",
-                Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
-                Title = "HEIGHT (m)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3140 { get; } = new()
-            {
-                Ai = "3140",
-                Description = "Area, square metres (variable measure trade item)",
-                Title = "AREA (m²)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3141 { get; } = new()
-            {
-                Ai = "3141",
-                Description = "Area, square metres (variable measure trade item)",
-                Title = "AREA (m²)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3142 { get; } = new()
-            {
-                Ai = "3142",
-                Description = "Area, square metres (variable measure trade item)",
-                Title = "AREA (m²)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3143 { get; } = new()
-            {
-                Ai = "3143",
-                Description = "Area, square metres (variable measure trade item)",
-                Title = "AREA (m²)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3144 { get; } = new()
-            {
-                Ai = "3144",
-                Description = "Area, square metres (variable measure trade item)",
-                Title = "AREA (m²)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3145 { get; } = new()
-            {
-                Ai = "3145",
-                Description = "Area, square metres (variable measure trade item)",
-                Title = "AREA (m²)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3150 { get; } = new()
-            {
-                Ai = "3150",
-                Description = "Net volume, litres (variable measure trade item)",
-                Title = "NET VOLUME (l)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3151 { get; } = new()
-            {
-                Ai = "3151",
-                Description = "Net volume, litres (variable measure trade item)",
-                Title = "NET VOLUME (l)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3152 { get; } = new()
-            {
-                Ai = "3152",
-                Description = "Net volume, litres (variable measure trade item)",
-                Title = "NET VOLUME (l)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3153 { get; } = new()
-            {
-                Ai = "3153",
-                Description = "Net volume, litres (variable measure trade item)",
-                Title = "NET VOLUME (l)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3154 { get; } = new()
-            {
-                Ai = "3154",
-                Description = "Net volume, litres (variable measure trade item)",
-                Title = "NET VOLUME (l)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3155 { get; } = new()
-            {
-                Ai = "3155",
-                Description = "Net volume, litres (variable measure trade item)",
-                Title = "NET VOLUME (l)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3160 { get; } = new()
-            {
-                Ai = "3160",
-                Description = "Net volume, cubic metres (variable measure trade item)",
-                Title = "NET VOLUME (m³)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3161 { get; } = new()
-            {
-                Ai = "3161",
-                Description = "Net volume, cubic metres (variable measure trade item)",
-                Title = "NET VOLUME (m³)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3162 { get; } = new()
-            {
-                Ai = "3162",
-                Description = "Net volume, cubic metres (variable measure trade item)",
-                Title = "NET VOLUME (m³)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3163 { get; } = new()
-            {
-                Ai = "3163",
-                Description = "Net volume, cubic metres (variable measure trade item)",
-                Title = "NET VOLUME (m³)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3164 { get; } = new()
-            {
-                Ai = "3164",
-                Description = "Net volume, cubic metres (variable measure trade item)",
-                Title = "NET VOLUME (m³)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3165 { get; } = new()
-            {
-                Ai = "3165",
-                Description = "Net volume, cubic metres (variable measure trade item)",
-                Title = "NET VOLUME (m³)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3200 { get; } = new()
-            {
-                Ai = "3200",
-                Description = "Net weight, pounds (variable measure trade item)",
-                Title = "NET WEIGHT (lb)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3201 { get; } = new()
-            {
-                Ai = "3201",
-                Description = "Net weight, pounds (variable measure trade item)",
-                Title = "NET WEIGHT (lb)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3202 { get; } = new()
-            {
-                Ai = "3202",
-                Description = "Net weight, pounds (variable measure trade item)",
-                Title = "NET WEIGHT (lb)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3203 { get; } = new()
-            {
-                Ai = "3203",
-                Description = "Net weight, pounds (variable measure trade item)",
-                Title = "NET WEIGHT (lb)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3204 { get; } = new()
-            {
-                Ai = "3204",
-                Description = "Net weight, pounds (variable measure trade item)",
-                Title = "NET WEIGHT (lb)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3205 { get; } = new()
-            {
-                Ai = "3205",
-                Description = "Net weight, pounds (variable measure trade item)",
-                Title = "NET WEIGHT (lb)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3210 { get; } = new()
-            {
-                Ai = "3210",
-                Description = "Length or first dimension, inches (variable measure trade item)",
-                Title = "LENGTH (in)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3211 { get; } = new()
-            {
-                Ai = "3211",
-                Description = "Length or first dimension, inches (variable measure trade item)",
-                Title = "LENGTH (in)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3212 { get; } = new()
-            {
-                Ai = "3212",
-                Description = "Length or first dimension, inches (variable measure trade item)",
-                Title = "LENGTH (in)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3213 { get; } = new()
-            {
-                Ai = "3213",
-                Description = "Length or first dimension, inches (variable measure trade item)",
-                Title = "LENGTH (in)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3214 { get; } = new()
-            {
-                Ai = "3214",
-                Description = "Length or first dimension, inches (variable measure trade item)",
-                Title = "LENGTH (in)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3215 { get; } = new()
-            {
-                Ai = "3215",
-                Description = "Length or first dimension, inches (variable measure trade item)",
-                Title = "LENGTH (in)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3220 { get; } = new()
-            {
-                Ai = "3220",
-                Description = "Length or first dimension, feet (variable measure trade item)",
-                Title = "LENGTH (ft)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3221 { get; } = new()
-            {
-                Ai = "3221",
-                Description = "Length or first dimension, feet (variable measure trade item)",
-                Title = "LENGTH (ft)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3222 { get; } = new()
-            {
-                Ai = "3222",
-                Description = "Length or first dimension, feet (variable measure trade item)",
-                Title = "LENGTH (ft)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3223 { get; } = new()
-            {
-                Ai = "3223",
-                Description = "Length or first dimension, feet (variable measure trade item)",
-                Title = "LENGTH (ft)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3224 { get; } = new()
-            {
-                Ai = "3224",
-                Description = "Length or first dimension, feet (variable measure trade item)",
-                Title = "LENGTH (ft)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
-                DataAttribute = true
-            };
-
-            internal static GS1AIData Ai_3225 { get; } = new()
-            {
-                Ai = "3225",
-                Description = "Length or first dimension, feet (variable measure trade item)",
-                Title = "LENGTH (ft)",
-                Format = "N6",
-                Regex = @"(\d{6})",
-                Mandatory = "oneOf(01, 02)",
-                Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
-                DataAttribute = true
-            };
-
-
-
-
-
-
-
-
-
+        {
+            Ai = "02",
+            Description = "Identification of trade items contained in a logistic unit",
+            Title = "CONTENT",
+            Format = "N14",
+            Regex = @"\d{14}",
+            CheckDigit = true,
+            Mandatory = "00 AND 37",
+            Invalid = "01",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_10 { get; } = new()
+        {
+            Ai = "10",
+            Description = "Batch or lot number",
+            Title = "BATCH/LOT",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02, 8006, 8026)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_11 { get; } = new()
+        {
+            Ai = "11",
+            Description = "Production date (YYMMDD)",
+            Title = "PROD DATE",
+            Format = "N6",
+            Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
+            Mandatory = "oneOf(01, 02, 8006, 8026)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_12 = new()
+        {
+            Ai = "12",
+            Description = "Due date for amount on payment slip (YYMMDD)",
+            Title = "DUE DATE",
+            Format = "N6",
+            Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
+            Mandatory = "8020 AND 415",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_13 { get; } = new()
+        {
+            Ai = "13",
+            Description = "Packaging date (YYMMDD)",
+            Title = "PACK DATE",
+            Format = "N6",
+            Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
+            Mandatory = "oneOf(01, 02, 8006, 8026)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_15 { get; } = new()
+        {
+            Ai = "15",
+            Description = "Best before date (YYMMDD)",
+            Title = "BEST BEFORE or BEST BY",
+            Format = "N6",
+            Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
+            Mandatory = "oneOf(01, 02, 8006, 8026)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_16 { get; } = new()
+        {
+            Ai = "16",
+            Description = "Sell by date (YYMMDD)",
+            Title = "SELL BY",
+            Format = "N6",
+            Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
+            Mandatory = "oneOf(01, 02, 8006, 8026)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_17 { get; } = new()
+        {
+            Ai = "17",
+            Description = "Expiration date (YYMMDD)",
+            Title = "USE BY or EXPIRY",
+            Format = "N6",
+            Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
+            Mandatory = "oneOf(01, 02, 255, 8006, 8026)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_20 { get; } = new()
+        {
+            Ai = "20",
+            Description = "Internal product variant",
+            Title = "VARIANT",
+            Format = "N2",
+            Regex = @"(\d{2})",
+            Mandatory = "oneOf(01, 02, 8006, 8026)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_21 { get; } = new()
+        {
+            Ai = "21",
+            Description = "Serial number",
+            Title = "SERIAL",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8006)",
+            Invalid = "235"
+        };
+
+        internal static GS1AIData Ai_22 { get; } = new()
+        {
+            Ai = "22",
+            Description = "Consumer product variant",
+            Title = "CPV",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "01"
+        };
+
+        internal static GS1AIData Ai_23 { get; } = new()
+        {
+            Ai = "30",
+            Description = "Variable count of items (variable measure trade item)",
+            Title = "VAR. COUNT",
+            Format = "N..8",
+            Regex = @"(\d{0,8})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_37 { get; } = new()
+        {
+            Ai = "37",
+            Description = "Count of trade items or trade item pieces contained in a logistic unit",
+            Title = "COUNT",
+            Format = "N..8",
+            Regex = @"(\d{1,8})",
+            Fnc1Required = true,
+            Mandatory = "oneOf((00 AND 02), (00 AND 8026))",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_90 { get; } = new()
+        {
+            Ai = "90",
+            Description = "Information mutually agreed between trading partners",
+            Title = "INTERNAL",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_91 { get; } = new()
+        {
+            Ai = "91",
+            Description = "Company internal information",
+            Title = "INTERNAL",
+            Format = "X..90",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_92 { get; } = new()
+        {
+            Ai = "92",
+            Description = "Company internal information",
+            Title = "INTERNAL",
+            Format = "X..90",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_93 { get; } = new()
+        {
+            Ai = "93",
+            Description = "Company internal information",
+            Title = "INTERNAL",
+            Format = "X..90",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_94 { get; } = new()
+        {
+            Ai = "94",
+            Description = "Company internal information",
+            Title = "INTERNAL",
+            Format = "X..90",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_95 { get; } = new()
+        {
+            Ai = "95",
+            Description = "Company internal information",
+            Title = "INTERNAL",
+            Format = "X..90",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_96 { get; } = new()
+        {
+            Ai = "96",
+            Description = "Company internal information",
+            Title = "INTERNAL",
+            Format = "X..90",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_97 { get; } = new()
+        {
+            Ai = "97",
+            Description = "Company internal information",
+            Title = "INTERNAL",
+            Format = "X..90",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_98 { get; } = new()
+        {
+            Ai = "98",
+            Description = "Company internal information",
+            Title = "INTERNAL",
+            Format = "X..90",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_99 { get; } = new()
+        {
+            Ai = "99",
+            Description = "Company internal information",
+            Title = "INTERNAL",
+            Format = "X..90",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,90})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_235 { get; } = new()
+        {
+            Ai = "235",
+            Description = "Third Party Controlled, Serialised Extension of Global Trade Item Number",
+            Title = "TPX",
+            Format = "X..28",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,28})",
+            Fnc1Required = true,
+            Mandatory = "01"
+        };
+
+        internal static GS1AIData Ai_240 { get; } = new()
+        {
+            Ai = "240",
+            Description = "Additional product identification assigned by the manufacturer",
+            Title = "ADDITIONAL ID",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02, 8006, 8026)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_241 { get; } = new()
+        {
+            Ai = "241",
+            Description = "Customer part number",
+            Title = "CUST. PART No.",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02, 8006, 8026)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_242 { get; } = new()
+        {
+            Ai = "242",
+            Description = "Made-to-Order variation number",
+            Title = "MTO VARIANT",
+            Format = "N..6",
+            Regex = @"(\d{1,6})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02, 8006, 8026)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_243 { get; } = new()
+        {
+            Ai = "243",
+            Description = "Packaging component number",
+            Title = "PCN",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "01",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_250 { get; } = new()
+        {
+            Ai = "250",
+            Description = "Secondary serial number",
+            Title = "SECONDARY SERIAL",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf((01 AND 21), (8006 AND 21))",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_251 { get; } = new()
+        {
+            Ai = "251",
+            Description = "Reference to source entity",
+            Title = "REF. TO SOURCE",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8006)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_253 { get; } = new()
+        {
+            Ai = "253",
+            Description = "Global Document Type Identifier)",
+            Title = "GDTI",
+            Format = "N13[+X..17]",
+            Regex = @"(\d{13})([!%-?A-Z_a-z\x22]{0,17})",
+            CheckDigit = true,
+            Fnc1Required = true,
+            PrimaryKey = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_254 { get; } = new()
+        {
+            Ai = "254",
+            Description = "Global Location Number extension component",
+            Title = "GLN EXTENSION COMPONENT",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "414"
+        };
+
+        internal static GS1AIData Ai_255 { get; } = new()
+        {
+            Ai = "255",
+            Description = "Global Coupon Number",
+            Title = "GCN",
+            Format = "N13[+N..12]",
+            Regex = @"(\d{13})(\d{0,12})",
+            CheckDigit = true,
+            Fnc1Required = true,
+            Invalid = "01 OR 02 OR 415 OR 8006 OR 8020 OR 8026",
+            PrimaryKey = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_400 { get; } = new()
+        {
+            Ai = "400",
+            Description = "Customer purchase order number",
+            Title = "ORDER NUMBER",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_401 { get; } = new()
+        {
+            Ai = "401",
+            Description = "Global Identification Number for Consignment",
+            Title = "GINC",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            PrimaryKey = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_402 { get; } = new()
+        {
+            Ai = "402",
+            Description = "Global Shipment Identification Number",
+            Title = "GSIN",
+            Format = "N17",
+            Regex = @"(\d{17})",
+            CheckDigit = true,
+            Fnc1Required = true,
+            PrimaryKey = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_403 { get; } = new()
+        {
+            Ai = "403",
+            Description = "Routing code",
+            Title = "ROUTE",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_410 { get; } = new()
+        {
+            Ai = "410",
+            Description = "Ship to / Deliver to Global Location Number",
+            Title = "SHIP TO LOC",
+            Format = "N13",
+            Regex = @"(\d{13})",
+            CheckDigit = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_411 { get; } = new()
+        {
+            Ai = "411",
+            Description = "Bill to / Invoice to Global Location Number",
+            Title = "BILL TO",
+            Format = "N13",
+            Regex = @"(\d{13})",
+            CheckDigit = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_412 { get; } = new()
+        {
+            Ai = "412",
+            Description = "Purchased from Global Location Number",
+            Title = "PURCHASE FROM",
+            Format = "N13",
+            Regex = @"(\d{13})",
+            CheckDigit = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_413 { get; } = new()
+        {
+            Ai = "413",
+            Description = "Ship for / Deliver for Global Location Number",
+            Title = "SHIP FOR LOC",
+            Format = "N13",
+            Regex = @"(\d{13})",
+            CheckDigit = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_414 { get; } = new()
+        {
+            Ai = "414",
+            Description = "Identification of a physical location - Global Location Number",
+            Title = "LOC No.",
+            Format = "N13",
+            Regex = @"(\d{13})",
+            CheckDigit = true,
+            PrimaryKey = true,
+            Qualifiers = "(254) OR (7040)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_415 { get; } = new()
+        {
+            Ai = "415",
+            Description = "Global Location Number of the invoicing party",
+            Title = "PAY TO",
+            Format = "N13",
+            Regex = @"(\d{13})",
+            CheckDigit = true,
+            Mandatory = "8020",
+            PrimaryKey = true,
+            Qualifiers = "8020",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_416 { get; } = new()
+        {
+            Ai = "416",
+            Description = "Global Location Number of the production or service location",
+            Title = "PROD/SERV LOC",
+            Format = "N13",
+            Regex = @"(\d{13})",
+            CheckDigit = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_417 { get; } = new()
+        {
+            Ai = "417",
+            Description = "Party Global Location Number",
+            Title = "PARTY",
+            Format = "N13",
+            Regex = @"(\d{13})",
+            CheckDigit = true,
+            PrimaryKey = true,
+            Qualifiers = "7040",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_420 { get; } = new()
+        {
+            Ai = "420",
+            Description = "Ship to / Deliver to postal code within a single postal authority",
+            Title = "SHIP TO POST",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_421 { get; } = new()
+        {
+            Ai = "421",
+            Description = "Ship to / Deliver to postal code with ISO country code",
+            Title = "SHIP TO POST",
+            Format = "N3+X..9",
+            Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,9})",
+            Fnc1Required = true,
+            Invalid = "4307",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_422 { get; } = new()
+        {
+            Ai = "422",
+            Description = "Country of origin of a trade item",
+            Title = "BILL TO POST",
+            Format = "N3",
+            Regex = @"(\d{3})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02, 8006, 8026)",
+            Invalid = "426",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_423 { get; } = new()
+        {
+            Ai = "423",
+            Description = "Country of initial processing",
+            Title = "COUNTRY - INITIAL PROCESS",
+            Format = "N3+N..12",
+            Regex = @"((?:\d{3}){1,5})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "426",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_424 { get; } = new()
+        {
+            Ai = "424",
+            Description = "Country of processing",
+            Title = "COUNTRY - PROCESS",
+            Format = "N3",
+            Regex = @"(\d{3})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "426",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_425 { get; } = new()
+        {
+            Ai = "425",
+            Description = "Country of disassembly",
+            Title = "COUNTRY - DISASSEMBLY",
+            Format = "N3+N..12",
+            Regex = @"((?:\d{3}){1,5})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "426",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_426 { get; } = new()
+        {
+            Ai = "426",
+            Description = "Country covering full process chain",
+            Title = "COUNTRY - FULL PROCESS",
+            Format = "N3",
+            Regex = @"(\d{3})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_427 { get; } = new()
+        {
+            Ai = "427",
+            Description = "Country subdivision of origin code for a trade item",
+            Title = "ORIGIN SUBDIVISION",
+            Format = "X..3",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,3})",
+            Fnc1Required = true,
+            Mandatory = "oneOf((422 AND 01), (422 AND 02))",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_710 { get; } = new()
+        {
+            Ai = "710",
+            Description = "National Healthcare Reimbursement Number - Germany PZN",
+            Title = "NHRN PZN",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "01",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_711 { get; } = new()
+        {
+            Ai = "711",
+            Description = "National Healthcare Reimbursement Number - France CIP",
+            Title = "NHRN CIP",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "01",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_712 { get; } = new()
+        {
+            Ai = "712",
+            Description = "National Healthcare Reimbursement Number - Spain CN",
+            Title = "NHRN CN",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "01",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_713 { get; } = new()
+        {
+            Ai = "713",
+            Description = "National Healthcare Reimbursement Number - Brasil DRN",
+            Title = "NHRN DRN",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "01",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_714 { get; } = new()
+        {
+            Ai = "714",
+            Description = "National Healthcare Reimbursement Number - Portugal AIM",
+            Title = "NHRN AIC",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "01",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_715 { get; } = new()
+        {
+            Ai = "715",
+            Description = "National Healthcare Reimbursement Number - United States of America NDC",
+            Title = "NHRN NDC",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "01",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_716 { get; } = new()
+        {
+            Ai = "716",
+            Description = "National Healthcare Reimbursement Number - Italy AIC",
+            Title = "NHRN AIC",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "01",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_717 { get; } = new()
+        {
+            Ai = "717",
+            Description = "National Healtcare Reimbursement Number – Costa Rica Sanitary Register Number",
+            Title = "NHRN SRN",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "01",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3100 { get; } = new()
+        {
+            Ai = "3100",
+            Description = "Net weight, kilograms (variable measure trade item)",
+            Title = "NET WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3101 { get; } = new()
+        {
+            Ai = "3101",
+            Description = "Net weight, kilograms (variable measure trade item)",
+            Title = "NET WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3102 { get; } = new()
+        {
+            Ai = "3102",
+            Description = "Net weight, kilograms (variable measure trade item)",
+            Title = "NET WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3103 { get; } = new()
+        {
+            Ai = "3103",
+            Description = "Net weight, kilograms (variable measure trade item)",
+            Title = "NET WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3104 { get; } = new()
+        {
+            Ai = "3104",
+            Description = "Net weight, kilograms (variable measure trade item)",
+            Title = "NET WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3105 { get; } = new()
+        {
+            Ai = "3105",
+            Description = "Net weight, kilograms (variable measure trade item)",
+            Title = "NET WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3110 { get; } = new()
+        {
+            Ai = "3110",
+            Description = "Length or first dimension, metres (variable measure trade item)",
+            Title = "LENGTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3111 { get; } = new()
+        {
+            Ai = "3111",
+            Description = "Length or first dimension, metres (variable measure trade item)",
+            Title = "LENGTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3112 { get; } = new()
+        {
+            Ai = "3112",
+            Description = "Length or first dimension, metres (variable measure trade item)",
+            Title = "LENGTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3113 { get; } = new()
+        {
+            Ai = "3113",
+            Description = "Length or first dimension, metres (variable measure trade item)",
+            Title = "LENGTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3114 { get; } = new()
+        {
+            Ai = "3114",
+            Description = "Length or first dimension, metres (variable measure trade item)",
+            Title = "LENGTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3115 { get; } = new()
+        {
+            Ai = "3115",
+            Description = "Length or first dimension, metres (variable measure trade item)",
+            Title = "LENGTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3120 { get; } = new()
+        {
+            Ai = "3120",
+            Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
+            Title = "WIDTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3121 { get; } = new()
+        {
+            Ai = "3121",
+            Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
+            Title = "WIDTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3122 { get; } = new()
+        {
+            Ai = "3122",
+            Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
+            Title = "WIDTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3123 { get; } = new()
+        {
+            Ai = "3123",
+            Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
+            Title = "WIDTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3124 { get; } = new()
+        {
+            Ai = "3124",
+            Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
+            Title = "WIDTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3125 { get; } = new()
+        {
+            Ai = "3125",
+            Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
+            Title = "WIDTH (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3130 { get; } = new()
+        {
+            Ai = "3130",
+            Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
+            Title = "HEIGHT (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3131 { get; } = new()
+        {
+            Ai = "3131",
+            Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
+            Title = "HEIGHT (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3132 { get; } = new()
+        {
+            Ai = "3132",
+            Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
+            Title = "HEIGHT (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3133 { get; } = new()
+        {
+            Ai = "3133",
+            Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
+            Title = "HEIGHT (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3134 { get; } = new()
+        {
+            Ai = "3134",
+            Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
+            Title = "HEIGHT (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3135 { get; } = new()
+        {
+            Ai = "3135",
+            Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
+            Title = "HEIGHT (m)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3140 { get; } = new()
+        {
+            Ai = "3140",
+            Description = "Area, square metres (variable measure trade item)",
+            Title = "AREA (m²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3141 { get; } = new()
+        {
+            Ai = "3141",
+            Description = "Area, square metres (variable measure trade item)",
+            Title = "AREA (m²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3142 { get; } = new()
+        {
+            Ai = "3142",
+            Description = "Area, square metres (variable measure trade item)",
+            Title = "AREA (m²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3143 { get; } = new()
+        {
+            Ai = "3143",
+            Description = "Area, square metres (variable measure trade item)",
+            Title = "AREA (m²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3144 { get; } = new()
+        {
+            Ai = "3144",
+            Description = "Area, square metres (variable measure trade item)",
+            Title = "AREA (m²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3145 { get; } = new()
+        {
+            Ai = "3145",
+            Description = "Area, square metres (variable measure trade item)",
+            Title = "AREA (m²)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3150 { get; } = new()
+        {
+            Ai = "3150",
+            Description = "Net volume, litres (variable measure trade item)",
+            Title = "NET VOLUME (l)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3151 { get; } = new()
+        {
+            Ai = "3151",
+            Description = "Net volume, litres (variable measure trade item)",
+            Title = "NET VOLUME (l)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3152 { get; } = new()
+        {
+            Ai = "3152",
+            Description = "Net volume, litres (variable measure trade item)",
+            Title = "NET VOLUME (l)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3153 { get; } = new()
+        {
+            Ai = "3153",
+            Description = "Net volume, litres (variable measure trade item)",
+            Title = "NET VOLUME (l)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3154 { get; } = new()
+        {
+            Ai = "3154",
+            Description = "Net volume, litres (variable measure trade item)",
+            Title = "NET VOLUME (l)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3155 { get; } = new()
+        {
+            Ai = "3155",
+            Description = "Net volume, litres (variable measure trade item)",
+            Title = "NET VOLUME (l)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3160 { get; } = new()
+        {
+            Ai = "3160",
+            Description = "Net volume, cubic metres (variable measure trade item)",
+            Title = "NET VOLUME (m³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3161 { get; } = new()
+        {
+            Ai = "3161",
+            Description = "Net volume, cubic metres (variable measure trade item)",
+            Title = "NET VOLUME (m³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3162 { get; } = new()
+        {
+            Ai = "3162",
+            Description = "Net volume, cubic metres (variable measure trade item)",
+            Title = "NET VOLUME (m³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3163 { get; } = new()
+        {
+            Ai = "3163",
+            Description = "Net volume, cubic metres (variable measure trade item)",
+            Title = "NET VOLUME (m³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3164 { get; } = new()
+        {
+            Ai = "3164",
+            Description = "Net volume, cubic metres (variable measure trade item)",
+            Title = "NET VOLUME (m³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3165 { get; } = new()
+        {
+            Ai = "3165",
+            Description = "Net volume, cubic metres (variable measure trade item)",
+            Title = "NET VOLUME (m³)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3200 { get; } = new()
+        {
+            Ai = "3200",
+            Description = "Net weight, pounds (variable measure trade item)",
+            Title = "NET WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3201 { get; } = new()
+        {
+            Ai = "3201",
+            Description = "Net weight, pounds (variable measure trade item)",
+            Title = "NET WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3202 { get; } = new()
+        {
+            Ai = "3202",
+            Description = "Net weight, pounds (variable measure trade item)",
+            Title = "NET WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3203 { get; } = new()
+        {
+            Ai = "3203",
+            Description = "Net weight, pounds (variable measure trade item)",
+            Title = "NET WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3204 { get; } = new()
+        {
+            Ai = "3204",
+            Description = "Net weight, pounds (variable measure trade item)",
+            Title = "NET WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3205 { get; } = new()
+        {
+            Ai = "3205",
+            Description = "Net weight, pounds (variable measure trade item)",
+            Title = "NET WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3210 { get; } = new()
+        {
+            Ai = "3210",
+            Description = "Length or first dimension, inches (variable measure trade item)",
+            Title = "LENGTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3211 { get; } = new()
+        {
+            Ai = "3211",
+            Description = "Length or first dimension, inches (variable measure trade item)",
+            Title = "LENGTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3212 { get; } = new()
+        {
+            Ai = "3212",
+            Description = "Length or first dimension, inches (variable measure trade item)",
+            Title = "LENGTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3213 { get; } = new()
+        {
+            Ai = "3213",
+            Description = "Length or first dimension, inches (variable measure trade item)",
+            Title = "LENGTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3214 { get; } = new()
+        {
+            Ai = "3214",
+            Description = "Length or first dimension, inches (variable measure trade item)",
+            Title = "LENGTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3215 { get; } = new()
+        {
+            Ai = "3215",
+            Description = "Length or first dimension, inches (variable measure trade item)",
+            Title = "LENGTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3220 { get; } = new()
+        {
+            Ai = "3220",
+            Description = "Length or first dimension, feet (variable measure trade item)",
+            Title = "LENGTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3221 { get; } = new()
+        {
+            Ai = "3221",
+            Description = "Length or first dimension, feet (variable measure trade item)",
+            Title = "LENGTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3222 { get; } = new()
+        {
+            Ai = "3222",
+            Description = "Length or first dimension, feet (variable measure trade item)",
+            Title = "LENGTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3223 { get; } = new()
+        {
+            Ai = "3223",
+            Description = "Length or first dimension, feet (variable measure trade item)",
+            Title = "LENGTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3224 { get; } = new()
+        {
+            Ai = "3224",
+            Description = "Length or first dimension, feet (variable measure trade item)",
+            Title = "LENGTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3225 { get; } = new()
+        {
+            Ai = "3225",
+            Description = "Length or first dimension, feet (variable measure trade item)",
+            Title = "LENGTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3230 { get; } = new()
+        {
+            Ai = "3230",
+            Description = "Length or first dimension, yards (variable measure trade item)",
+            Title = "LENGTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3231 { get; } = new()
+        {
+            Ai = "3231",
+            Description = "Length or first dimension, yards (variable measure trade item)",
+            Title = "LENGTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3232 { get; } = new()
+        {
+            Ai = "3232",
+            Description = "Length or first dimension, yards (variable measure trade item)",
+            Title = "LENGTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3233 { get; } = new()
+        {
+            Ai = "3233",
+            Description = "Length or first dimension, yards (variable measure trade item)",
+            Title = "LENGTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3234 { get; } = new()
+        {
+            Ai = "3234",
+            Description = "Length or first dimension, yards (variable measure trade item)",
+            Title = "LENGTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3235 { get; } = new()
+        {
+            Ai = "3235",
+            Description = "Length or first dimension, yards (variable measure trade item)",
+            Title = "LENGTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3240 { get; } = new()
+        {
+            Ai = "3240",
+            Description = "Width, diameter, or second dimension, inches (variable measure trade item)",
+            Title = "WIDTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3241 { get; } = new()
+        {
+            Ai = "3241",
+            Description = "Width, diameter, or second dimension, inches (variable measure trade item)",
+            Title = "WIDTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3242 { get; } = new()
+        {
+            Ai = "3242",
+            Description = "Width, diameter, or second dimension, inches (variable measure trade item)",
+            Title = "WIDTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3243 { get; } = new()
+        {
+            Ai = "3243",
+            Description = "Width, diameter, or second dimension, inches (variable measure trade item)",
+            Title = "WIDTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3244 { get; } = new()
+        {
+            Ai = "3244",
+            Description = "Width, diameter, or second dimension, inches (variable measure trade item)",
+            Title = "WIDTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3245 { get; } = new()
+        {
+            Ai = "3245",
+            Description = "Width, diameter, or second dimension, inches (variable measure trade item)",
+            Title = "WIDTH (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3250 { get; } = new()
+        {
+            Ai = "3250",
+            Description = "Width, diameter, or second dimension, feet (variable measure trade item)",
+            Title = "WIDTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3251 { get; } = new()
+        {
+            Ai = "3251",
+            Description = "Width, diameter, or second dimension, feet (variable measure trade item)",
+            Title = "WIDTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3252 { get; } = new()
+        {
+            Ai = "3252",
+            Description = "Width, diameter, or second dimension, feet (variable measure trade item)",
+            Title = "WIDTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3253 { get; } = new()
+        {
+            Ai = "3253",
+            Description = "Width, diameter, or second dimension, feet (variable measure trade item)",
+            Title = "WIDTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3254 { get; } = new()
+        {
+            Ai = "3254",
+            Description = "Width, diameter, or second dimension, feet (variable measure trade item)",
+            Title = "WIDTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3255 { get; } = new()
+        {
+            Ai = "3255",
+            Description = "Width, diameter, or second dimension, feet (variable measure trade item)",
+            Title = "WIDTH (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3260 { get; } = new()
+        {
+            Ai = "3260",
+            Description = "Width, diameter, or second dimension, yards (variable measure trade item)",
+            Title = "WIDTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3261 { get; } = new()
+        {
+            Ai = "3261",
+            Description = "Width, diameter, or second dimension, yards (variable measure trade item)",
+            Title = "WIDTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3262 { get; } = new()
+        {
+            Ai = "3262",
+            Description = "Width, diameter, or second dimension, yards (variable measure trade item)",
+            Title = "WIDTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3263 { get; } = new()
+        {
+            Ai = "3263",
+            Description = "Width, diameter, or second dimension, yards (variable measure trade item)",
+            Title = "WIDTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3264 { get; } = new()
+        {
+            Ai = "3264",
+            Description = "Width, diameter, or second dimension, yards (variable measure trade item)",
+            Title = "WIDTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3265 { get; } = new()
+        {
+            Ai = "3265",
+            Description = "Width, diameter, or second dimension, yards (variable measure trade item)",
+            Title = "WIDTH (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3270 { get; } = new()
+        {
+            Ai = "3270",
+            Description = "Depth, thickness, height, or third dimension, inches (variable measure trade item)",
+            Title = "HEIGHT (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3271 { get; } = new()
+        {
+            Ai = "3271",
+            Description = "Depth, thickness, height, or third dimension, inches (variable measure trade item)",
+            Title = "HEIGHT (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3272 { get; } = new()
+        {
+            Ai = "3272",
+            Description = "Depth, thickness, height, or third dimension, inches (variable measure trade item)",
+            Title = "HEIGHT (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3273 { get; } = new()
+        {
+            Ai = "3273",
+            Description = "Depth, thickness, height, or third dimension, inches (variable measure trade item)",
+            Title = "HEIGHT (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3274 { get; } = new()
+        {
+            Ai = "3274",
+            Description = "Depth, thickness, height, or third dimension, inches (variable measure trade item)",
+            Title = "HEIGHT (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3275 { get; } = new()
+        {
+            Ai = "3275",
+            Description = "Depth, thickness, height, or third dimension, inches (variable measure trade item)",
+            Title = "HEIGHT (in)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3280 { get; } = new()
+        {
+            Ai = "3280",
+            Description = "Depth, thickness, height, or third dimension, feet (variable measure trade item)",
+            Title = "HEIGHT (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3281 { get; } = new()
+        {
+            Ai = "3281",
+            Description = "Depth, thickness, height, or third dimension, feet (variable measure trade item)",
+            Title = "HEIGHT (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3282 { get; } = new()
+        {
+            Ai = "3282",
+            Description = "Depth, thickness, height, or third dimension, feet (variable measure trade item)",
+            Title = "HEIGHT (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3283 { get; } = new()
+        {
+            Ai = "3283",
+            Description = "Depth, thickness, height, or third dimension, feet (variable measure trade item)",
+            Title = "HEIGHT (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3284 { get; } = new()
+        {
+            Ai = "3284",
+            Description = "Depth, thickness, height, or third dimension, feet (variable measure trade item)",
+            Title = "HEIGHT (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3285 { get; } = new()
+        {
+            Ai = "3285",
+            Description = "Depth, thickness, height, or third dimension, feet (variable measure trade item)",
+            Title = "HEIGHT (ft)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3290 { get; } = new()
+        {
+            Ai = "3290",
+            Description = "Depth, thickness, height, or third dimension, yards (variable measure trade item)",
+            Title = "HEIGHT (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3291 { get; } = new()
+        {
+            Ai = "3291",
+            Description = "Depth, thickness, height, or third dimension, yards (variable measure trade item)",
+            Title = "HEIGHT (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3292 { get; } = new()
+        {
+            Ai = "3292",
+            Description = "Depth, thickness, height, or third dimension, yards (variable measure trade item)",
+            Title = "HEIGHT (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            DataAttribute = true
+        };
+        internal static GS1AIData Ai_3293 { get; } = new()
+        {
+            Ai = "3293",
+            Description = "Depth, thickness, height, or third dimension, yards (variable measure trade item)",
+            Title = "HEIGHT (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3294 { get; } = new()
+        {
+            Ai = "3294",
+            Description = "Depth, thickness, height, or third dimension, yards (variable measure trade item)",
+            Title = "HEIGHT (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3295 { get; } = new()
+        {
+            Ai = "3295",
+            Description = "Depth, thickness, height, or third dimension, yards (variable measure trade item)",
+            Title = "HEIGHT (yd)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(01, 02)",
+            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3300 { get; } = new()
+        {
+            Ai = "3300",
+            Description = "Logistic weight, kilograms",
+            Title = "GROSS WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3301 { get; } = new()
+        {
+            Ai = "3301",
+            Description = "Logistic weight, kilograms",
+            Title = "GROSS WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3302 { get; } = new()
+        {
+            Ai = "3302",
+            Description = "Logistic weight, kilograms",
+            Title = "GROSS WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3303 { get; } = new()
+        {
+            Ai = "3303",
+            Description = "Logistic weight, kilograms",
+            Title = "GROSS WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3304 { get; } = new()
+        {
+            Ai = "3304",
+            Description = "Logistic weight, kilograms",
+            Title = "GROSS WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3305 { get; } = new()
+        {
+            Ai = "3305",
+            Description = "Logistic weight, kilograms",
+            Title = "GROSS WEIGHT (kg)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3310 { get; } = new()
+        {
+            Ai = "3310",
+            Description = "Length or first dimension, metres",
+            Title = "LENGTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3311 { get; } = new()
+        {
+            Ai = "3311",
+            Description = "Length or first dimension, metres",
+            Title = "LENGTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3312 { get; } = new()
+        {
+            Ai = "3312",
+            Description = "Length or first dimension, metres",
+            Title = "LENGTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3313 { get; } = new()
+        {
+            Ai = "3313",
+            Description = "Length or first dimension, metres",
+            Title = "LENGTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3314 { get; } = new()
+        {
+            Ai = "3314",
+            Description = "Length or first dimension, metres",
+            Title = "LENGTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3315 { get; } = new()
+        {
+            Ai = "3315",
+            Description = "Length or first dimension, metres",
+            Title = "LENGTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3320 { get; } = new()
+        {
+            Ai = "3320",
+            Description = "Width, diameter, or second dimension, metres",
+            Title = "WIDTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3321 { get; } = new()
+        {
+            Ai = "3321",
+            Description = "Width, diameter, or second dimension, metres",
+            Title = "WIDTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3322 { get; } = new()
+        {
+            Ai = "3322",
+            Description = "Width, diameter, or second dimension, metres",
+            Title = "WIDTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3323 { get; } = new()
+        {
+            Ai = "3323",
+            Description = "Width, diameter, or second dimension, metres",
+            Title = "WIDTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3324 { get; } = new()
+        {
+            Ai = "3324",
+            Description = "Width, diameter, or second dimension, metres",
+            Title = "WIDTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3325 { get; } = new()
+        {
+            Ai = "3325",
+            Description = "Width, diameter, or second dimension, metres",
+            Title = "WIDTH (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3330 { get; } = new()
+        {
+            Ai = "3330",
+            Description = "Depth, thickness, height, or third dimension, metres",
+            Title = "HEIGHT (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3331 { get; } = new()
+        {
+            Ai = "3331",
+            Description = "Depth, thickness, height, or third dimension, metres",
+            Title = "HEIGHT (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3332 { get; } = new()
+        {
+            Ai = "3332",
+            Description = "Depth, thickness, height, or third dimension, metres",
+            Title = "HEIGHT (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3333 { get; } = new()
+        {
+            Ai = "3333",
+            Description = "Depth, thickness, height, or third dimension, metres",
+            Title = "HEIGHT (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3334 { get; } = new()
+        {
+            Ai = "3334",
+            Description = "Depth, thickness, height, or third dimension, metres",
+            Title = "HEIGHT (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3335 { get; } = new()
+        {
+            Ai = "3335",
+            Description = "Depth, thickness, height, or third dimension, metres",
+            Title = "HEIGHT (m), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3340 { get; } = new()
+        {
+            Ai = "3340",
+            Description = "Area, square metres",
+            Title = "AREA (m2), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3341 { get; } = new()
+        {
+            Ai = "3341",
+            Description = "Area, square metres",
+            Title = "AREA (m2), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3342 { get; } = new()
+        {
+            Ai = "3342",
+            Description = "Area, square metres",
+            Title = "AREA (m2), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3343 { get; } = new()
+        {
+            Ai = "3343",
+            Description = "Area, square metres",
+            Title = "AREA (m2), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3344 { get; } = new()
+        {
+            Ai = "3344",
+            Description = "Area, square metres",
+            Title = "AREA (m2), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3345 { get; } = new()
+        {
+            Ai = "3345",
+            Description = "Area, square metres",
+            Title = "AREA (m2), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3350 { get; } = new()
+        {
+            Ai = "3350",
+            Description = "Logistic volume, litres",
+            Title = "VOLUME (l), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3351 { get; } = new()
+        {
+            Ai = "3351",
+            Description = "Logistic volume, litres",
+            Title = "VOLUME (l), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3352 { get; } = new()
+        {
+            Ai = "3352",
+            Description = "Logistic volume, litres",
+            Title = "VOLUME (l), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3353 { get; } = new()
+        {
+            Ai = "3353",
+            Description = "Logistic volume, litres",
+            Title = "VOLUME (l), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3354 { get; } = new()
+        {
+            Ai = "3354",
+            Description = "Logistic volume, litres",
+            Title = "VOLUME (l), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3355 { get; } = new()
+        {
+            Ai = "3355",
+            Description = "Logistic volume, litres",
+            Title = "VOLUME (l), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3360 { get; } = new()
+        {
+            Ai = "3360",
+            Description = "Logistic volume, cubic metres",
+            Title = "VOLUME (m3), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3361 { get; } = new()
+        {
+            Ai = "3361",
+            Description = "Logistic volume, cubic metres",
+            Title = "VOLUME (m3), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3362 { get; } = new()
+        {
+            Ai = "3362",
+            Description = "Logistic volume, cubic metres",
+            Title = "VOLUME (m3), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3363 { get; } = new()
+        {
+            Ai = "3363",
+            Description = "Logistic volume, cubic metres",
+            Title = "VOLUME (m3), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3364 { get; } = new()
+        {
+            Ai = "3364",
+            Description = "Logistic volume, cubic metres",
+            Title = "VOLUME (m3), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3365 { get; } = new()
+        {
+            Ai = "3365",
+            Description = "Logistic volume, cubic metres",
+            Title = "VOLUME (m3), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3370 { get; } = new()
+        {
+            Ai = "3370",
+            Description = "Kilograms per square metre",
+            Title = "KG PER m²",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "01",
+            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3371 { get; } = new()
+        {
+            Ai = "3371",
+            Description = "Kilograms per square metre",
+            Title = "KG PER m²",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "01",
+            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3372 { get; } = new()
+        {
+            Ai = "3372",
+            Description = "Kilograms per square metre",
+            Title = "KG PER m²",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "01",
+            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3373 { get; } = new()
+        {
+            Ai = "3373",
+            Description = "Kilograms per square metre",
+            Title = "KG PER m²",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "01",
+            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3374 { get; } = new()
+        {
+            Ai = "3374",
+            Description = "Kilograms per square metre",
+            Title = "KG PER m²",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "01",
+            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3375 { get; } = new()
+        {
+            Ai = "3375",
+            Description = "Kilograms per square metre",
+            Title = "KG PER m²",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "01",
+            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3400 { get; } = new()
+        {
+            Ai = "3400",
+            Description = "Logistic weight, pounds",
+            Title = "GROSS WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3401 { get; } = new()
+        {
+            Ai = "3401",
+            Description = "Logistic weight, pounds",
+            Title = "GROSS WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3402 { get; } = new()
+        {
+            Ai = "3402",
+            Description = "Logistic weight, pounds",
+            Title = "GROSS WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3403 { get; } = new()
+        {
+            Ai = "3403",
+            Description = "Logistic weight, pounds",
+            Title = "GROSS WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3404 { get; } = new()
+        {
+            Ai = "3404",
+            Description = "Logistic weight, pounds",
+            Title = "GROSS WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3405 { get; } = new()
+        {
+            Ai = "3405",
+            Description = "Logistic weight, pounds",
+            Title = "GROSS WEIGHT (lb)",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3410 { get; } = new()
+        {
+            Ai = "3410",
+            Description = "Length or first dimension, inches",
+            Title = "LENGTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3411 { get; } = new()
+        {
+            Ai = "3411",
+            Description = "Length or first dimension, inches",
+            Title = "LENGTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3412 { get; } = new()
+        {
+            Ai = "3412",
+            Description = "Length or first dimension, inches",
+            Title = "LENGTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3413 { get; } = new()
+        {
+            Ai = "3413",
+            Description = "Length or first dimension, inches",
+            Title = "LENGTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3414 { get; } = new()
+        {
+            Ai = "3414",
+            Description = "Length or first dimension, inches",
+            Title = "LENGTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3415 { get; } = new()
+        {
+            Ai = "3415",
+            Description = "Length or first dimension, inches",
+            Title = "LENGTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3420 { get; } = new()
+        {
+            Ai = "3420",
+            Description = "Length or first dimension, feet",
+            Title = "LENGTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3421 { get; } = new()
+        {
+            Ai = "3421",
+            Description = "Length or first dimension, feet",
+            Title = "LENGTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3422 { get; } = new()
+        {
+            Ai = "3422",
+            Description = "Length or first dimension, feet",
+            Title = "LENGTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3423 { get; } = new()
+        {
+            Ai = "3423",
+            Description = "Length or first dimension, feet",
+            Title = "LENGTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3424 { get; } = new()
+        {
+            Ai = "3424",
+            Description = "Length or first dimension, feet",
+            Title = "LENGTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3425 { get; } = new()
+        {
+            Ai = "3425",
+            Description = "Length or first dimension, feet",
+            Title = "LENGTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3430 { get; } = new()
+        {
+            Ai = "3430",
+            Description = "Length or first dimension, yards",
+            Title = "LENGTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3431 { get; } = new()
+        {
+            Ai = "3431",
+            Description = "Length or first dimension, yards",
+            Title = "LENGTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3432 { get; } = new()
+        {
+            Ai = "3432",
+            Description = "Length or first dimension, yards",
+            Title = "LENGTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3433 { get; } = new()
+        {
+            Ai = "3433",
+            Description = "Length or first dimension, yards",
+            Title = "LENGTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3434 { get; } = new()
+        {
+            Ai = "3434",
+            Description = "Length or first dimension, yards",
+            Title = "LENGTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3435 { get; } = new()
+        {
+            Ai = "3435",
+            Description = "Length or first dimension, yards",
+            Title = "LENGTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3440 { get; } = new()
+        {
+            Ai = "3440",
+            Description = "Width, diameter, or second dimension, inches",
+            Title = "WIDTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3441 { get; } = new()
+        {
+            Ai = "3441",
+            Description = "Width, diameter, or second dimension, inches",
+            Title = "WIDTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3442 { get; } = new()
+        {
+            Ai = "3442",
+            Description = "Width, diameter, or second dimension, inches",
+            Title = "WIDTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3443 { get; } = new()
+        {
+            Ai = "3443",
+            Description = "Width, diameter, or second dimension, inches",
+            Title = "WIDTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3444 { get; } = new()
+        {
+            Ai = "3444",
+            Description = "Width, diameter, or second dimension, inches",
+            Title = "WIDTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3445 { get; } = new()
+        {
+            Ai = "3445",
+            Description = "Width, diameter, or second dimension, inches",
+            Title = "WIDTH (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3450 { get; } = new()
+        {
+            Ai = "3450",
+            Description = "Width, diameter, or second dimension, feet",
+            Title = "WIDTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3451 { get; } = new()
+        {
+            Ai = "3451",
+            Description = "Width, diameter, or second dimension, feet",
+            Title = "WIDTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3452 { get; } = new()
+        {
+            Ai = "3452",
+            Description = "Width, diameter, or second dimension, feet",
+            Title = "WIDTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3453 { get; } = new()
+        {
+            Ai = "3453",
+            Description = "Width, diameter, or second dimension, feet",
+            Title = "WIDTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3454 { get; } = new()
+        {
+            Ai = "3454",
+            Description = "Width, diameter, or second dimension, feet",
+            Title = "WIDTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3455 { get; } = new()
+        {
+            Ai = "3455",
+            Description = "Width, diameter, or second dimension, feet",
+            Title = "WIDTH (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3460 { get; } = new()
+        {
+            Ai = "3460",
+            Description = "Width, diameter, or second dimension, yard",
+            Title = "WIDTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3461 { get; } = new()
+        {
+            Ai = "3461",
+            Description = "Width, diameter, or second dimension, yard",
+            Title = "WIDTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3462 { get; } = new()
+        {
+            Ai = "3462",
+            Description = "Width, diameter, or second dimension, yard",
+            Title = "WIDTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3463 { get; } = new()
+        {
+            Ai = "3463",
+            Description = "Width, diameter, or second dimension, yard",
+            Title = "WIDTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3464 { get; } = new()
+        {
+            Ai = "3464",
+            Description = "Width, diameter, or second dimension, yard",
+            Title = "WIDTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3465 { get; } = new()
+        {
+            Ai = "3465",
+            Description = "Width, diameter, or second dimension, yard",
+            Title = "WIDTH (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3470 { get; } = new()
+        {
+            Ai = "3470",
+            Description = "Depth, thickness, height, or third dimension, inches",
+            Title = "HEIGHT (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3471 { get; } = new()
+        {
+            Ai = "3471",
+            Description = "Depth, thickness, height, or third dimension, inches",
+            Title = "HEIGHT (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3472 { get; } = new()
+        {
+            Ai = "3472",
+            Description = "Depth, thickness, height, or third dimension, inches",
+            Title = "HEIGHT (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3473 { get; } = new()
+        {
+            Ai = "3473",
+            Description = "Depth, thickness, height, or third dimension, inches",
+            Title = "HEIGHT (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3474 { get; } = new()
+        {
+            Ai = "3474",
+            Description = "Depth, thickness, height, or third dimension, inches",
+            Title = "HEIGHT (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3475 { get; } = new()
+        {
+            Ai = "3475",
+            Description = "Depth, thickness, height, or third dimension, inches",
+            Title = "HEIGHT (in), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3480 { get; } = new()
+        {
+            Ai = "3480",
+            Description = "Depth, thickness, height, or third dimension, feet",
+            Title = "HEIGHT (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3481 { get; } = new()
+        {
+            Ai = "3481",
+            Description = "Depth, thickness, height, or third dimension, feet",
+            Title = "HEIGHT (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3482 { get; } = new()
+        {
+            Ai = "3482",
+            Description = "Depth, thickness, height, or third dimension, feet",
+            Title = "HEIGHT (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3483 { get; } = new()
+        {
+            Ai = "3483",
+            Description = "Depth, thickness, height, or third dimension, feet",
+            Title = "HEIGHT (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3484 { get; } = new()
+        {
+            Ai = "3484",
+            Description = "Depth, thickness, height, or third dimension, feet",
+            Title = "HEIGHT (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3485 { get; } = new()
+        {
+            Ai = "3485",
+            Description = "Depth, thickness, height, or third dimension, feet",
+            Title = "HEIGHT (ft), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3490 { get; } = new()
+        {
+            Ai = "3490",
+            Description = "Depth, thickness, height, or third dimension, yards",
+            Title = "HEIGHT (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3491 { get; } = new()
+        {
+            Ai = "3491",
+            Description = "Depth, thickness, height, or third dimension, yards",
+            Title = "HEIGHT (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3492 { get; } = new()
+        {
+            Ai = "3492",
+            Description = "Depth, thickness, height, or third dimension, yards",
+            Title = "HEIGHT (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3493 { get; } = new()
+        {
+            Ai = "3493",
+            Description = "Depth, thickness, height, or third dimension, yards",
+            Title = "HEIGHT (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3494 { get; } = new()
+        {
+            Ai = "3494",
+            Description = "Depth, thickness, height, or third dimension, yards",
+            Title = "HEIGHT (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3495 { get; } = new()
+        {
+            Ai = "3495",
+            Description = "Depth, thickness, height, or third dimension, yards",
+            Title = "HEIGHT (yd), log",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Mandatory = "oneOf(00, 01)",
+            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            DataAttribute = true
+        };
 
 
 
