@@ -206,6 +206,7 @@ namespace BarcodeGenerator
             //ClassEveburyGs1DigitalLink.GenerateGS1DigitalLink();
             Debug.WriteLine($"Ai_00.Title = {GS1AIData.Ai_00.Title}");
             Debug.WriteLine($"Ai_01.Title = {GS1AIData.Ai_01.Title}");
+            Debug.WriteLine($"Ai_00.listInvalidAppId = {GS1AIData.Ai_01.ListInvalidAppId[2]}");
         }
 
         /// <summary>
