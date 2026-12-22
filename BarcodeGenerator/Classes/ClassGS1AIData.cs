@@ -4594,11 +4594,1610 @@
             DataAttribute = true
         };
 
+        internal static GS1AIData Ai_3901 { get; } = new()
+        {
+            Ai = "3901",
+            Description = "Amount payable or coupon value - Single monetary area",
+            Title = "AMOUNT",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(255, (8020 AND 415))",
+            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            DataAttribute = true
+        };
 
+        internal static GS1AIData Ai_3902 { get; } = new()
+        {
+            Ai = "3902",
+            Description = "Amount payable or coupon value - Single monetary area",
+            Title = "AMOUNT",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(255, (8020 AND 415))",
+            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            DataAttribute = true
+        };
 
+        internal static GS1AIData Ai_3903 { get; } = new()
+        {
+            Ai = "3903",
+            Description = "Amount payable or coupon value - Single monetary area",
+            Title = "AMOUNT",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(255, (8020 AND 415))",
+            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            DataAttribute = true
+        };
 
+        internal static GS1AIData Ai_3904 { get; } = new()
+        {
+            Ai = "3904",
+            Description = "Amount payable or coupon value - Single monetary area",
+            Title = "AMOUNT",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(255, (8020 AND 415))",
+            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            DataAttribute = true
+        };
 
+        internal static GS1AIData Ai_3905 { get; } = new()
+        {
+            Ai = "3905",
+            Description = "Amount payable or coupon value - Single monetary area",
+            Title = "AMOUNT",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(255, (8020 AND 415))",
+            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            DataAttribute = true
+        };
 
+        internal static GS1AIData Ai_3906 { get; } = new()
+        {
+            Ai = "3906",
+            Description = "Amount payable or coupon value - Single monetary area",
+            Title = "AMOUNT",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(255, (8020 AND 415))",
+            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3907 { get; } = new()
+        {
+            Ai = "3907",
+            Description = "Amount payable or coupon value - Single monetary area",
+            Title = "AMOUNT",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(255, (8020 AND 415))",
+            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3908 { get; } = new()
+        {
+            Ai = "3908",
+            Description = "Amount payable or coupon value - Single monetary area",
+            Title = "AMOUNT",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(255, (8020 AND 415))",
+            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3909 { get; } = new()
+        {
+            Ai = "3909",
+            Description = "Amount payable or coupon value - Single monetary area",
+            Title = "AMOUNT",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(255, (8020 AND 415))",
+            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3910 { get; } = new()
+        {
+            Ai = "3910",
+            Description = "Amount payable and ISO currency code",
+            Title = "AMOUNT",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "8020 AND 415",
+            Invalid = "(3911-3919)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3911 { get; } = new()
+        {
+            Ai = "3911",
+            Description = "Amount payable and ISO currency code",
+            Title = "AMOUNT",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "8020 AND 415",
+            Invalid = "(3911-3919)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3912 { get; } = new()
+        {
+            Ai = "3912",
+            Description = "Amount payable and ISO currency code",
+            Title = "AMOUNT",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "8020 AND 415",
+            Invalid = "(3911-3919)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3913 { get; } = new()
+        {
+            Ai = "3913",
+            Description = "Amount payable and ISO currency code",
+            Title = "AMOUNT",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "8020 AND 415",
+            Invalid = "(3911-3919)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3914 { get; } = new()
+        {
+            Ai = "3914",
+            Description = "Amount payable and ISO currency code",
+            Title = "AMOUNT",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "8020 AND 415",
+            Invalid = "(3911-3919)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3915 { get; } = new()
+        {
+            Ai = "3915",
+            Description = "Amount payable and ISO currency code",
+            Title = "AMOUNT",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "8020 AND 415",
+            Invalid = "(3911-3919)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3916 { get; } = new()
+        {
+            Ai = "3916",
+            Description = "Amount payable and ISO currency code",
+            Title = "AMOUNT",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "8020 AND 415",
+            Invalid = "(3911-3919)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3917 { get; } = new()
+        {
+            Ai = "3917",
+            Description = "Amount payable and ISO currency code",
+            Title = "AMOUNT",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "8020 AND 415",
+            Invalid = "(3911-3919)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3918 { get; } = new()
+        {
+            Ai = "3918",
+            Description = "Amount payable and ISO currency code",
+            Title = "AMOUNT",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "8020 AND 415",
+            Invalid = "(3911-3919)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3919 { get; } = new()
+        {
+            Ai = "3919",
+            Description = "Amount payable and ISO currency code",
+            Title = "AMOUNT",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "8020 AND 415",
+            Invalid = "(3911-3919)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3920 { get; } = new()
+        {
+            Ai = "3920",
+            Description = "Amount payable for a variable measure trade item – Single monetary area",
+            Title = "PRICE",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3921-3929) OR (3930-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3921 { get; } = new()
+        {
+            Ai = "3921",
+            Description = "Amount payable for a variable measure trade item – Single monetary area",
+            Title = "PRICE",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3921-3929) OR (3930-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3922 { get; } = new()
+        {
+            Ai = "3922",
+            Description = "Amount payable for a variable measure trade item – Single monetary area",
+            Title = "PRICE",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3921-3929) OR (3930-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3923 { get; } = new()
+        {
+            Ai = "3923",
+            Description = "Amount payable for a variable measure trade item – Single monetary area",
+            Title = "PRICE",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3921-3929) OR (3930-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3924 { get; } = new()
+        {
+            Ai = "3924",
+            Description = "Amount payable for a variable measure trade item – Single monetary area",
+            Title = "PRICE",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3921-3929) OR (3930-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3925 { get; } = new()
+        {
+            Ai = "3925",
+            Description = "Amount payable for a variable measure trade item – Single monetary area",
+            Title = "PRICE",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3921-3929) OR (3930-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3926 { get; } = new()
+        {
+            Ai = "3926",
+            Description = "Amount payable for a variable measure trade item – Single monetary area",
+            Title = "PRICE",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3921-3929) OR (3930-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3927 { get; } = new()
+        {
+            Ai = "3927",
+            Description = "Amount payable for a variable measure trade item – Single monetary area",
+            Title = "PRICE",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3921-3929) OR (3930-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3928 { get; } = new()
+        {
+            Ai = "3928",
+            Description = "Amount payable for a variable measure trade item – Single monetary area",
+            Title = "PRICE",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3921-3929) OR (3930-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3929 { get; } = new()
+        {
+            Ai = "3929",
+            Description = "Amount payable for a variable measure trade item – Single monetary area",
+            Title = "PRICE",
+            Format = "N..15",
+            Regex = @"(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3921-3929) OR (3930-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3930 { get; } = new()
+        {
+            Ai = "3930",
+            Description = "Amount payable for a variable measure trade item and ISO currency code",
+            Title = "PRICE",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3931-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_39310 { get; } = new()
+        {
+            Ai = "3931",
+            Description = "Amount payable for a variable measure trade item and ISO currency code",
+            Title = "PRICE",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3931-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3932 { get; } = new()
+        {
+            Ai = "3932",
+            Description = "Amount payable for a variable measure trade item and ISO currency code",
+            Title = "PRICE",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3931-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3933 { get; } = new()
+        {
+            Ai = "3933",
+            Description = "Amount payable for a variable measure trade item and ISO currency code",
+            Title = "PRICE",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3931-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3934 { get; } = new()
+        {
+            Ai = "3934",
+            Description = "Amount payable for a variable measure trade item and ISO currency code",
+            Title = "PRICE",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3931-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3935 { get; } = new()
+        {
+            Ai = "3935",
+            Description = "Amount payable for a variable measure trade item and ISO currency code",
+            Title = "PRICE",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3931-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3936 { get; } = new()
+        {
+            Ai = "3936",
+            Description = "Amount payable for a variable measure trade item and ISO currency code",
+            Title = "PRICE",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3931-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3937 { get; } = new()
+        {
+            Ai = "3937",
+            Description = "Amount payable for a variable measure trade item and ISO currency code",
+            Title = "PRICE",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3931-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3938 { get; } = new()
+        {
+            Ai = "3938",
+            Description = "Amount payable for a variable measure trade item and ISO currency code",
+            Title = "PRICE",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3931-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3939 { get; } = new()
+        {
+            Ai = "3939",
+            Description = "Amount payable for a variable measure trade item and ISO currency code",
+            Title = "PRICE",
+            Format = "N3+N..15",
+            Regex = @"(\d{3})(\d{1,15})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3931-3939)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3940 { get; } = new()
+        {
+            Ai = "3940",
+            Description = "Percentage discount of a coupon",
+            Title = "PRCNT OFF",
+            Format = "N4",
+            Regex = @"(\d{4})",
+            Fnc1Required = true,
+            Mandatory = "255",
+            Invalid = "(3941-3943) OR 8111",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3941 { get; } = new()
+        {
+            Ai = "3941",
+            Description = "Percentage discount of a coupon",
+            Title = "PRCNT OFF",
+            Format = "N4",
+            Regex = @"(\d{4})",
+            Fnc1Required = true,
+            Mandatory = "255",
+            Invalid = "(3941-3943) OR 8111",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3942 { get; } = new()
+        {
+            Ai = "3942",
+            Description = "Percentage discount of a coupon",
+            Title = "PRCNT OFF",
+            Format = "N4",
+            Regex = @"(\d{4})",
+            Fnc1Required = true,
+            Mandatory = "255",
+            Invalid = "(3941-3943) OR 8111",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3943 { get; } = new()
+        {
+            Ai = "3943",
+            Description = "Percentage discount of a coupon",
+            Title = "PRCNT OFF",
+            Format = "N4",
+            Regex = @"(\d{4})",
+            Fnc1Required = true,
+            Mandatory = "255",
+            Invalid = "(3941-3943) OR 8111",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3950 { get; } = new()
+        {
+            Ai = "3950",
+            Description = "Amount Payable per unit of measure single monetary area (variable measure trade item)",
+            Title = "PRICE/UoM",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3951 { get; } = new()
+        {
+            Ai = "3951",
+            Description = "Amount Payable per unit of measure single monetary area (variable measure trade item)",
+            Title = "PRICE/UoM",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3952 { get; } = new()
+        {
+            Ai = "3952",
+            Description = "Amount Payable per unit of measure single monetary area (variable measure trade item)",
+            Title = "PRICE/UoM",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3953 { get; } = new()
+        {
+            Ai = "3953",
+            Description = "Amount Payable per unit of measure single monetary area (variable measure trade item)",
+            Title = "PRICE/UoM",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3954 { get; } = new()
+        {
+            Ai = "3954",
+            Description = "Amount Payable per unit of measure single monetary area (variable measure trade item)",
+            Title = "PRICE/UoM",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_3955 { get; } = new()
+        {
+            Ai = "3955",
+            Description = "Amount Payable per unit of measure single monetary area (variable measure trade item)",
+            Title = "PRICE/UoM",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4300 { get; } = new()
+        {
+            Ai = "4300",
+            Description = "Ship-to / Deliver-to Company name",
+            Title = "SHIP TO COMP",
+            Format = "X..35",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4301 { get; } = new()
+        {
+            Ai = "4301",
+            Description = "Ship-to / Deliver-to contact name",
+            Title = "SHIP TO NAME",
+            Format = "X..35",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4302 { get; } = new()
+        {
+            Ai = "4302",
+            Description = "Ship-to / Deliver-to address line 1",
+            Title = "SHIP TO ADD1",
+            Format = "X..70",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4303 { get; } = new()
+        {
+            Ai = "4303",
+            Description = "Ship-to / Deliver-to address line 2",
+            Title = "SHIP TO ADD2",
+            Format = "X..70",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
+            Fnc1Required = true,
+            Mandatory = "4302 AND 00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4304 { get; } = new()
+        {
+            Ai = "4304",
+            Description = "Ship-to / Deliver-to suburb",
+            Title = "SHIP TO SUB",
+            Format = "X..70",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4305 { get; } = new()
+        {
+            Ai = "4305",
+            Description = "Ship-to / Deliver-to locality",
+            Title = "SHIP TO LOC",
+            Format = "X..70",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4306 { get; } = new()
+        {
+            Ai = "4306",
+            Description = "Ship-to / Deliver-to region",
+            Title = "SHIP TO REG",
+            Format = "X..70",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4307 { get; } = new()
+        {
+            Ai = "4307",
+            Description = "Ship-to / Deliver-to country code",
+            Title = "SHIP TO COUNTRY",
+            Format = "X2",
+            Regex = @"([A-Z0-9]{2})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4308 { get; } = new()
+        {
+            Ai = "4308",
+            Description = "Ship-to / Deliver-to telephone number",
+            Title = "SHIP TO PHONE",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4309 { get; } = new()
+        {
+            Ai = "4309",
+            Description = "Ship-to / Deliver-to GEO location",
+            Title = "SHIP TO GEO",
+            Format = "N20",
+            Regex = @"(\d{20})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4310 { get; } = new()
+        {
+            Ai = "4310",
+            Description = "Return-to company name",
+            Title = "RTN TO COMP",
+            Format = "X..35",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4311 { get; } = new()
+        {
+            Ai = "4311",
+            Description = "Return-to contact",
+            Title = "RTN TO NAME",
+            Format = "X..35",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4312 { get; } = new()
+        {
+            Ai = "4312",
+            Description = "Return-to address line 1",
+            Title = "RTN TO ADD1",
+            Format = "X..70",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4313 { get; } = new()
+        {
+            Ai = "4313",
+            Description = "Return-to address line 2",
+            Title = "RTN TO ADD2",
+            Format = "X..70",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
+            Fnc1Required = true,
+            Mandatory = "4312 AND 00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4314 { get; } = new()
+        {
+            Ai = "4314",
+            Description = "Return-to suburb",
+            Title = "RTN TO SUB",
+            Format = "X..70",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4315 { get; } = new()
+        {
+            Ai = "4315",
+            Description = "Return-to locality",
+            Title = "RTN TO LOC",
+            Format = "X..70",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4316 { get; } = new()
+        {
+            Ai = "4316",
+            Description = "Return-to region",
+            Title = "RTN TO REG",
+            Format = "X..70",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4317 { get; } = new()
+        {
+            Ai = "4317",
+            Description = "Return-to country code",
+            Title = "RTN TO COUNTRY",
+            Format = "X2",
+            Regex = @"([A-Z0-9]{2})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4318 { get; } = new()
+        {
+            Ai = "4318",
+            Description = "Return-to postal code",
+            Title = "RTN TO POST",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4319 { get; } = new()
+        {
+            Ai = "4319",
+            Description = "Return-to telephone number",
+            Title = "RTN TO PHONE",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4320 { get; } = new()
+        {
+            Ai = "4320",
+            Description = "Service code description",
+            Title = "SRV DESCRIPTION",
+            Format = "X..35",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4321 { get; } = new()
+        {
+            Ai = "4321",
+            Description = "Dangerous goods flag",
+            Title = "DANGEROUS GOODS",
+            Format = "N1",
+            Regex = @"([01])",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4322 { get; } = new()
+        {
+            Ai = "4322",
+            Description = "Authority to leave",
+            Title = "AUTH LEAVE",
+            Format = "N1",
+            Regex = @"([01])",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4323 { get; } = new()
+        {
+            Ai = "4323",
+            Description = "Signature required flag",
+            Title = "SIG REQUIRED",
+            Format = "N1",
+            Regex = @"([01])",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4324 { get; } = new()
+        {
+            Ai = "4324",
+            Description = "Not before delivery date time (YYMMDDhhmm)",
+            Title = "TEMP INDICATOR",
+            Format = "N10",
+            Regex = @"(\d{10})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4325 { get; } = new()
+        {
+            Ai = "4325",
+            Description = "Not after delivery date time (YYMMDDhhmm)",
+            Title = "NAFT DEL DT",
+            Format = "N10",
+            Regex = @"(\d{10})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4326 { get; } = new()
+        {
+            Ai = "4326",
+            Description = "Release date (YYMMDD)",
+            Title = "REL DATE",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Fnc1Required = true,
+            Mandatory = "00",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4330 { get; } = new()
+        {
+            Ai = "4330",
+            Description = "Maximum temperature in Fahrenheit",
+            Title = "MAX TEMP F",
+            Format = "N6+[-]",
+            Regex = @"(\d{6}[-]?)",
+            Fnc1Required = true,
+            Mandatory = "00",
+            Invalid = "4331",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4331 { get; } = new()
+        {
+            Ai = "4331",
+            Description = "Maximum temperature in Celsius",
+            Title = "MAX TEMP C",
+            Format = "N6+[-]",
+            Regex = @"(\d{6}[-]?)",
+            Fnc1Required = true,
+            Mandatory = "00",
+            Invalid = "4330",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4332 { get; } = new()
+        {
+            Ai = "4332",
+            Description = "Minimum temperature in Fahrenheit",
+            Title = "MIN TEMP F",
+            Format = "N6+[-]",
+            Regex = @"(\d{6}[-]?)",
+            Fnc1Required = true,
+            Mandatory = "00",
+            Invalid = "4333",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_4333 { get; } = new()
+        {
+            Ai = "4333",
+            Description = "Minimum temperature in Celsius",
+            Title = "MIN TEMP C",
+            Format = "N6+[-]",
+            Regex = @"(\d{6}[-]?)",
+            Fnc1Required = true,
+            Mandatory = "00",
+            Invalid = "4332",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7001 { get; } = new()
+        {
+            Ai = "7001",
+            Description = "NATO Stock Number",
+            Title = "NSN",
+            Format = "N13",
+            Regex = @"(\d{13})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02, 8006, 8026)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7002 { get; } = new()
+        {
+            Ai = "7002",
+            Description = "UNECE meat carcasses and cuts classification",
+            Title = "MEAT CUT",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7003 { get; } = new()
+        {
+            Ai = "7003",
+            Description = "Expiration date and time (YYMMDDhhmm)",
+            Title = "EXPIRY TIME",
+            Format = "N10",
+            Regex = @"(\d{10})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7004 { get; } = new()
+        {
+            Ai = "7004",
+            Description = "Active potency",
+            Title = "ACTIVE POTENCY",
+            Format = "N..4",
+            Regex = @"(\d{0,4})",
+            Fnc1Required = true,
+            Mandatory = "01 AND 10",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7005 { get; } = new()
+        {
+            Ai = "7005",
+            Description = "Catch area",
+            Title = "CATCH AREA",
+            Format = "X..12",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,12})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7006 { get; } = new()
+        {
+            Ai = "7006",
+            Description = "First freeze date (YYMMDD)",
+            Title = "FIRST FREEZE DATE",
+            Format = "N6",
+            Regex = @"(\d{6})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7007 { get; } = new()
+        {
+            Ai = "7007",
+            Description = "Harvest date (YYMMDD[YYMMDD])",
+            Title = "CATCH DATE",
+            Format = "N6[+N6]",
+            Regex = @"(\d{6})(\d{6})?",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7008 { get; } = new()
+        {
+            Ai = "7008",
+            Description = "Species for fishery purposes",
+            Title = "AQUATIC SPECIES",
+            Format = "X..3",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,3})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7009 { get; } = new()
+        {
+            Ai = "7009",
+            Description = "Fishing gear type",
+            Title = "FISHING GEAR TYPE",
+            Format = "X..10",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,10})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7010 { get; } = new()
+        {
+            Ai = "7010",
+            Description = "Production method",
+            Title = "PROD METHOD",
+            Format = "X..2",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,2})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7011 { get; } = new()
+        {
+            Ai = "7011",
+            Description = "Test by date (YYMMDD[hhmm])",
+            Title = "TEST BY DATE",
+            Format = "N6[+N4]",
+            Regex = @"(\d{6})(\d{4})?",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7020 { get; } = new()
+        {
+            Ai = "7020",
+            Description = "Refurbishment lot ID",
+            Title = "REFURB LOT",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "oneOf((416 AND 01), (416 AND 8006))",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7021 { get; } = new()
+        {
+            Ai = "7021",
+            Description = "Functional status",
+            Title = "\tFUNC STAT",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8006)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7022 { get; } = new()
+        {
+            Ai = "7022",
+            Description = "Revision status",
+            Title = "REV STAT",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "oneOf((7021 AND 01), (7021 AND 8006))",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7023 { get; } = new()
+        {
+            Ai = "7023",
+            Description = "Global Individual Asset Identifier of an assembly",
+            Title = "GIAI - ASSEMBLY",
+            Format = "X..30",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7030 { get; } = new()
+        {
+            Ai = "7030",
+            Description = "Number of processor with three-digit ISO country code",
+            Title = "PROCESSOR # 0",
+            Format = "N3+X..27",
+            Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7031 { get; } = new()
+        {
+            Ai = "7031",
+            Description = "Number of processor with three-digit ISO country code",
+            Title = "PROCESSOR # 1",
+            Format = "N3+X..27",
+            Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7032 { get; } = new()
+        {
+            Ai = "7032",
+            Description = "Number of processor with three-digit ISO country code",
+            Title = "PROCESSOR # 2",
+            Format = "N3+X..27",
+            Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7033 { get; } = new()
+        {
+            Ai = "7033",
+            Description = "Number of processor with three-digit ISO country code",
+            Title = "PROCESSOR # 3",
+            Format = "N3+X..27",
+            Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7034 { get; } = new()
+        {
+            Ai = "7034",
+            Description = "Number of processor with three-digit ISO country code",
+            Title = "PROCESSOR # 4",
+            Format = "N3+X..27",
+            Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7035 { get; } = new()
+        {
+            Ai = "7035",
+            Description = "Number of processor with three-digit ISO country code",
+            Title = "PROCESSOR # 5",
+            Format = "N3+X..27",
+            Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7036 { get; } = new()
+        {
+            Ai = "7036",
+            Description = "Number of processor with three-digit ISO country code",
+            Title = "PROCESSOR # 6",
+            Format = "N3+X..27",
+            Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7037 { get; } = new()
+        {
+            Ai = "7037",
+            Description = "Number of processor with three-digit ISO country code",
+            Title = "PROCESSOR # 7",
+            Format = "N3+X..27",
+            Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7038 { get; } = new()
+        {
+            Ai = "7038",
+            Description = "Number of processor with three-digit ISO country code",
+            Title = "PROCESSOR # 8",
+            Format = "N3+X..27",
+            Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7039 { get; } = new()
+        {
+            Ai = "7039",
+            Description = "Number of processor with three-digit ISO country code",
+            Title = "PROCESSOR # 9",
+            Format = "N3+X..27",
+            Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 02)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7040 { get; } = new()
+        {
+            Ai = "7040",
+            Description = "GS1 UIC with Extension 1 and Importer index",
+            Title = "UIC+EXT",
+            Format = "N1+X3",
+            Regex = @"(\d)([!%-?A-Z_a-z\x22])([!%-?A-Z_a-z\x22])([!%-?A-Z_a-z\x22])",
+            Fnc1Required = true,
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7041 { get; } = new()
+        {
+            Ai = "7041",
+            Description = "UN/CEFACT freight unit type",
+            Title = "UFRGT UNIT TYPE",
+            Format = "X..4",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,4})",
+            Fnc1Required = true,
+            Mandatory = "00"
+        };
+
+        internal static GS1AIData Ai_7230 { get; } = new()
+        {
+            Ai = "7230",
+            Description = "Certification reference",
+            Title = "CERT # 0",
+            Format = "X2+X..28",
+            Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8004)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7231 { get; } = new()
+        {
+            Ai = "7231",
+            Description = "Certification reference",
+            Title = "CERT # 1",
+            Format = "X2+X..28",
+            Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8004)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7232 { get; } = new()
+        {
+            Ai = "7232",
+            Description = "Certification reference",
+            Title = "CERT # 2",
+            Format = "X2+X..28",
+            Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8004)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7233 { get; } = new()
+        {
+            Ai = "7233",
+            Description = "Certification reference",
+            Title = "CERT # 3",
+            Format = "X2+X..28",
+            Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8004)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7234 { get; } = new()
+        {
+            Ai = "7234",
+            Description = "Certification reference",
+            Title = "CERT # 4",
+            Format = "X2+X..28",
+            Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8004)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7235 { get; } = new()
+        {
+            Ai = "7235",
+            Description = "Certification reference",
+            Title = "CERT # 5",
+            Format = "X2+X..28",
+            Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8004)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7236 { get; } = new()
+        {
+            Ai = "7236",
+            Description = "Certification reference",
+            Title = "CERT # 6",
+            Format = "X2+X..28",
+            Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8004)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7237 { get; } = new()
+        {
+            Ai = "7237",
+            Description = "Certification reference",
+            Title = "CERT # 7",
+            Format = "X2+X..28",
+            Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8004)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7238 { get; } = new()
+        {
+            Ai = "7238",
+            Description = "Certification reference",
+            Title = "CERT # 8",
+            Format = "X2+X..28",
+            Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8004)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7239 { get; } = new()
+        {
+            Ai = "7239",
+            Description = "Certification reference",
+            Title = "CERT # 9",
+            Format = "X2+X..28",
+            Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8004)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7240 { get; } = new()
+        {
+            Ai = "7240",
+            Description = "Protocol ID",
+            Title = "PROTOCOL",
+            Format = "X..20",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(01, 8006)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7241 { get; } = new()
+        {
+            Ai = "7241",
+            Description = "AIDC media type",
+            Title = "AIDC MEDIA TYPE",
+            Format = "N2",
+            Regex = @"(\d{2})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(8017, 8018)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7242 { get; } = new()
+        {
+            Ai = "7242",
+            Description = "Version Control Number",
+            Title = "VCN",
+            Format = "X..25",
+            Regex = @"([!%-?A-Z_a-z\x22]{1,25})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(8017, 8018)",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7250 { get; } = new()
+        {
+            Ai = "7250",
+            Description = "Date of birth (YYYYMMDD)",
+            Title = "DOB",
+            Format = "N8",
+            Regex = @"(\d{4}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
+            Fnc1Required = true,
+            Mandatory = "8018",
+            Invalid = "7251",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7251 { get; } = new()
+        {
+            Ai = "7251",
+            Description = "Date and time of birth (YYYYMMDDhhmm)",
+            Title = "DOB TIME",
+            Format = "N12",
+            Regex = @"(\d{4}(?:0\d|1[0-2])(?:[0-2]\d|3[01])(?:[01]\d|2[0-3])(?:[0-5]\d))",
+            Fnc1Required = true,
+            Mandatory = "8018",
+            Invalid = "7250",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7252 { get; } = new()
+        {
+            Ai = "7252",
+            Description = "Biological sex",
+            Title = "BIO SEX",
+            Format = "N1",
+            Regex = @"(\d{1})",
+            Fnc1Required = true,
+            Mandatory = "8018",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7253 { get; } = new()
+        {
+            Ai = "7253",
+            Description = "Family name of person",
+            Title = "FAMILY NAME",
+            Format = "X..40",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,40})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(8017, 8018)",
+            Invalid = "7256 OR 7259",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7254 { get; } = new()
+        {
+            Ai = "7254",
+            Description = "Given name of person",
+            Title = "GIVEN NAME",
+            Format = "X..40",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,40})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(8017, 8018)",
+            Invalid = "7256 OR 7259",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7255 { get; } = new()
+        {
+            Ai = "7255",
+            Description = "Name suffix of person",
+            Title = "SUFFIX",
+            Format = "X..10",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,10})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(8017, 8018)",
+            Invalid = "7256 OR 7259",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7256 { get; } = new()
+        {
+            Ai = "7256",
+            Description = "Full name of person",
+            Title = "FULL NAME",
+            Format = "X..90",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,90})",
+            Fnc1Required = true,
+            Mandatory = "oneOf(8017, 8018)",
+            Invalid = "7253 OR 7254 OR 7255 OR 7259",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_7259 { get; } = new()
+        {
+            Ai = "7259",
+            Description = "Baby of family name",
+            Title = "BABY",
+            Format = "X..40",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,40})",
+            Fnc1Required = true,
+            Mandatory = "8018",
+            Invalid = "7253 OR 7254 OR 7255 OR 7256",
+            DataAttribute = true
+        };
+
+        internal static GS1AIData Ai_8001 { get; } = new()
+        {
+            Ai = "8001",
+            Description = "Roll products (width, length, core diameter, direction, splices)",
+            Title = "DIMENSIONS",
+            Format = "N14",
+            Regex = @"(\d{4})(\d{5})(\d{3})(\d{1})(\d{1})",
+            Fnc1Required = true,
+            Mandatory = "01",
+            DataAttribute = true
+        };
 
 
 
