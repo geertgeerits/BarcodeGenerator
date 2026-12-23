@@ -42,11 +42,11 @@
             Format = "N14",
             Regex = @"\d{14}",
             CheckDigit = true,
-            Invalid = "02 OR 03 OR 255 OR 37",
+            Invalid = "02 OR 255 OR 37",
             PrimaryKey = true,
             Qualifiers = "(22 AND 10 AND 21) OR (235)",
             DataAttribute = true,
-            ListInvalidAppId = ["02", "03", "255", "37"]
+            ListInvalidAppId = ["02", "255", "37"]
         };
 
         internal static GS1AIData Ai_02 { get; } = new()
@@ -7239,6 +7239,7 @@
             Title = "GMN",
             Format = "X..25",
             Regex = @"([!%-?A-Z_a-z\x22]{1,25})",
+            CheckDigit = true,
             Fnc1Required = true,
             PrimaryKey = true,
             DataAttribute = true

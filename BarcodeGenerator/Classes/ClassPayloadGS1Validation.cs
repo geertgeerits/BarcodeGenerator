@@ -1,4 +1,5 @@
 ﻿using System.Resources;
+using System.Text.RegularExpressions;
 
 namespace BarcodeGenerator
 {
@@ -107,7 +108,8 @@ namespace BarcodeGenerator
                 // comment out the line below and uncomment 'bIsValid = true;'. This is useful for testing and debugging purposes.
                 // To enable the validation in 'IsValidGS1IdentifierPart2Async', uncomment the line below
                 // and comment out 'bIsValid = true;'.
-                bIsValid &= await IsValidGS1IdentifierPart2Async(editor, kvp.Key, kvp.Value);
+                //bIsValid &= await IsValidGS1IdentifierPart2Async(editor, kvp.Key, kvp.Value);
+                bIsValid &= await LoadGS1AIData(editor, kvp.Key, kvp.Value);
                 //bIsValid = true;
 
                 // If the GS1 identifier is not valid, display an error message and return false to indicate that the validation failed
@@ -1740,7 +1742,7 @@ namespace BarcodeGenerator
         /// <returns></returns>
         private static bool HasInvalidApplicationIdentifier(List<string> listInvalidAppId, string gs1Identifier)
         {
-            if (listInvalidAppId.Count > 0)
+            if (listInvalidAppId != null && listInvalidAppId.Count > 0)
             {
                 string cAppId = string.Empty;
 
@@ -1786,7 +1788,7 @@ namespace BarcodeGenerator
         /// <returns></returns>
         private static bool HasMandatoryApplicationIdentifierAND(List<string> listMandatoryAppIdAND, string gs1Identifier)
         {
-            if (listMandatoryAppIdAND.Count > 0)
+            if (listMandatoryAppIdAND != null && listMandatoryAppIdAND.Count > 0)
             {
                 string cAppId = string.Empty;
 
@@ -1853,7 +1855,7 @@ namespace BarcodeGenerator
         /// <returns></returns>
         private static bool HasMandatoryApplicationIdentifierXOR(List<string> listMandatoryAppIdXOR, string gs1Identifier)
         {
-            if (listMandatoryAppIdXOR.Count == 0)
+            if (listMandatoryAppIdXOR == null || listMandatoryAppIdXOR.Count == 0)
             {
                 return true;
             }
@@ -1927,12 +1929,16 @@ namespace BarcodeGenerator
             return true;
         }
 
-        private static async Task<bool> IsValidGS1IdentifierPart2Async3(Editor editor, string cKey, string cValue)
+        /// <summary>
+        /// Load the GS1 application identifier data for validation based on the provided key and value
+        /// </summary>
+        /// <param name="editor">The editor associated with the identifier data.</param>
+        /// <param name="cKey">The GS1 application identifier.</param>
+        /// <param name="cValue">The value associated with the application identifier.</param>
+        /// <returns>A task that represents the asynchronous operation. The task result is <see langword="true"/> when the
+        /// identifier value is valid; otherwise, <see langword="false"/>.</returns>
+        private static async Task<bool> LoadGS1AIData(Editor editor, string cKey, string cValue)
         {
-            //Debug.WriteLine($"Ai_00.Title = {GS1AIData.Ai_00.Title}");
-            //Debug.WriteLine($"Ai_01.Title = {GS1AIData.Ai_01.Title}");
-            //Debug.WriteLine($"Ai_00.listInvalidAppId = {GS1AIData.Ai_01.ListInvalidAppId[2]}");
-
             GS1AIData aiData = cKey switch
             {
                 "00" => GS1AIData.Ai_00,
@@ -2476,21 +2482,118 @@ namespace BarcodeGenerator
                 _ => GS1AIData.Ai_01
             };
 
-            GetGS1AIData(aiData);
-
-            return true;
+            // Validate the GS1 identifier value for the specified application identifier
+            return await IsValidGS1IdentifierPart2Async4(aiData, editor, cKey, cValue);
         }
 
-        private static void GetGS1AIData(GS1AIData data)
+        /// <summary>
+        /// Determines whether a GS1 identifier value is valid for the specified application identifier
+        /// </summary>
+        /// <param name="data"></param>
+        /// <param name="editor"></param>
+        /// <param name="cKey"></param>
+        /// <param name="cValue"></param>
+        /// <returns></returns>
+        private static async Task<bool> IsValidGS1IdentifierPart2Async4(GS1AIData data, Editor editor, string cKey, string cValue)
         {
             Debug.WriteLine($"Ai_00.Title = {data.Title}");
             //Debug.WriteLine($"Ai_00.Title = {GS1AIData.Ai_00.Title}");
             //Debug.WriteLine($"Ai_01.Title = {GS1AIData.Ai_01.Title}");
             //Debug.WriteLine($"Ai_00.listInvalidAppId = {GS1AIData.Ai_01.ListInvalidAppId[2]}");
 
-            //return true;
-        }
+            // Variables
+            string gs1Identifier = editor.Text;
+            cErrorMessage = string.Empty;
+            int nValueLength = 0;
+            int nValueLengthMax = 0;
 
+            // Check if the key in the GS1 identifier exists in the array of valid keys
+            if (!IsKnownGs1AppID(cKey))
+            {
+                cErrorMessage = CodeLang.ErrorGS1AppIDInvalid_Text;
+                return false;
+            }
+
+            // Validate the value against the regex pattern defined in the GS1AIData for the specific Application Identifier (AI)
+            Regex rg = new(data.Regex);
+            if (!rg.IsMatch(cValue))
+            {
+                cErrorMessage = CodeLang.ErrorGS1ValueContainsCharacterInvalid_Text;
+                return false;
+            }
+
+            // Validate the check digit if applicable
+            if (data.CheckDigit && cKey == "8013")
+            {
+                // Take te value with the check characters (the last two characters) and calculate the check characters using the MOD 1021 prime-weighted algorithm method
+                if (cValue.Length > 2)
+                {
+                    string checkChars = ClassPayloadValidation.CalculateCheckCharactersModulo1021(cValue);
+                    if (checkChars != cValue[^2..] || string.IsNullOrEmpty(checkChars))
+                    {
+                        return false;
+                    }
+                }
+            }
+            else if (data.CheckDigit)
+            {
+                if (!ClassPayloadValidation.ValidateValueCheckDigitModulo10(cValue, cValue.Length))
+                {
+                    return false;
+                }
+            }
+
+            // 1 * 34 XCHAR - IBAN (International Bank Account Number) - (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid - DE75512108001245126195 is invalid
+            // https://ref.gs1.org/standards/genspecs/ - If element string then mandatory associated element string 8020 and 415 
+            if (cKey is "8007")
+            {
+                if (cValue.Length is < 1 or > 34 || !ValueIsInCharacterSubset(cValue, _IBAN_CharacterSet))
+                {
+                    cErrorMessage = $"{CodeLang.ErrorIbanInvalid_Text}";
+                    return false;
+                }
+
+                if (!ClassPayloadValidation.IsValidIban(null!, cValue))
+                {
+                    cErrorMessage = $"{CodeLang.ErrorIbanInvalid_Text}";
+                    return false;
+                }
+            }
+
+            // Check the GS1 identifier for Invalid pairings and Mandatory associations
+
+            // Check if the GS1 application ID has an invalid application ID in the GS1 identifier
+            if (!HasInvalidApplicationIdentifier(data.ListInvalidAppId, gs1Identifier))
+            {
+                return false;
+            }
+
+            // Check if the GS1 identifier has a missing application identifier AND
+            if (!HasMandatoryApplicationIdentifierAND(data.ListMandatoryAppIdAND, gs1Identifier))
+            {
+                return false;
+            }
+
+            // Check if the GS1 identifier has a missing application identifier OR
+            if (!HasMandatoryApplicationIdentifierOR(data.ListMandatoryAppIdOR, gs1Identifier))
+            {
+                return false;
+            }
+
+            // Check if the GS1 identifier has a missing application identifier XOR
+            if (!HasMandatoryApplicationIdentifierXOR(data.ListMandatoryAppIdXOR, gs1Identifier))
+            {
+                return false;
+            }
+
+            // Check if the GS1 identifier has any application identifiers that are allowed to appear only once
+            if (!CountOccurrencesAppId(gs1Identifier))
+            {
+                return false;
+            }
+
+            return true;
+        }
     }
 }
 
