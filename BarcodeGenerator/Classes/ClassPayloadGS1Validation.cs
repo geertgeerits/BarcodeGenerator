@@ -48,12 +48,12 @@ namespace BarcodeGenerator
         private static void SplitKeyValuePairsParenthesis(string gs1Identifier)
         {
             ClassLoadDataFromFile.dicGs1.Clear();
-            
+
             if (string.IsNullOrWhiteSpace(gs1Identifier))
             {
                 return;
             }
-            
+
             int index = 0;
             while (index < gs1Identifier.Length)
             {
@@ -64,7 +64,7 @@ namespace BarcodeGenerator
                     {
                         string key = gs1Identifier[(index + 1)..closingParenIndex];
                         index = closingParenIndex + 1;
-                        
+
                         // Find the next opening parenthesis or the end of the string
                         int nextOpeningParenIndex = gs1Identifier.IndexOf('(', index);
                         string value = nextOpeningParenIndex > index ? gs1Identifier[index..nextOpeningParenIndex] : gs1Identifier[index..];
@@ -109,7 +109,7 @@ namespace BarcodeGenerator
                 // and comment out 'bIsValid = true;'.
                 bIsValid &= await IsValidGS1IdentifierPart2Async(editor, kvp.Key, kvp.Value);
                 //bIsValid = true;
-                
+
                 // If the GS1 identifier is not valid, display an error message and return false to indicate that the validation failed
                 if (!bIsValid)
                 {
@@ -138,7 +138,7 @@ namespace BarcodeGenerator
                 _ = editor.Focus();
                 return false;
             }
-            
+
             editor.Text = gs1DigitalLink;
             return bIsValid;
         }
@@ -962,7 +962,7 @@ namespace BarcodeGenerator
                 {
                     listMandatoryAppIdAND.AddRange(["(8010)", "(8011)"]);
                 }
-                
+
                 if (!gs1Identifier.Contains("(01)") && !gs1Identifier.Contains("(8006)") && !gs1Identifier.Contains("(21)")
                     && !gs1Identifier.Contains("(8010)") && !gs1Identifier.Contains("(8011)"))
                 {
@@ -1116,7 +1116,7 @@ namespace BarcodeGenerator
                         //{
                         //    listMandatoryAppIdAND.Add("(255)");
                         //}
-                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(255)","(8006)", "(8026)"]);
+                        listMandatoryAppIdXOR.AddRange(["(01)", "(02)", "(255)", "(8006)", "(8026)"]);
                         break;
                 }
 
@@ -1212,7 +1212,7 @@ namespace BarcodeGenerator
                 {
                     listMandatoryAppIdAND.Add("(00)");
                 }
-                else if(cKey is "7003")
+                else if (cKey is "7003")
                 {
                     listMandatoryAppIdXOR.AddRange(["(01)", "(02)"]);
                 }
@@ -1534,7 +1534,7 @@ namespace BarcodeGenerator
                 // If the currency code is not found, return an empty string
                 return string.Empty;
             }
-            
+
             catch (Exception ex)
             {
                 Debug.WriteLine($"Error in GetKnownISOCurrency: {ex.Message}");
@@ -1626,7 +1626,7 @@ namespace BarcodeGenerator
         private static bool ValueIsInCharacterSubset(string value, string characterSubset)
         {
             bool bIsValid;
-            
+
             // If the input string is null or empty, it is considered invalid
             if (string.IsNullOrEmpty(value))
             {
@@ -1755,7 +1755,7 @@ namespace BarcodeGenerator
                     {
                         cAppId = string.IsNullOrEmpty(cAppId) ? invalidAppId : $"{cAppId} {invalidAppId}";
                     }
-                    
+
                     else if (invalidAppId == "(393n)" && gs1Identifier.Contains("(393"))
                     {
                         cAppId = string.IsNullOrEmpty(cAppId) ? invalidAppId : $"{cAppId} {invalidAppId}";
@@ -1789,7 +1789,7 @@ namespace BarcodeGenerator
             if (listMandatoryAppIdAND.Count > 0)
             {
                 string cAppId = string.Empty;
-                
+
                 foreach (string missingAppId in listMandatoryAppIdAND)
                 {
                     if (!gs1Identifier.Contains(missingAppId))
@@ -1797,7 +1797,7 @@ namespace BarcodeGenerator
                         cAppId = string.IsNullOrEmpty(cAppId) ? missingAppId : $"{cAppId} {missingAppId}";
                     }
                 }
-                
+
                 if (!string.IsNullOrEmpty(cAppId))
                 {
                     cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDMissingAND_Text, cAppId)}";
@@ -1926,6 +1926,145 @@ namespace BarcodeGenerator
 
             return true;
         }
+
+        private static async Task<bool> IsValidGS1IdentifierPart2Async3(Editor editor, string cKey, string cValue)
+        {
+            //Debug.WriteLine($"Ai_00.Title = {GS1AIData.Ai_00.Title}");
+            //Debug.WriteLine($"Ai_01.Title = {GS1AIData.Ai_01.Title}");
+            //Debug.WriteLine($"Ai_00.listInvalidAppId = {GS1AIData.Ai_01.ListInvalidAppId[2]}");
+
+            GS1AIData aiData = cKey switch
+            {
+                "00" => GS1AIData.Ai_00,
+                "01" => GS1AIData.Ai_01,
+                "02" => GS1AIData.Ai_02,
+                "10" => GS1AIData.Ai_10,
+                "11" => GS1AIData.Ai_11,
+                "12" => GS1AIData.Ai_12,
+                "13" => GS1AIData.Ai_13,
+                "15" => GS1AIData.Ai_15,
+                "16" => GS1AIData.Ai_16,
+                "17" => GS1AIData.Ai_17,
+                "20" => GS1AIData.Ai_20,
+                "21" => GS1AIData.Ai_21,
+                "22" => GS1AIData.Ai_22,
+                "30" => GS1AIData.Ai_30,
+                "37" => GS1AIData.Ai_37,
+                "90" => GS1AIData.Ai_90,
+                "91" => GS1AIData.Ai_91,
+                "92" => GS1AIData.Ai_92,
+                "93" => GS1AIData.Ai_93,
+                "94" => GS1AIData.Ai_94,
+                "95" => GS1AIData.Ai_95,
+                "96" => GS1AIData.Ai_96,
+                "97" => GS1AIData.Ai_97,
+                "98" => GS1AIData.Ai_98,
+                "99" => GS1AIData.Ai_99,
+                "235" => GS1AIData.Ai_235,
+                "240" => GS1AIData.Ai_240,
+                "241" => GS1AIData.Ai_241,
+                "242" => GS1AIData.Ai_242,
+                "243" => GS1AIData.Ai_243,
+                "250" => GS1AIData.Ai_250,
+                "251" => GS1AIData.Ai_251,
+                "253" => GS1AIData.Ai_253,
+                "254" => GS1AIData.Ai_254,
+                "255" => GS1AIData.Ai_255,
+                "400" => GS1AIData.Ai_400,
+                "401" => GS1AIData.Ai_401,
+                "402" => GS1AIData.Ai_402,
+                "403" => GS1AIData.Ai_403,
+                "410" => GS1AIData.Ai_410,
+                "411" => GS1AIData.Ai_411,
+                "412" => GS1AIData.Ai_412,
+                "413" => GS1AIData.Ai_413,
+                "414" => GS1AIData.Ai_414,
+                "415" => GS1AIData.Ai_415,
+                "416" => GS1AIData.Ai_416,
+                "417" => GS1AIData.Ai_417,
+                "420" => GS1AIData.Ai_420,
+                "421" => GS1AIData.Ai_421,
+                "422" => GS1AIData.Ai_422,
+                "423" => GS1AIData.Ai_423,
+                "424" => GS1AIData.Ai_424,
+                "425" => GS1AIData.Ai_425,
+                "426" => GS1AIData.Ai_426,
+                "427" => GS1AIData.Ai_427,
+                "710" => GS1AIData.Ai_710,
+                "711" => GS1AIData.Ai_711,
+                "712" => GS1AIData.Ai_712,
+                "713" => GS1AIData.Ai_713,
+                "714" => GS1AIData.Ai_714,
+                "715" => GS1AIData.Ai_715,
+                "716" => GS1AIData.Ai_716,
+                "717" => GS1AIData.Ai_717,
+                "3100" => GS1AIData.Ai_3100,
+                "3101" => GS1AIData.Ai_3101,
+                "3102" => GS1AIData.Ai_3102,
+                "3103" => GS1AIData.Ai_3103,
+                "3104" => GS1AIData.Ai_3104,
+                "3105" => GS1AIData.Ai_3105,
+                "3110" => GS1AIData.Ai_3110,
+                "3111" => GS1AIData.Ai_3111,
+                "3112" => GS1AIData.Ai_3112,
+                "3113" => GS1AIData.Ai_3113,
+                "3114" => GS1AIData.Ai_3114,
+                "3115" => GS1AIData.Ai_3115,
+                "3120" => GS1AIData.Ai_3120,
+                "3121" => GS1AIData.Ai_3121,
+                "3122" => GS1AIData.Ai_3122,
+                "3123" => GS1AIData.Ai_3123,
+                "3124" => GS1AIData.Ai_3124,
+                "3125" => GS1AIData.Ai_3125,
+                "3130" => GS1AIData.Ai_3130,
+                "3131" => GS1AIData.Ai_3131,
+                "3132" => GS1AIData.Ai_3132,
+                "3133" => GS1AIData.Ai_3133,
+                "3134" => GS1AIData.Ai_3134,
+                "3135" => GS1AIData.Ai_3135,
+                "3140" => GS1AIData.Ai_3140,
+                "3141" => GS1AIData.Ai_3141,
+                "3142" => GS1AIData.Ai_3142,
+                "3143" => GS1AIData.Ai_3143,
+                "3144" => GS1AIData.Ai_3144,
+                "3145" => GS1AIData.Ai_3145,
+                "3150" => GS1AIData.Ai_3150,
+                "3151" => GS1AIData.Ai_3151,
+                "3152" => GS1AIData.Ai_3152,
+                "3153" => GS1AIData.Ai_3153,
+                "3154" => GS1AIData.Ai_3154,
+                "3155" => GS1AIData.Ai_3155,
+                "3160" => GS1AIData.Ai_3160,
+                "3161" => GS1AIData.Ai_3161,
+                "3162" => GS1AIData.Ai_3162,
+                "3163" => GS1AIData.Ai_3163,
+                "3164" => GS1AIData.Ai_3164,
+                "3165" => GS1AIData.Ai_3165,
+                "3200" => GS1AIData.Ai_3200,
+
+
+
+
+
+
+                _ => GS1AIData.Ai_22
+            };
+
+            GetGS1AIData(aiData);
+
+            return true;
+        }
+
+        private static void GetGS1AIData(GS1AIData data)
+        {
+            Debug.WriteLine($"Ai_00.Title = {data.Title}");
+            //Debug.WriteLine($"Ai_00.Title = {GS1AIData.Ai_00.Title}");
+            //Debug.WriteLine($"Ai_01.Title = {GS1AIData.Ai_01.Title}");
+            //Debug.WriteLine($"Ai_00.listInvalidAppId = {GS1AIData.Ai_01.ListInvalidAppId[2]}");
+
+            //return true;
+        }
+
     }
 }
 

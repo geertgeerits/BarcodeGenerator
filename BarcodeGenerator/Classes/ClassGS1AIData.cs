@@ -186,7 +186,7 @@
             ListMandatoryAppIdAND = ["01"]
         };
 
-        internal static GS1AIData Ai_23 { get; } = new()
+        internal static GS1AIData Ai_30 { get; } = new()
         {
             Ai = "30",
             Description = "Variable count of items (variable measure trade item)",
