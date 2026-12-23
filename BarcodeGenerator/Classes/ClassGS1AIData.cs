@@ -907,7 +907,7 @@
             Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3110)", "(3111)", "(3112)", "(3113)", "(3114)", "(3115)"]
+            ListInvalidAppId = ["(3111)", "(3112)", "(3113)", "(3114)", "(3115)"]
         };
 
         internal static GS1AIData Ai_3111 { get; } = new()
@@ -921,7 +921,7 @@
             Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3110)", "(3111)", "(3112)", "(3113)", "(3114)", "(3115)"]
+            ListInvalidAppId = ["(3110)", "(3112)", "(3113)", "(3114)", "(3115)"]
         };
 
         internal static GS1AIData Ai_3112 { get; } = new()
@@ -935,7 +935,7 @@
             Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3110)", "(3111)", "(3112)", "(3113)", "(3114)", "(3115)"]
+            ListInvalidAppId = ["(3110)", "(3111)", "(3113)", "(3114)", "(3115)"]
         };
 
         internal static GS1AIData Ai_3113 { get; } = new()
@@ -949,7 +949,7 @@
             Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3110)", "(3111)", "(3112)", "(3113)", "(3114)", "(3115)"]
+            ListInvalidAppId = ["(3110)", "(3111)", "(3112)", "(3114)", "(3115)"]
         };
 
         internal static GS1AIData Ai_3114 { get; } = new()
@@ -963,7 +963,7 @@
             Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3111)", "(3112)", "(3113)", "(3114)", "(3115)"]
+            ListInvalidAppId = ["(3111)", "(3112)", "(3113)", "(3115)"]
         };
 
         internal static GS1AIData Ai_3115 { get; } = new()
@@ -977,7 +977,7 @@
             Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3110)", "(3111)", "(3112)", "(3113)", "(3114)", "(3115)"]
+            ListInvalidAppId = ["(3110)", "(3111)", "(3112)", "(3113)", "(3114)"]
         };
 
         internal static GS1AIData Ai_3120 { get; } = new()
@@ -991,7 +991,7 @@
             Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3120)", "(3121)", "(3122)", "(3123)", "(3124)", "(3125)"]
+            ListInvalidAppId = ["(3121)", "(3122)", "(3123)", "(3124)", "(3125)"]
         };
 
         internal static GS1AIData Ai_3121 { get; } = new()
@@ -1005,7 +1005,7 @@
             Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3120)", "(3121)", "(3122)", "(3123)", "(3124)", "(3125)"]
+            ListInvalidAppId = ["(3120)", "(3122)", "(3123)", "(3124)", "(3125)"]
         };
 
         internal static GS1AIData Ai_3122 { get; } = new()
@@ -1019,7 +1019,7 @@
             Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3120)", "(3121)", "(3122)", "(3123)", "(3124)", "(3125)"]
+            ListInvalidAppId = ["(3120)", "(3121)", "(3123)", "(3124)", "(3125)"]
         };
 
         internal static GS1AIData Ai_3123 { get; } = new()
@@ -1033,7 +1033,7 @@
             Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3120)", "(3121)", "(3122)", "(3123)", "(3124)", "(3125)"]
+            ListInvalidAppId = ["(3120)", "(3121)", "(3122)", "(3124)", "(3125)"]
         };
 
         internal static GS1AIData Ai_3124 { get; } = new()
@@ -1047,7 +1047,7 @@
             Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3120)", "(3121)", "(3122)", "(3123)", "(3124)", "(3125)"]
+            ListInvalidAppId = ["(3120)", "(3121)", "(3122)", "(3123)", "(3125)"]
         };
 
         internal static GS1AIData Ai_3125 { get; } = new()
@@ -1061,7 +1061,7 @@
             Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3120)", "(3121)", "(3122)", "(3123)", "(3124)", "(3125)"]
+            ListInvalidAppId = ["(3120)", "(3121)", "(3122)", "(3123)", "(3124)"]
         };
 
         internal static GS1AIData Ai_3130 { get; } = new()
@@ -1075,7 +1075,7 @@
             Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3130)", "(3131)", "(3132)", "(3133)", "(3134)", "(3135)"]
+            ListInvalidAppId = ["(3131)", "(3132)", "(3133)", "(3134)", "(3135)"]
         };
 
         internal static GS1AIData Ai_3131 { get; } = new()
@@ -1089,7 +1089,7 @@
             Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3130)", "(3131)", "(3132)", "(3133)", "(3134)", "(3135)"]
+            ListInvalidAppId = ["(3130)", "(3132)", "(3133)", "(3134)", "(3135)"]
         };
 
         internal static GS1AIData Ai_3132 { get; } = new()
@@ -1103,7 +1103,7 @@
             Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3130)", "(3131)", "(3132)", "(3133)", "(3134)", "(3135)"]
+            ListInvalidAppId = ["(3130)", "(3131)", "(3133)", "(3134)", "(3135)"]
         };
 
         internal static GS1AIData Ai_3133 { get; } = new()
@@ -1117,7 +1117,7 @@
             Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3130)", "(3131)", "(3132)", "(3133)", "(3134)", "(3135)"]
+            ListInvalidAppId = ["(3130)", "(3131)", "(3132)", "(3134)", "(3135)"]
         };
 
         internal static GS1AIData Ai_3134 { get; } = new()
@@ -1131,7 +1131,7 @@
             Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3130)", "(3131)", "(3132)", "(3133)", "(3134)", "(3135)"]
+            ListInvalidAppId = ["(3130)", "(3131)", "(3132)", "(3133)", "(3135)"]
         };
 
         internal static GS1AIData Ai_3135 { get; } = new()
@@ -1145,7 +1145,7 @@
             Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3130)", "(3131)", "(3132)", "(3133)", "(3134)", "(3135)"]
+            ListInvalidAppId = ["(3130)", "(3131)", "(3132)", "(3133)", "(3134)"]
         };
 
         internal static GS1AIData Ai_3140 { get; } = new()
@@ -1159,7 +1159,7 @@
             Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3140)", "(3141)", "(3142)", "(3143)", "(3144)", "(3145)"]
+            ListInvalidAppId = ["(3141)", "(3142)", "(3143)", "(3144)", "(3145)"]
         };
 
         internal static GS1AIData Ai_3141 { get; } = new()
@@ -1173,7 +1173,7 @@
             Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3140)", "(3141)", "(3142)", "(3143)", "(3144)", "(3145)"]
+            ListInvalidAppId = ["(3140)", "(3142)", "(3143)", "(3144)", "(3145)"]
         };
 
         internal static GS1AIData Ai_3142 { get; } = new()
@@ -1187,7 +1187,7 @@
             Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3140)", "(3141)", "(3142)", "(3143)", "(3144)", "(3145)"]
+            ListInvalidAppId = ["(3140)", "(3141)", "(3143)", "(3144)", "(3145)"]
         };
 
         internal static GS1AIData Ai_3143 { get; } = new()
@@ -1201,7 +1201,7 @@
             Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3140)", "(3141)", "(3142)", "(3143)", "(3144)", "(3145)"]
+            ListInvalidAppId = ["(3140)", "(3141)", "(3142)", "(3144)", "(3145)"]
         };
 
         internal static GS1AIData Ai_3144 { get; } = new()
@@ -1215,7 +1215,7 @@
             Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3140)", "(3141)", "(3142)", "(3143)", "(3144)", "(3145)"]
+            ListInvalidAppId = ["(3140)", "(3141)", "(3142)", "(3143)", "(3145)"]
         };
 
         internal static GS1AIData Ai_3145 { get; } = new()
@@ -1229,7 +1229,7 @@
             Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3140)", "(3141)", "(3142)", "(3143)", "(3144)", "(3145)"]
+            ListInvalidAppId = ["(3140)", "(3141)", "(3142)", "(3143)", "(3144)"]
         };
 
         internal static GS1AIData Ai_3150 { get; } = new()
@@ -1243,7 +1243,7 @@
             Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3150)", "(3151)", "(3152)", "(3153)", "(3154)", "(3155)"]
+            ListInvalidAppId = ["(3151)", "(3152)", "(3153)", "(3154)", "(3155)"]
         };
 
         internal static GS1AIData Ai_3151 { get; } = new()
@@ -1257,7 +1257,7 @@
             Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3150)", "(3151)", "(3152)", "(3153)", "(3154)", "(3155)"]
+            ListInvalidAppId = ["(3150)", "(3152)", "(3153)", "(3154)", "(3155)"]
         };
 
         internal static GS1AIData Ai_3152 { get; } = new()
@@ -1271,7 +1271,7 @@
             Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3150)", "(3151)", "(3152)", "(3153)", "(3154)", "(3155)"]
+            ListInvalidAppId = ["(3150)", "(3151)", "(3153)", "(3154)", "(3155)"]
         };
 
         internal static GS1AIData Ai_3153 { get; } = new()
@@ -1285,7 +1285,7 @@
             Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3150)", "(3151)", "(3152)", "(3153)", "(3154)", "(3155)"]
+            ListInvalidAppId = ["(3150)", "(3151)", "(3152)", "(3154)", "(3155)"]
         };
 
         internal static GS1AIData Ai_3154 { get; } = new()
@@ -1299,7 +1299,7 @@
             Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3150)", "(3151)", "(3152)", "(3153)", "(3154)", "(3155)"]
+            ListInvalidAppId = ["(3150)", "(3151)", "(3152)", "(3153)", "(3155)"]
         };
 
         internal static GS1AIData Ai_3155 { get; } = new()
@@ -1313,7 +1313,7 @@
             Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3150)", "(3151)", "(3152)", "(3153)", "(3154)", "(3155)"]
+            ListInvalidAppId = ["(3150)", "(3151)", "(3152)", "(3153)", "(3154)"]
         };
 
         internal static GS1AIData Ai_3160 { get; } = new()
@@ -1327,7 +1327,7 @@
             Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3160)", "(3161)", "(3162)", "(3163)", "(3164)", "(3165)"]
+            ListInvalidAppId = ["(3161)", "(3162)", "(3163)", "(3164)", "(3165)"]
         };
 
         internal static GS1AIData Ai_3161 { get; } = new()
@@ -1341,7 +1341,7 @@
             Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3160)", "(3161)", "(3162)", "(3163)", "(3164)", "(3165)"]
+            ListInvalidAppId = ["(3160)", "(3162)", "(3163)", "(3164)", "(3165)"]
         };
 
         internal static GS1AIData Ai_3162 { get; } = new()
@@ -1355,7 +1355,7 @@
             Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3160)", "(3161)", "(3162)", "(3163)", "(3164)", "(3165)"]
+            ListInvalidAppId = ["(3160)", "(3161)", "(3163)", "(3164)", "(3165)"]
         };
 
         internal static GS1AIData Ai_3163 { get; } = new()
@@ -1369,7 +1369,7 @@
             Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3160)", "(3161)", "(3162)", "(3163)", "(3164)", "(3165)"]
+            ListInvalidAppId = ["(3160)", "(3161)", "(3162)", "(3164)", "(3165)"]
         };
 
         internal static GS1AIData Ai_3164 { get; } = new()
@@ -1383,7 +1383,7 @@
             Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3160)", "(3161)", "(3162)", "(3163)", "(3164)", "(3165)"]
+            ListInvalidAppId = ["(3160)", "(3161)", "(3162)", "(3163)", "(3165)"]
         };
 
         internal static GS1AIData Ai_3165 { get; } = new()
@@ -1397,7 +1397,7 @@
             Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3160)", "(3161)", "(3162)", "(3163)", "(3164)", "(3165)"]
+            ListInvalidAppId = ["(3160)", "(3161)", "(3162)", "(3163)", "(3164)"]
         };
 
         internal static GS1AIData Ai_3200 { get; } = new()
@@ -1411,7 +1411,7 @@
             Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3200)", "(3201)", "(3202)", "(3203)", "(3204)", "(3205)"]
+            ListInvalidAppId = ["(3201)", "(3202)", "(3203)", "(3204)", "(3205)"]
         };
 
         internal static GS1AIData Ai_3201 { get; } = new()
@@ -1425,7 +1425,7 @@
             Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3200)", "(3201)", "(3202)", "(3203)", "(3204)", "(3205)"]
+            ListInvalidAppId = ["(3200)", "(3202)", "(3203)", "(3204)", "(3205)"]
         };
 
         internal static GS1AIData Ai_3202 { get; } = new()
@@ -1439,7 +1439,7 @@
             Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3200)", "(3201)", "(3202)", "(3203)", "(3204)", "(3205)"]
+            ListInvalidAppId = ["(3200)", "(3201)", "(3203)", "(3204)", "(3205)"]
         };
 
         internal static GS1AIData Ai_3203 { get; } = new()
@@ -1453,7 +1453,7 @@
             Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3200)", "(3201)", "(3202)", "(3203)", "(3204)", "(3205)"]
+            ListInvalidAppId = ["(3200)", "(3201)", "(3202)", "(3204)", "(3205)"]
         };
 
         internal static GS1AIData Ai_3204 { get; } = new()
@@ -1467,7 +1467,7 @@
             Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3200)", "(3201)", "(3202)", "(3203)", "(3204)", "(3205)"]
+            ListInvalidAppId = ["(3200)", "(3201)", "(3202)", "(3203)", "(3205)"]
         };
 
         internal static GS1AIData Ai_3205 { get; } = new()
@@ -1481,7 +1481,7 @@
             Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3200)", "(3201)", "(3202)", "(3203)", "(3204)", "(3205)"]
+            ListInvalidAppId = ["(3200)", "(3201)", "(3202)", "(3203)", "(3204)"]
         };
 
         internal static GS1AIData Ai_3210 { get; } = new()
@@ -1495,7 +1495,7 @@
             Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3210)", "(3211)", "(3212)", "(3213)", "(3214)", "(3215)"]
+            ListInvalidAppId = ["(3211)", "(3212)", "(3213)", "(3214)", "(3215)"]
         };
 
         internal static GS1AIData Ai_3211 { get; } = new()
@@ -1509,7 +1509,7 @@
             Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3210)", "(3211)", "(3212)", "(3213)", "(3214)", "(3215)"]
+            ListInvalidAppId = ["(3210)", "(3212)", "(3213)", "(3214)", "(3215)"]
         };
 
         internal static GS1AIData Ai_3212 { get; } = new()
@@ -1523,7 +1523,7 @@
             Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3210)", "(3211)", "(3212)", "(3213)", "(3214)", "(3215)"]
+            ListInvalidAppId = ["(3210)", "(3211)", "(3213)", "(3214)", "(3215)"]
         };
 
         internal static GS1AIData Ai_3213 { get; } = new()
@@ -1537,7 +1537,7 @@
             Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3210)", "(3211)", "(3212)", "(3213)", "(3214)", "(3215)"]
+            ListInvalidAppId = ["(3210)", "(3211)", "(3212)", "(3214)", "(3215)"]
         };
 
         internal static GS1AIData Ai_3214 { get; } = new()
@@ -1551,7 +1551,7 @@
             Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3210)", "(3211)", "(3212)", "(3213)", "(3214)", "(3215)"]
+            ListInvalidAppId = ["(3210)", "(3211)", "(3212)", "(3213)", "(3215)"]
         };
 
         internal static GS1AIData Ai_3215 { get; } = new()
@@ -1565,7 +1565,7 @@
             Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3210)", "(3211)", "(3212)", "(3213)", "(3214)", "(3215)"]
+            ListInvalidAppId = ["(3210)", "(3211)", "(3212)", "(3213)", "(3214)"]
         };
 
         internal static GS1AIData Ai_3220 { get; } = new()
@@ -1579,7 +1579,7 @@
             Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3220)", "(3221)", "(3222)", "(3223)", "(3224)", "(3225)"]
+            ListInvalidAppId = ["(3221)", "(3222)", "(3223)", "(3224)", "(3225)"]
         };
 
         internal static GS1AIData Ai_3221 { get; } = new()
@@ -1593,7 +1593,7 @@
             Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3220)", "(3221)", "(3222)", "(3223)", "(3224)", "(3225)"]
+            ListInvalidAppId = ["(3220)", "(3222)", "(3223)", "(3224)", "(3225)"]
         };
 
         internal static GS1AIData Ai_3222 { get; } = new()
@@ -1607,7 +1607,7 @@
             Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3220)", "(3221)", "(3222)", "(3223)", "(3224)", "(3225)"]
+            ListInvalidAppId = ["(3220)", "(3221)", "(3223)", "(3224)", "(3225)"]
         };
 
         internal static GS1AIData Ai_3223 { get; } = new()
@@ -1621,7 +1621,7 @@
             Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3220)", "(3221)", "(3222)", "(3223)", "(3224)", "(3225)"]
+            ListInvalidAppId = ["(3220)", "(3221)", "(3222)", "(3224)", "(3225)"]
         };
 
         internal static GS1AIData Ai_3224 { get; } = new()
@@ -1635,7 +1635,7 @@
             Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3220)", "(3221)", "(3222)", "(3223)", "(3224)", "(3225)"]
+            ListInvalidAppId = ["(3220)", "(3221)", "(3222)", "(3223)", "(3225)"]
         };
 
         internal static GS1AIData Ai_3225 { get; } = new()
@@ -1649,7 +1649,7 @@
             Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3220)", "(3221)", "(3222)", "(3223)", "(3224)", "(3225)"]
+            ListInvalidAppId = ["(3220)", "(3221)", "(3222)", "(3223)", "(3224)"]
         };
 
         internal static GS1AIData Ai_3230 { get; } = new()
@@ -1663,7 +1663,7 @@
             Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3230)", "(3231)", "(3232)", "(3233)", "(3234)", "(3235)"]
+            ListInvalidAppId = ["(3231)", "(3232)", "(3233)", "(3234)", "(3235)"]
         };
 
         internal static GS1AIData Ai_3231 { get; } = new()
@@ -1677,7 +1677,7 @@
             Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3230)", "(3231)", "(3232)", "(3233)", "(3234)", "(3235)"]
+            ListInvalidAppId = ["(3230)", "(3232)", "(3233)", "(3234)", "(3235)"]
         };
 
         internal static GS1AIData Ai_3232 { get; } = new()
@@ -1691,7 +1691,7 @@
             Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3230)", "(3231)", "(3232)", "(3233)", "(3234)", "(3235)"]
+            ListInvalidAppId = ["(3230)", "(3231)", "(3233)", "(3234)", "(3235)"]
         };
 
         internal static GS1AIData Ai_3233 { get; } = new()
@@ -1705,7 +1705,7 @@
             Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3230)", "(3231)", "(3232)", "(3233)", "(3234)", "(3235)"]
+            ListInvalidAppId = ["(3230)", "(3231)", "(3232)", "(3234)", "(3235)"]
         };
 
         internal static GS1AIData Ai_3234 { get; } = new()
@@ -1719,7 +1719,7 @@
             Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3230)", "(3231)", "(3232)", "(3233)", "(3234)", "(3235)"]
+            ListInvalidAppId = ["(3230)", "(3231)", "(3232)", "(3233)", "(3235)"]
         };
 
         internal static GS1AIData Ai_3235 { get; } = new()
@@ -1733,7 +1733,7 @@
             Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3230)", "(3231)", "(3232)", "(3233)", "(3234)", "(3235)"]
+            ListInvalidAppId = ["(3230)", "(3231)", "(3232)", "(3233)", "(3234)"]
         };
 
         internal static GS1AIData Ai_3240 { get; } = new()
@@ -1747,7 +1747,7 @@
             Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3240)", "(3241)", "(3242)", "(3243)", "(3244)", "(3245)"]
+            ListInvalidAppId = ["(3241)", "(3242)", "(3243)", "(3244)", "(3245)"]
         };
 
         internal static GS1AIData Ai_3241 { get; } = new()
@@ -1761,7 +1761,7 @@
             Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3240)", "(3241)", "(3242)", "(3243)", "(3244)", "(3245)"]
+            ListInvalidAppId = ["(3240)", "(3242)", "(3243)", "(3244)", "(3245)"]
         };
 
         internal static GS1AIData Ai_3242 { get; } = new()
@@ -1775,7 +1775,7 @@
             Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3240)", "(3241)", "(3242)", "(3243)", "(3244)", "(3245)"]
+            ListInvalidAppId = ["(3240)", "(3241)", "(3243)", "(3244)", "(3245)"]
         };
 
         internal static GS1AIData Ai_3243 { get; } = new()
@@ -1789,7 +1789,7 @@
             Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3240)", "(3241)", "(3242)", "(3243)", "(3244)", "(3245)"]
+            ListInvalidAppId = ["(3240)", "(3241)", "(3242)", "(3244)", "(3245)"]
         };
 
         internal static GS1AIData Ai_3244 { get; } = new()
@@ -1803,7 +1803,7 @@
             Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3240)", "(3241)", "(3242)", "(3243)", "(3244)", "(3245)"]
+            ListInvalidAppId = ["(3240)", "(3241)", "(3242)", "(3243)", "(3245)"]
         };
 
         internal static GS1AIData Ai_3245 { get; } = new()
@@ -1817,7 +1817,7 @@
             Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3240)", "(3241)", "(3242)", "(3243)", "(3244)", "(3245)"]
+            ListInvalidAppId = ["(3240)", "(3241)", "(3242)", "(3243)", "(3244)"]
         };
 
         internal static GS1AIData Ai_3250 { get; } = new()
@@ -1831,7 +1831,7 @@
             Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3250)", "(3251)", "(3252)", "(3253)", "(3254)", "(3255)"]
+            ListInvalidAppId = ["(3251)", "(3252)", "(3253)", "(3254)", "(3255)"]
         };
 
         internal static GS1AIData Ai_3251 { get; } = new()
@@ -1845,7 +1845,7 @@
             Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3250)", "(3251)", "(3252)", "(3253)", "(3254)", "(3255)"]
+            ListInvalidAppId = ["(3250)", "(3252)", "(3253)", "(3254)", "(3255)"]
         };
 
         internal static GS1AIData Ai_3252 { get; } = new()
@@ -1859,7 +1859,7 @@
             Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3250)", "(3251)", "(3252)", "(3253)", "(3254)", "(3255)"]
+            ListInvalidAppId = ["(3250)", "(3251)", "(3253)", "(3254)", "(3255)"]
         };
 
         internal static GS1AIData Ai_3253 { get; } = new()
@@ -1873,7 +1873,7 @@
             Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3250)", "(3251)", "(3252)", "(3253)", "(3254)", "(3255)"]
+            ListInvalidAppId = ["(3250)", "(3251)", "(3252)", "(3254)", "(3255)"]
         };
 
         internal static GS1AIData Ai_3254 { get; } = new()
@@ -1887,7 +1887,7 @@
             Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3250)", "(3251)", "(3252)", "(3253)", "(3254)", "(3255)"]
+            ListInvalidAppId = ["(3250)", "(3251)", "(3252)", "(3253)", "(3255)"]
         };
 
         internal static GS1AIData Ai_3255 { get; } = new()
@@ -1901,7 +1901,7 @@
             Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3250)", "(3251)", "(3252)", "(3253)", "(3254)", "(3255)"]
+            ListInvalidAppId = ["(3250)", "(3251)", "(3252)", "(3253)", "(3254)"]
         };
 
         internal static GS1AIData Ai_3260 { get; } = new()
@@ -1915,7 +1915,7 @@
             Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3260)", "(3261)", "(3262)", "(3263)", "(3264)", "(3265)"]
+            ListInvalidAppId = ["(3261)", "(3262)", "(3263)", "(3264)", "(3265)"]
         };
 
         internal static GS1AIData Ai_3261 { get; } = new()
@@ -1929,7 +1929,7 @@
             Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3260)", "(3261)", "(3262)", "(3263)", "(3264)", "(3265)"]
+            ListInvalidAppId = ["(3260)", "(3262)", "(3263)", "(3264)", "(3265)"]
         };
 
         internal static GS1AIData Ai_3262 { get; } = new()
@@ -1943,7 +1943,7 @@
             Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3260)", "(3261)", "(3262)", "(3263)", "(3264)", "(3265)"]
+            ListInvalidAppId = ["(3260)", "(3261)", "(3263)", "(3264)", "(3265)"]
         };
 
         internal static GS1AIData Ai_3263 { get; } = new()
@@ -1957,7 +1957,7 @@
             Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3260)", "(3261)", "(3262)", "(3263)", "(3264)", "(3265)"]
+            ListInvalidAppId = ["(3260)", "(3261)", "(3262)", "(3264)", "(3265)"]
         };
 
         internal static GS1AIData Ai_3264 { get; } = new()
@@ -1971,7 +1971,7 @@
             Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3260)", "(3261)", "(3262)", "(3263)", "(3264)", "(3265)"]
+            ListInvalidAppId = ["(3260)", "(3261)", "(3262)", "(3263)", "(3265)"]
         };
 
         internal static GS1AIData Ai_3265 { get; } = new()
@@ -1985,7 +1985,7 @@
             Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3260)", "(3261)", "(3262)", "(3263)", "(3264)", "(3265)"]
+            ListInvalidAppId = ["(3260)", "(3261)", "(3262)", "(3263)", "(3264)"]
         };
 
         internal static GS1AIData Ai_3270 { get; } = new()
@@ -1999,7 +1999,7 @@
             Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3270)", "(3271)", "(3272)", "(3273)", "(3274)", "(3275)"]
+            ListInvalidAppId = ["(3271)", "(3272)", "(3273)", "(3274)", "(3275)"]
         };
 
         internal static GS1AIData Ai_3271 { get; } = new()
@@ -2013,7 +2013,7 @@
             Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3270)", "(3271)", "(3272)", "(3273)", "(3274)", "(3275)"]
+            ListInvalidAppId = ["(3270)", "(3272)", "(3273)", "(3274)", "(3275)"]
         };
 
         internal static GS1AIData Ai_3272 { get; } = new()
@@ -2027,7 +2027,7 @@
             Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3270)", "(3271)", "(3272)", "(3273)", "(3274)", "(3275)"]
+            ListInvalidAppId = ["(3270)", "(3271)", "(3273)", "(3274)", "(3275)"]
         };
 
         internal static GS1AIData Ai_3273 { get; } = new()
@@ -2041,7 +2041,7 @@
             Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3270)", "(3271)", "(3272)", "(3273)", "(3274)", "(3275)"]
+            ListInvalidAppId = ["(3270)", "(3271)", "(3272)", "(3274)", "(3275)"]
         };
 
         internal static GS1AIData Ai_3274 { get; } = new()
@@ -2055,7 +2055,7 @@
             Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3270)", "(3271)", "(3272)", "(3273)", "(3274)", "(3275)"]
+            ListInvalidAppId = ["(3270)", "(3271)", "(3272)", "(3273)", "(3275)"]
         };
 
         internal static GS1AIData Ai_3275 { get; } = new()
@@ -2069,7 +2069,7 @@
             Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3270)", "(3271)", "(3272)", "(3273)", "(3274)", "(3275)"]
+            ListInvalidAppId = ["(3270)", "(3271)", "(3272)", "(3273)", "(3274)"]
         };
 
         internal static GS1AIData Ai_3280 { get; } = new()
@@ -2083,7 +2083,7 @@
             Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3280)", "(3281)", "(3282)", "(3283)", "(3284)", "(3285)"]
+            ListInvalidAppId = ["(3281)", "(3282)", "(3283)", "(3284)", "(3285)"]
         };
 
         internal static GS1AIData Ai_3281 { get; } = new()
@@ -2097,7 +2097,7 @@
             Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3280)", "(3281)", "(3282)", "(3283)", "(3284)", "(3285)"]
+            ListInvalidAppId = ["(3280)", "(3282)", "(3283)", "(3284)", "(3285)"]
         };
 
         internal static GS1AIData Ai_3282 { get; } = new()
@@ -2111,7 +2111,7 @@
             Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3280)", "(3281)", "(3282)", "(3283)", "(3284)", "(3285)"]
+            ListInvalidAppId = ["(3280)", "(3281)", "(3283)", "(3284)", "(3285)"]
         };
 
         internal static GS1AIData Ai_3283 { get; } = new()
@@ -2125,7 +2125,7 @@
             Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3280)", "(3281)", "(3282)", "(3283)", "(3284)", "(3285)"]
+            ListInvalidAppId = ["(3280)", "(3281)", "(3282)", "(3284)", "(3285)"]
         };
 
         internal static GS1AIData Ai_3284 { get; } = new()
@@ -2139,7 +2139,7 @@
             Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3280)", "(3281)", "(3282)", "(3283)", "(3284)", "(3285)"]
+            ListInvalidAppId = ["(3280)", "(3281)", "(3282)", "(3283)", "(3285)"]
         };
 
         internal static GS1AIData Ai_3285 { get; } = new()
@@ -2153,7 +2153,7 @@
             Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3280)", "(3281)", "(3282)", "(3283)", "(3284)", "(3285)"]
+            ListInvalidAppId = ["(3280)", "(3281)", "(3282)", "(3283)", "(3284)"]
         };
 
         internal static GS1AIData Ai_3290 { get; } = new()
@@ -2167,7 +2167,7 @@
             Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3290)", "(3291)", "(3292)", "(3293)", "(3294)", "(3295)"]
+            ListInvalidAppId = ["(3291)", "(3292)", "(3293)", "(3294)", "(3295)"]
         };
 
         internal static GS1AIData Ai_3291 { get; } = new()
@@ -2181,7 +2181,7 @@
             Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3290)", "(3291)", "(3292)", "(3293)", "(3294)", "(3295)"]
+            ListInvalidAppId = ["(3290)", "(3292)", "(3293)", "(3294)", "(3295)"]
         };
 
         internal static GS1AIData Ai_3292 { get; } = new()
@@ -2195,7 +2195,7 @@
             Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3290)", "(3291)", "(3292)", "(3293)", "(3294)", "(3295)"]
+            ListInvalidAppId = ["(3290)", "(3291)", "(3293)", "(3294)", "(3295)"]
         };
         internal static GS1AIData Ai_3293 { get; } = new()
         {
@@ -2208,7 +2208,7 @@
             Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3290)", "(3291)", "(3292)", "(3293)", "(3294)", "(3295)"]
+            ListInvalidAppId = ["(3290)", "(3291)", "(3292)", "(3294)", "(3295)"]
         };
 
         internal static GS1AIData Ai_3294 { get; } = new()
@@ -2222,7 +2222,7 @@
             Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3290)", "(3291)", "(3292)", "(3293)", "(3294)", "(3295)"]
+            ListInvalidAppId = ["(3290)", "(3291)", "(3292)", "(3293)", "(3295)"]
         };
 
         internal static GS1AIData Ai_3295 { get; } = new()
@@ -2236,7 +2236,7 @@
             Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"],
-            ListInvalidAppId = ["(3290)", "(3291)", "(3292)", "(3293)", "(3294)", "(3295)"]
+            ListInvalidAppId = ["(3290)", "(3291)", "(3292)", "(3293)", "(3294)"]
         };
 
         internal static GS1AIData Ai_3300 { get; } = new()
@@ -2250,7 +2250,7 @@
             Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3300)", "(3301)", "(3302)", "(3303)", "(3304)", "(3305)"]
+            ListInvalidAppId = ["(3301)", "(3302)", "(3303)", "(3304)", "(3305)"]
         };
 
         internal static GS1AIData Ai_3301 { get; } = new()
@@ -2264,7 +2264,7 @@
             Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3300)", "(3301)", "(3302)", "(3303)", "(3304)", "(3305)"]
+            ListInvalidAppId = ["(3300)", "(3302)", "(3303)", "(3304)", "(3305)"]
         };
 
         internal static GS1AIData Ai_3302 { get; } = new()
@@ -2278,7 +2278,7 @@
             Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3300)", "(3301)", "(3302)", "(3303)", "(3304)", "(3305)"]
+            ListInvalidAppId = ["(3300)", "(3301)", "(3303)", "(3304)", "(3305)"]
         };
 
         internal static GS1AIData Ai_3303 { get; } = new()
@@ -2292,7 +2292,7 @@
             Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3300)", "(3301)", "(3302)", "(3303)", "(3304)", "(3305)"]
+            ListInvalidAppId = ["(3300)", "(3301)", "(3302)", "(3304)", "(3305)"]
         };
 
         internal static GS1AIData Ai_3304 { get; } = new()
@@ -2306,7 +2306,7 @@
             Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3300)", "(3301)", "(3302)", "(3303)", "(3304)", "(3305)"]
+            ListInvalidAppId = ["(3300)", "(3301)", "(3302)", "(3303)", "(3305)"]
         };
 
         internal static GS1AIData Ai_3305 { get; } = new()
@@ -2320,7 +2320,7 @@
             Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3300)", "(3301)", "(3302)", "(3303)", "(3304)", "(3305)"]
+            ListInvalidAppId = ["(3300)", "(3301)", "(3302)", "(3303)", "(3304)"]
         };
 
         internal static GS1AIData Ai_3310 { get; } = new()
@@ -2334,7 +2334,7 @@
             Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3310)", "(3311)", "(3312)", "(3313)", "(3314)", "(3315)"]
+            ListInvalidAppId = ["(3311)", "(3312)", "(3313)", "(3314)", "(3315)"]
         };
 
         internal static GS1AIData Ai_3311 { get; } = new()
@@ -2348,7 +2348,7 @@
             Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3310)", "(3311)", "(3312)", "(3313)", "(3314)", "(3315)"]
+            ListInvalidAppId = ["(3310)", "(3312)", "(3313)", "(3314)", "(3315)"]
         };
 
         internal static GS1AIData Ai_3312 { get; } = new()
@@ -2362,7 +2362,7 @@
             Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3310)", "(3311)", "(3312)", "(3313)", "(3314)", "(3315)"]
+            ListInvalidAppId = ["(3310)", "(3311)", "(3313)", "(3314)", "(3315)"]
         };
 
         internal static GS1AIData Ai_3313 { get; } = new()
@@ -2376,7 +2376,7 @@
             Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3310)", "(3311)", "(3312)", "(3313)", "(3314)", "(3315)"]
+            ListInvalidAppId = ["(3310)", "(3311)", "(3312)", "(3314)", "(3315)"]
         };
 
         internal static GS1AIData Ai_3314 { get; } = new()
@@ -2390,7 +2390,7 @@
             Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3310)", "(3311)", "(3312)", "(3313)", "(3314)", "(3315)"]
+            ListInvalidAppId = ["(3310)", "(3311)", "(3312)", "(3313)", "(3315)"]
         };
 
         internal static GS1AIData Ai_3315 { get; } = new()
@@ -2404,7 +2404,7 @@
             Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3310)", "(3311)", "(3312)", "(3313)", "(3314)", "(3315)"]
+            ListInvalidAppId = ["(3310)", "(3311)", "(3312)", "(3313)", "(3314)"]
         };
 
         internal static GS1AIData Ai_3320 { get; } = new()
@@ -2418,7 +2418,7 @@
             Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3320)", "(3321)", "(3322)", "(3323)", "(3324)", "(3325)"]
+            ListInvalidAppId = ["(3321)", "(3322)", "(3323)", "(3324)", "(3325)"]
         };
 
         internal static GS1AIData Ai_3321 { get; } = new()
@@ -2432,7 +2432,7 @@
             Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3320)", "(3321)", "(3322)", "(3323)", "(3324)", "(3325)"]
+            ListInvalidAppId = ["(3320)", "(3322)", "(3323)", "(3324)", "(3325)"]
         };
 
         internal static GS1AIData Ai_3322 { get; } = new()
@@ -2446,7 +2446,7 @@
             Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3320)", "(3321)", "(3322)", "(3323)", "(3324)", "(3325)"]
+            ListInvalidAppId = ["(3320)", "(3321)", "(3323)", "(3324)", "(3325)"]
         };
 
         internal static GS1AIData Ai_3323 { get; } = new()
@@ -2460,7 +2460,7 @@
             Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3320)", "(3321)", "(3322)", "(3323)", "(3324)", "(3325)"]
+            ListInvalidAppId = ["(3320)", "(3321)", "(3322)", "(3324)", "(3325)"]
         };
 
         internal static GS1AIData Ai_3324 { get; } = new()
@@ -2474,7 +2474,7 @@
             Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3320)", "(3321)", "(3322)", "(3323)", "(3324)", "(3325)"]
+            ListInvalidAppId = ["(3320)", "(3321)", "(3322)", "(3323)", "(3325)"]
         };
 
         internal static GS1AIData Ai_3325 { get; } = new()
@@ -2488,7 +2488,7 @@
             Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3320)", "(3321)", "(3322)", "(3323)", "(3324)", "(3325)"]
+            ListInvalidAppId = ["(3320)", "(3321)", "(3322)", "(3323)", "(3324)"]
         };
 
         internal static GS1AIData Ai_3330 { get; } = new()
@@ -2502,7 +2502,7 @@
             Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3330)", "(3331)", "(3332)", "(3333)", "(3334)", "(3335)"]
+            ListInvalidAppId = ["(3331)", "(3332)", "(3333)", "(3334)", "(3335)"]
         };
 
         internal static GS1AIData Ai_3331 { get; } = new()
@@ -2516,7 +2516,7 @@
             Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3330)", "(3331)", "(3332)", "(3333)", "(3334)", "(3335)"]
+            ListInvalidAppId = ["(3330)", "(3332)", "(3333)", "(3334)", "(3335)"]
         };
 
         internal static GS1AIData Ai_3332 { get; } = new()
@@ -2530,7 +2530,7 @@
             Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3330)", "(3331)", "(3332)", "(3333)", "(3334)", "(3335)"]
+            ListInvalidAppId = ["(3330)", "(3331)", "(3333)", "(3334)", "(3335)"]
         };
 
         internal static GS1AIData Ai_3333 { get; } = new()
@@ -2544,7 +2544,7 @@
             Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3330)", "(3331)", "(3332)", "(3333)", "(3334)", "(3335)"]
+            ListInvalidAppId = ["(3330)", "(3331)", "(3332)", "(3334)", "(3335)"]
         };
 
         internal static GS1AIData Ai_3334 { get; } = new()
@@ -2558,7 +2558,7 @@
             Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3330)", "(3331)", "(3332)", "(3333)", "(3334)", "(3335)"]
+            ListInvalidAppId = ["(3330)", "(3331)", "(3332)", "(3333)", "(3335)"]
         };
 
         internal static GS1AIData Ai_3335 { get; } = new()
@@ -2572,7 +2572,7 @@
             Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3330)", "(3331)", "(3332)", "(3333)", "(3334)", "(3335)"]
+            ListInvalidAppId = ["(3330)", "(3331)", "(3332)", "(3333)", "(3334)"]
         };
 
         internal static GS1AIData Ai_3340 { get; } = new()
@@ -2586,7 +2586,7 @@
             Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3340)", "(3341)", "(3342)", "(3343)", "(3344)", "(3345)"]
+            ListInvalidAppId = ["(3341)", "(3342)", "(3343)", "(3344)", "(3345)"]
         };
 
         internal static GS1AIData Ai_3341 { get; } = new()
@@ -2600,7 +2600,7 @@
             Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3340)", "(3341)", "(3342)", "(3343)", "(3344)", "(3345)"]
+            ListInvalidAppId = ["(3340)", "(3342)", "(3343)", "(3344)", "(3345)"]
         };
 
         internal static GS1AIData Ai_3342 { get; } = new()
@@ -2614,7 +2614,7 @@
             Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3340)", "(3341)", "(3342)", "(3343)", "(3344)", "(3345)"]
+            ListInvalidAppId = ["(3340)", "(3341)", "(3343)", "(3344)", "(3345)"]
         };
 
         internal static GS1AIData Ai_3343 { get; } = new()
@@ -2628,7 +2628,7 @@
             Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3340)", "(3341)", "(3342)", "(3343)", "(3344)", "(3345)"]
+            ListInvalidAppId = ["(3340)", "(3341)", "(3342)", "(3344)", "(3345)"]
         };
 
         internal static GS1AIData Ai_3344 { get; } = new()
@@ -2642,7 +2642,7 @@
             Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3340)", "(3341)", "(3342)", "(3343)", "(3344)", "(3345)"]
+            ListInvalidAppId = ["(3340)", "(3341)", "(3342)", "(3343)", "(3345)"]
         };
 
         internal static GS1AIData Ai_3345 { get; } = new()
@@ -2656,7 +2656,7 @@
             Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3340)", "(3341)", "(3342)", "(3343)", "(3344)", "(3345)"]
+            ListInvalidAppId = ["(3340)", "(3341)", "(3342)", "(3343)", "(3344)"]
         };
 
         internal static GS1AIData Ai_3350 { get; } = new()
@@ -2670,7 +2670,7 @@
             Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3350)", "(3351)", "(3352)", "(3353)", "(3354)", "(3355)"]
+            ListInvalidAppId = ["(3351)", "(3352)", "(3353)", "(3354)", "(3355)"]
         };
 
         internal static GS1AIData Ai_3351 { get; } = new()
@@ -2684,7 +2684,7 @@
             Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3350)", "(3351)", "(3352)", "(3353)", "(3354)", "(3355)"]
+            ListInvalidAppId = ["(3350)", "(3352)", "(3353)", "(3354)", "(3355)"]
         };
 
         internal static GS1AIData Ai_3352 { get; } = new()
@@ -2698,7 +2698,7 @@
             Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3350)", "(3351)", "(3352)", "(3353)", "(3354)", "(3355)"]
+            ListInvalidAppId = ["(3350)", "(3351)", "(3353)", "(3354)", "(3355)"]
         };
 
         internal static GS1AIData Ai_3353 { get; } = new()
@@ -2712,7 +2712,7 @@
             Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3350)", "(3351)", "(3352)", "(3353)", "(3354)", "(3355)"]
+            ListInvalidAppId = ["(3350)", "(3351)", "(3352)", "(3354)", "(3355)"]
         };
 
         internal static GS1AIData Ai_3354 { get; } = new()
@@ -2726,7 +2726,7 @@
             Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3350)", "(3351)", "(3352)", "(3353)", "(3354)", "(3355)"]
+            ListInvalidAppId = ["(3350)", "(3351)", "(3352)", "(3353)", "(3355)"]
         };
 
         internal static GS1AIData Ai_3355 { get; } = new()
@@ -2740,7 +2740,7 @@
             Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3350)", "(3351)", "(3352)", "(3353)", "(3354)", "(3355)"]
+            ListInvalidAppId = ["(3350)", "(3351)", "(3352)", "(3353)", "(3354)"]
         };
 
         internal static GS1AIData Ai_3360 { get; } = new()
@@ -2754,7 +2754,7 @@
             Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3360)", "(3361)", "(3362)", "(3363)", "(3364)", "(3365)"]
+            ListInvalidAppId = ["(3361)", "(3362)", "(3363)", "(3364)", "(3365)"]
         };
 
         internal static GS1AIData Ai_3361 { get; } = new()
@@ -2768,7 +2768,7 @@
             Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3360)", "(3361)", "(3362)", "(3363)", "(3364)", "(3365)"]
+            ListInvalidAppId = ["(3360)", "(3362)", "(3363)", "(3364)", "(3365)"]
         };
 
         internal static GS1AIData Ai_3362 { get; } = new()
@@ -2782,7 +2782,7 @@
             Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3360)", "(3361)", "(3362)", "(3363)", "(3364)", "(3365)"]
+            ListInvalidAppId = ["(3360)", "(3361)", "(3363)", "(3364)", "(3365)"]
         };
 
         internal static GS1AIData Ai_3363 { get; } = new()
@@ -2796,7 +2796,7 @@
             Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3360)", "(3361)", "(3362)", "(3363)", "(3364)", "(3365)"]
+            ListInvalidAppId = ["(3360)", "(3361)", "(3362)", "(3364)", "(3365)"]
         };
 
         internal static GS1AIData Ai_3364 { get; } = new()
@@ -2810,7 +2810,7 @@
             Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3360)", "(3361)", "(3362)", "(3363)", "(3364)", "(3365)"]
+            ListInvalidAppId = ["(3360)", "(3361)", "(3362)", "(3363)", "(3365)"]
         };
 
         internal static GS1AIData Ai_3365 { get; } = new()
@@ -2824,7 +2824,7 @@
             Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(00)", "(01)"],
-            ListInvalidAppId = ["(3360)", "(3361)", "(3362)", "(3363)", "(3364)", "(3365)"]
+            ListInvalidAppId = ["(3360)", "(3361)", "(3362)", "(3363)", "(3364)"]
         };
 
         internal static GS1AIData Ai_3370 { get; } = new()
@@ -2838,7 +2838,7 @@
             Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"],
-            ListInvalidAppId = ["(3370)", "(3371)", "(3372)", "(3373)", "(3374)", "(3375)"]
+            ListInvalidAppId = ["(3371)", "(3372)", "(3373)", "(3374)", "(3375)"]
         };
 
         internal static GS1AIData Ai_3371 { get; } = new()
@@ -2852,7 +2852,7 @@
             Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"],
-            ListInvalidAppId = ["(3370)", "(3371)", "(3372)", "(3373)", "(3374)", "(3375)"]
+            ListInvalidAppId = ["(3370)", "(3372)", "(3373)", "(3374)", "(3375)"]
         };
 
         internal static GS1AIData Ai_3372 { get; } = new()
@@ -2866,7 +2866,7 @@
             Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"],
-            ListInvalidAppId = ["(3370)", "(3371)", "(3372)", "(3373)", "(3374)", "(3375)"]
+            ListInvalidAppId = ["(3370)", "(3371)", "(3373)", "(3374)", "(3375)"]
         };
 
         internal static GS1AIData Ai_3373 { get; } = new()
@@ -2880,7 +2880,7 @@
             Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"],
-            ListInvalidAppId = ["(3370)", "(3371)", "(3372)", "(3373)", "(3374)", "(3375)"]
+            ListInvalidAppId = ["(3370)", "(3371)", "(3372)", "(3374)", "(3375)"]
         };
 
         internal static GS1AIData Ai_3374 { get; } = new()
@@ -2894,7 +2894,7 @@
             Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"],
-            ListInvalidAppId = ["(3370)", "(3371)", "(3372)", "(3373)", "(3374)", "(3375)"]
+            ListInvalidAppId = ["(3370)", "(3371)", "(3372)", "(3373)", "(3375)"]
         };
 
         internal static GS1AIData Ai_3375 { get; } = new()
@@ -2908,7 +2908,7 @@
             Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"],
-            ListInvalidAppId = ["(3370)", "(3371)", "(3372)", "(3373)", "(3374)", "(3375)"]
+            ListInvalidAppId = ["(3370)", "(3371)", "(3372)", "(3373)", "(3374)"]
         };
 
         internal static GS1AIData Ai_3400 { get; } = new()
