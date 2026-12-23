@@ -1,6 +1,6 @@
 ﻿namespace BarcodeGenerator
 {
-    // Using a class for GS1 AI data because the type contains nested GS1AIData values.
+    // Using a class or struct for GS1 AI data because the type contains nested GS1AIData values.
     // https://ref.gs1.org/ai/
     internal struct GS1AIData
     {
@@ -5727,7 +5727,7 @@
             ListInvalidAppId = ["3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
-        internal static GS1AIData Ai_39310 { get; } = new()
+        internal static GS1AIData Ai_3931 { get; } = new()
         {
             Ai = "3931",
             Description = "Amount payable for a variable measure trade item and ISO currency code",
@@ -7037,6 +7037,32 @@
             ListInvalidAppId = ["7253", "7254", "7255", "7259"]
         };
 
+        internal static GS1AIData Ai_7257 { get; } = new()
+        {
+            Ai = "7257",
+            Description = "Address of person",
+            Title = "PERSON ADDR",
+            Format = "X..70",
+            Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
+            Fnc1Required = true,
+            Mandatory = "8018",
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["8018"]
+        };
+
+        internal static GS1AIData Ai_7258 { get; } = new()
+        {
+            Ai = "7258",
+            Description = "Baby birth sequence",
+            Title = "BIRTH SEQUENCE",
+            Format = "N1+X1+N1",
+            Regex = @"(\d[/]\d)",
+            Fnc1Required = true,
+            Mandatory = "8018 AND 7259",
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["8018", "7259"]
+        };
+
         internal static GS1AIData Ai_7259 { get; } = new()
         {
             Ai = "7259",
@@ -7218,7 +7244,7 @@
             DataAttribute = true
         };
 
-        internal static GS1AIData Ai_8017 { get; } = new()
+    internal static GS1AIData Ai_8017 { get; } = new()
         {
             Ai = "8017",
             Description = "Global Service Relation Number to identify the relationship between an organisation offering services and the provider of services",
