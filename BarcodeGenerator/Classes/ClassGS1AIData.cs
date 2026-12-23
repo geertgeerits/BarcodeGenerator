@@ -819,10 +819,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            Invalid = "3100 OR 3101 OR 3102 OR 3103 OR 3104 OR 3105",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3101", "3102", "3103", "3104", "3105"]
+            ListInvalidAppId = ["3100", "3101", "3102", "3103", "3104", "3105"]
         };
 
         internal static GS1AIData Ai_3101 { get; } = new()
@@ -833,10 +833,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            Invalid = "3100 OR 3101 OR 3102 OR 3103 OR 3104 OR 3105",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3101", "3102", "3103", "3104", "3105"]
+            ListInvalidAppId = ["3100", "3101", "3102", "3103", "3104", "3105"]
         };
 
         internal static GS1AIData Ai_3102 { get; } = new()
@@ -847,10 +847,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            Invalid = "3100 OR 3101 OR 3102 OR 3103 OR 3104 OR 3105",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3101", "3102", "3103", "3104", "3105"]
+            ListInvalidAppId = ["3100", "3101", "3102", "3103", "3104", "3105"]
         };
 
         internal static GS1AIData Ai_3103 { get; } = new()
@@ -861,10 +861,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            Invalid = "3100 OR 3101 OR 3102 OR 3103 OR 3104 OR 3105",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3101", "3102", "3103", "3104", "3105"]
+            ListInvalidAppId = ["3100", "3101", "3102", "3103", "3104", "3105"]
         };
 
         internal static GS1AIData Ai_3104 { get; } = new()
@@ -875,10 +875,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            Invalid = "3100 OR 3101 OR 3102 OR 3103 OR 3104 OR 3105",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3101", "3102", "3103", "3104", "3105"]
+            ListInvalidAppId = ["3100", "3101", "3102", "3103", "3104", "3105"]
         };
 
         internal static GS1AIData Ai_3105 { get; } = new()
@@ -889,10 +889,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3101 OR 3102 OR 3103 OR 3104 OR 3105",
+            Invalid = "3100 OR 3101 OR 3102 OR 3103 OR 3104 OR 3105",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3101", "3102", "3103", "3104", "3105"]
+            ListInvalidAppId = ["3100", "3101", "3102", "3103", "3104", "3105"]
         };
 
         internal static GS1AIData Ai_3110 { get; } = new()
@@ -903,10 +903,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3111", "3112", "3113", "3114", "3115"]
+            ListInvalidAppId = ["3110", "3111", "3112", "3113", "3114", "3115"]
         };
 
         internal static GS1AIData Ai_3111 { get; } = new()
@@ -917,10 +917,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3111", "3112", "3113", "3114", "3115"]
+            ListInvalidAppId = ["3110", "3111", "3112", "3113", "3114", "3115"]
         };
 
         internal static GS1AIData Ai_3112 { get; } = new()
@@ -931,10 +931,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3111", "3112", "3113", "3114", "3115"]
+            ListInvalidAppId = ["3110", "3111", "3112", "3113", "3114", "3115"]
         };
 
         internal static GS1AIData Ai_3113 { get; } = new()
@@ -945,10 +945,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3111", "3112", "3113", "3114", "3115"]
+            ListInvalidAppId = ["3110", "3111", "3112", "3113", "3114", "3115"]
         };
 
         internal static GS1AIData Ai_3114 { get; } = new()
@@ -959,7 +959,7 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
             ListInvalidAppId = ["3111", "3112", "3113", "3114", "3115"]
@@ -973,10 +973,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3111 OR 3112 OR 3113 OR 3114 OR 3115",
+            Invalid = "3110 OR 3111 OR 3112 OR 3113 OR 3114 OR 3115",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3111", "3112", "3113", "3114", "3115"]
+            ListInvalidAppId = ["3110", "3111", "3112", "3113", "3114", "3115"]
         };
 
         internal static GS1AIData Ai_3120 { get; } = new()
@@ -987,10 +987,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3121", "3122", "3123", "3124", "3125"]
+            ListInvalidAppId = ["3120", "3121", "3122", "3123", "3124", "3125"]
         };
 
         internal static GS1AIData Ai_3121 { get; } = new()
@@ -1001,10 +1001,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3121", "3122", "3123", "3124", "3125"]
+            ListInvalidAppId = ["3120", "3121", "3122", "3123", "3124", "3125"]
         };
 
         internal static GS1AIData Ai_3122 { get; } = new()
@@ -1015,10 +1015,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3121", "3122", "3123", "3124", "3125"]
+            ListInvalidAppId = ["3120", "3121", "3122", "3123", "3124", "3125"]
         };
 
         internal static GS1AIData Ai_3123 { get; } = new()
@@ -1029,10 +1029,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3121", "3122", "3123", "3124", "3125"]
+            ListInvalidAppId = ["3120", "3121", "3122", "3123", "3124", "3125"]
         };
 
         internal static GS1AIData Ai_3124 { get; } = new()
@@ -1043,10 +1043,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3121", "3122", "3123", "3124", "3125"]
+            ListInvalidAppId = ["3120", "3121", "3122", "3123", "3124", "3125"]
         };
 
         internal static GS1AIData Ai_3125 { get; } = new()
@@ -1057,10 +1057,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3121 OR 3122 OR 3123 OR 3124 OR 3125",
+            Invalid = "3120 OR 3121 OR 3122 OR 3123 OR 3124 OR 3125",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3121", "3122", "3123", "3124", "3125"]
+            ListInvalidAppId = ["3120", "3121", "3122", "3123", "3124", "3125"]
         };
 
         internal static GS1AIData Ai_3130 { get; } = new()
@@ -1071,10 +1071,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3131", "3132", "3133", "3134", "3135"]
+            ListInvalidAppId = ["3130", "3131", "3132", "3133", "3134", "3135"]
         };
 
         internal static GS1AIData Ai_3131 { get; } = new()
@@ -1085,10 +1085,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3131", "3132", "3133", "3134", "3135"]
+            ListInvalidAppId = ["3130", "3131", "3132", "3133", "3134", "3135"]
         };
 
         internal static GS1AIData Ai_3132 { get; } = new()
@@ -1099,10 +1099,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3131", "3132", "3133", "3134", "3135"]
+            ListInvalidAppId = ["3130", "3131", "3132", "3133", "3134", "3135"]
         };
 
         internal static GS1AIData Ai_3133 { get; } = new()
@@ -1113,10 +1113,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3131", "3132", "3133", "3134", "3135"]
+            ListInvalidAppId = ["3130", "3131", "3132", "3133", "3134", "3135"]
         };
 
         internal static GS1AIData Ai_3134 { get; } = new()
@@ -1127,10 +1127,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3131", "3132", "3133", "3134", "3135"]
+            ListInvalidAppId = ["3130", "3131", "3132", "3133", "3134", "3135"]
         };
 
         internal static GS1AIData Ai_3135 { get; } = new()
@@ -1141,10 +1141,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3131 OR 3132 OR 3133 OR 3134 OR 3135",
+            Invalid = "3130 OR 3131 OR 3132 OR 3133 OR 3134 OR 3135",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3131", "3132", "3133", "3134", "3135"]
+            ListInvalidAppId = ["3130", "3131", "3132", "3133", "3134", "3135"]
         };
 
         internal static GS1AIData Ai_3140 { get; } = new()
@@ -1155,10 +1155,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3141", "3142", "3143", "3144", "3145"]
+            ListInvalidAppId = ["3140", "3141", "3142", "3143", "3144", "3145"]
         };
 
         internal static GS1AIData Ai_3141 { get; } = new()
@@ -1169,10 +1169,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3141", "3142", "3143", "3144", "3145"]
+            ListInvalidAppId = ["3140", "3141", "3142", "3143", "3144", "3145"]
         };
 
         internal static GS1AIData Ai_3142 { get; } = new()
@@ -1183,10 +1183,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3141", "3142", "3143", "3144", "3145"]
+            ListInvalidAppId = ["3140", "3141", "3142", "3143", "3144", "3145"]
         };
 
         internal static GS1AIData Ai_3143 { get; } = new()
@@ -1197,10 +1197,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3141", "3142", "3143", "3144", "3145"]
+            ListInvalidAppId = ["3140", "3141", "3142", "3143", "3144", "3145"]
         };
 
         internal static GS1AIData Ai_3144 { get; } = new()
@@ -1211,10 +1211,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3141", "3142", "3143", "3144", "3145"]
+            ListInvalidAppId = ["3140", "3141", "3142", "3143", "3144", "3145"]
         };
 
         internal static GS1AIData Ai_3145 { get; } = new()
@@ -1225,10 +1225,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3141 OR 3142 OR 3143 OR 3144 OR 3145",
+            Invalid = "3140 OR 3141 OR 3142 OR 3143 OR 3144 OR 3145",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3141", "3142", "3143", "3144", "3145"]
+            ListInvalidAppId = ["3140", "3141", "3142", "3143", "3144", "3145"]
         };
 
         internal static GS1AIData Ai_3150 { get; } = new()
@@ -1239,10 +1239,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3151", "3152", "3153", "3154", "3155"]
+            ListInvalidAppId = ["3150", "3151", "3152", "3153", "3154", "3155"]
         };
 
         internal static GS1AIData Ai_3151 { get; } = new()
@@ -1253,10 +1253,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3151", "3152", "3153", "3154", "3155"]
+            ListInvalidAppId = ["3150", "3151", "3152", "3153", "3154", "3155"]
         };
 
         internal static GS1AIData Ai_3152 { get; } = new()
@@ -1267,10 +1267,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3151", "3152", "3153", "3154", "3155"]
+            ListInvalidAppId = ["3150", "3151", "3152", "3153", "3154", "3155"]
         };
 
         internal static GS1AIData Ai_3153 { get; } = new()
@@ -1281,10 +1281,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3151", "3152", "3153", "3154", "3155"]
+            ListInvalidAppId = ["3150", "3151", "3152", "3153", "3154", "3155"]
         };
 
         internal static GS1AIData Ai_3154 { get; } = new()
@@ -1295,10 +1295,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3151", "3152", "3153", "3154", "3155"]
+            ListInvalidAppId = ["3150", "3151", "3152", "3153", "3154", "3155"]
         };
 
         internal static GS1AIData Ai_3155 { get; } = new()
@@ -1309,10 +1309,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3151 OR 3152 OR 3153 OR 3154 OR 3155",
+            Invalid = "3150 OR 3151 OR 3152 OR 3153 OR 3154 OR 3155",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3151", "3152", "3153", "3154", "3155"]
+            ListInvalidAppId = ["3150", "3151", "3152", "3153", "3154", "3155"]
         };
 
         internal static GS1AIData Ai_3160 { get; } = new()
@@ -1323,10 +1323,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3161", "3162", "3163", "3164", "3165"]
+            ListInvalidAppId = ["3160", "3161", "3162", "3163", "3164", "3165"]
         };
 
         internal static GS1AIData Ai_3161 { get; } = new()
@@ -1337,10 +1337,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3161", "3162", "3163", "3164", "3165"]
+            ListInvalidAppId = ["3160", "3161", "3162", "3163", "3164", "3165"]
         };
 
         internal static GS1AIData Ai_3162 { get; } = new()
@@ -1351,10 +1351,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3161", "3162", "3163", "3164", "3165"]
+            ListInvalidAppId = ["3160", "3161", "3162", "3163", "3164", "3165"]
         };
 
         internal static GS1AIData Ai_3163 { get; } = new()
@@ -1365,10 +1365,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3161", "3162", "3163", "3164", "3165"]
+            ListInvalidAppId = ["3160", "3161", "3162", "3163", "3164", "3165"]
         };
 
         internal static GS1AIData Ai_3164 { get; } = new()
@@ -1379,10 +1379,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3161", "3162", "3163", "3164", "3165"]
+            ListInvalidAppId = ["3160", "3161", "3162", "3163", "3164", "3165"]
         };
 
         internal static GS1AIData Ai_3165 { get; } = new()
@@ -1393,10 +1393,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3161 OR 3162 OR 3163 OR 3164 OR 3165",
+            Invalid = "3160 OR 3161 OR 3162 OR 3163 OR 3164 OR 3165",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3161", "3162", "3163", "3164", "3165"]
+            ListInvalidAppId = ["3160", "3161", "3162", "3163", "3164", "3165"]
         };
 
         internal static GS1AIData Ai_3200 { get; } = new()
@@ -1407,10 +1407,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3201", "3202", "3203", "3204", "3205"]
+            ListInvalidAppId = ["3200", "3201", "3202", "3203", "3204", "3205"]
         };
 
         internal static GS1AIData Ai_3201 { get; } = new()
@@ -1421,10 +1421,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3201", "3202", "3203", "3204", "3205"]
+            ListInvalidAppId = ["3200", "3201", "3202", "3203", "3204", "3205"]
         };
 
         internal static GS1AIData Ai_3202 { get; } = new()
@@ -1435,10 +1435,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3201", "3202", "3203", "3204", "3205"]
+            ListInvalidAppId = ["3200", "3201", "3202", "3203", "3204", "3205"]
         };
 
         internal static GS1AIData Ai_3203 { get; } = new()
@@ -1449,10 +1449,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3201", "3202", "3203", "3204", "3205"]
+            ListInvalidAppId = ["3200", "3201", "3202", "3203", "3204", "3205"]
         };
 
         internal static GS1AIData Ai_3204 { get; } = new()
@@ -1463,10 +1463,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3201", "3202", "3203", "3204", "3205"]
+            ListInvalidAppId = ["3200", "3201", "3202", "3203", "3204", "3205"]
         };
 
         internal static GS1AIData Ai_3205 { get; } = new()
@@ -1477,10 +1477,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3201 OR 3202 OR 3203 OR 3204 OR 3205",
+            Invalid = "3200 OR 3201 OR 3202 OR 3203 OR 3204 OR 3205",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3201", "3202", "3203", "3204", "3205"]
+            ListInvalidAppId = ["3200", "3201", "3202", "3203", "3204", "3205"]
         };
 
         internal static GS1AIData Ai_3210 { get; } = new()
@@ -1491,10 +1491,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3211", "3212", "3213", "3214", "3215"]
+            ListInvalidAppId = ["3210", "3211", "3212", "3213", "3214", "3215"]
         };
 
         internal static GS1AIData Ai_3211 { get; } = new()
@@ -1505,10 +1505,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3211", "3212", "3213", "3214", "3215"]
+            ListInvalidAppId = ["3210", "3211", "3212", "3213", "3214", "3215"]
         };
 
         internal static GS1AIData Ai_3212 { get; } = new()
@@ -1519,10 +1519,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3211", "3212", "3213", "3214", "3215"]
+            ListInvalidAppId = ["3210", "3211", "3212", "3213", "3214", "3215"]
         };
 
         internal static GS1AIData Ai_3213 { get; } = new()
@@ -1533,10 +1533,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3211", "3212", "3213", "3214", "3215"]
+            ListInvalidAppId = ["3210", "3211", "3212", "3213", "3214", "3215"]
         };
 
         internal static GS1AIData Ai_3214 { get; } = new()
@@ -1547,10 +1547,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3211", "3212", "3213", "3214", "3215"]
+            ListInvalidAppId = ["3210", "3211", "3212", "3213", "3214", "3215"]
         };
 
         internal static GS1AIData Ai_3215 { get; } = new()
@@ -1561,10 +1561,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3211 OR 3212 OR 3213 OR 3214 OR 3215",
+            Invalid = "3210 OR 3211 OR 3212 OR 3213 OR 3214 OR 3215",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3211", "3212", "3213", "3214", "3215"]
+            ListInvalidAppId = ["3210", "3211", "3212", "3213", "3214", "3215"]
         };
 
         internal static GS1AIData Ai_3220 { get; } = new()
@@ -1575,10 +1575,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3221", "3222", "3223", "3224", "3225"]
+            ListInvalidAppId = ["3220", "3221", "3222", "3223", "3224", "3225"]
         };
 
         internal static GS1AIData Ai_3221 { get; } = new()
@@ -1589,10 +1589,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3221", "3222", "3223", "3224", "3225"]
+            ListInvalidAppId = ["3220", "3221", "3222", "3223", "3224", "3225"]
         };
 
         internal static GS1AIData Ai_3222 { get; } = new()
@@ -1603,10 +1603,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3221", "3222", "3223", "3224", "3225"]
+            ListInvalidAppId = ["3220", "3221", "3222", "3223", "3224", "3225"]
         };
 
         internal static GS1AIData Ai_3223 { get; } = new()
@@ -1617,10 +1617,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3221", "3222", "3223", "3224", "3225"]
+            ListInvalidAppId = ["3220", "3221", "3222", "3223", "3224", "3225"]
         };
 
         internal static GS1AIData Ai_3224 { get; } = new()
@@ -1631,10 +1631,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3221", "3222", "3223", "3224", "3225"]
+            ListInvalidAppId = ["3220", "3221", "3222", "3223", "3224", "3225"]
         };
 
         internal static GS1AIData Ai_3225 { get; } = new()
@@ -1645,10 +1645,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3221 OR 3222 OR 3223 OR 3224 OR 3225",
+            Invalid = "3220 OR 3221 OR 3222 OR 3223 OR 3224 OR 3225",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3221", "3222", "3223", "3224", "3225"]
+            ListInvalidAppId = ["3220", "3221", "3222", "3223", "3224", "3225"]
         };
 
         internal static GS1AIData Ai_3230 { get; } = new()
@@ -1659,10 +1659,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3231", "3232", "3233", "3234", "3235"]
+            ListInvalidAppId = ["3230", "3231", "3232", "3233", "3234", "3235"]
         };
 
         internal static GS1AIData Ai_3231 { get; } = new()
@@ -1673,10 +1673,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3231", "3232", "3233", "3234", "3235"]
+            ListInvalidAppId = ["3230", "3231", "3232", "3233", "3234", "3235"]
         };
 
         internal static GS1AIData Ai_3232 { get; } = new()
@@ -1687,10 +1687,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3231", "3232", "3233", "3234", "3235"]
+            ListInvalidAppId = ["3230", "3231", "3232", "3233", "3234", "3235"]
         };
 
         internal static GS1AIData Ai_3233 { get; } = new()
@@ -1701,10 +1701,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3231", "3232", "3233", "3234", "3235"]
+            ListInvalidAppId = ["3230", "3231", "3232", "3233", "3234", "3235"]
         };
 
         internal static GS1AIData Ai_3234 { get; } = new()
@@ -1715,10 +1715,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3231", "3232", "3233", "3234", "3235"]
+            ListInvalidAppId = ["3230", "3231", "3232", "3233", "3234", "3235"]
         };
 
         internal static GS1AIData Ai_3235 { get; } = new()
@@ -1729,10 +1729,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3231 OR 3232 OR 3233 OR 3234 OR 3235",
+            Invalid = "3230 OR 3231 OR 3232 OR 3233 OR 3234 OR 3235",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3231", "3232", "3233", "3234", "3235"]
+            ListInvalidAppId = ["3230", "3231", "3232", "3233", "3234", "3235"]
         };
 
         internal static GS1AIData Ai_3240 { get; } = new()
@@ -1743,10 +1743,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3241", "3242", "3243", "3244", "3245"]
+            ListInvalidAppId = ["3240", "3241", "3242", "3243", "3244", "3245"]
         };
 
         internal static GS1AIData Ai_3241 { get; } = new()
@@ -1757,10 +1757,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3241", "3242", "3243", "3244", "3245"]
+            ListInvalidAppId = ["3240", "3241", "3242", "3243", "3244", "3245"]
         };
 
         internal static GS1AIData Ai_3242 { get; } = new()
@@ -1771,10 +1771,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3241", "3242", "3243", "3244", "3245"]
+            ListInvalidAppId = ["3240", "3241", "3242", "3243", "3244", "3245"]
         };
 
         internal static GS1AIData Ai_3243 { get; } = new()
@@ -1785,10 +1785,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3241", "3242", "3243", "3244", "3245"]
+            ListInvalidAppId = ["3240", "3241", "3242", "3243", "3244", "3245"]
         };
 
         internal static GS1AIData Ai_3244 { get; } = new()
@@ -1799,10 +1799,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3241", "3242", "3243", "3244", "3245"]
+            ListInvalidAppId = ["3240", "3241", "3242", "3243", "3244", "3245"]
         };
 
         internal static GS1AIData Ai_3245 { get; } = new()
@@ -1813,10 +1813,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3241 OR 3242 OR 3243 OR 3244 OR 3245",
+            Invalid = "3240 OR 3241 OR 3242 OR 3243 OR 3244 OR 3245",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3241", "3242", "3243", "3244", "3245"]
+            ListInvalidAppId = ["3240", "3241", "3242", "3243", "3244", "3245"]
         };
 
         internal static GS1AIData Ai_3250 { get; } = new()
@@ -1827,10 +1827,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3251", "3252", "3253", "3254", "3255"]
+            ListInvalidAppId = ["3250", "3251", "3252", "3253", "3254", "3255"]
         };
 
         internal static GS1AIData Ai_3251 { get; } = new()
@@ -1841,10 +1841,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3251", "3252", "3253", "3254", "3255"]
+            ListInvalidAppId = ["3250", "3251", "3252", "3253", "3254", "3255"]
         };
 
         internal static GS1AIData Ai_3252 { get; } = new()
@@ -1855,10 +1855,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3251", "3252", "3253", "3254", "3255"]
+            ListInvalidAppId = ["3250", "3251", "3252", "3253", "3254", "3255"]
         };
 
         internal static GS1AIData Ai_3253 { get; } = new()
@@ -1869,10 +1869,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3251", "3252", "3253", "3254", "3255"]
+            ListInvalidAppId = ["3250", "3251", "3252", "3253", "3254", "3255"]
         };
 
         internal static GS1AIData Ai_3254 { get; } = new()
@@ -1883,10 +1883,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3251", "3252", "3253", "3254", "3255"]
+            ListInvalidAppId = ["3250", "3251", "3252", "3253", "3254", "3255"]
         };
 
         internal static GS1AIData Ai_3255 { get; } = new()
@@ -1897,10 +1897,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3251 OR 3252 OR 3253 OR 3254 OR 3255",
+            Invalid = "3250 OR 3251 OR 3252 OR 3253 OR 3254 OR 3255",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3251", "3252", "3253", "3254", "3255"]
+            ListInvalidAppId = ["3250", "3251", "3252", "3253", "3254", "3255"]
         };
 
         internal static GS1AIData Ai_3260 { get; } = new()
@@ -1911,10 +1911,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3261", "3262", "3263", "3264", "3265"]
+            ListInvalidAppId = ["3260", "3261", "3262", "3263", "3264", "3265"]
         };
 
         internal static GS1AIData Ai_3261 { get; } = new()
@@ -1925,10 +1925,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3261", "3262", "3263", "3264", "3265"]
+            ListInvalidAppId = ["3260", "3261", "3262", "3263", "3264", "3265"]
         };
 
         internal static GS1AIData Ai_3262 { get; } = new()
@@ -1939,10 +1939,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3261", "3262", "3263", "3264", "3265"]
+            ListInvalidAppId = ["3260", "3261", "3262", "3263", "3264", "3265"]
         };
 
         internal static GS1AIData Ai_3263 { get; } = new()
@@ -1953,10 +1953,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3261", "3262", "3263", "3264", "3265"]
+            ListInvalidAppId = ["3260", "3261", "3262", "3263", "3264", "3265"]
         };
 
         internal static GS1AIData Ai_3264 { get; } = new()
@@ -1967,10 +1967,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3261", "3262", "3263", "3264", "3265"]
+            ListInvalidAppId = ["3260", "3261", "3262", "3263", "3264", "3265"]
         };
 
         internal static GS1AIData Ai_3265 { get; } = new()
@@ -1981,10 +1981,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3261 OR 3262 OR 3263 OR 3264 OR 3265",
+            Invalid = "3260 OR 3261 OR 3262 OR 3263 OR 3264 OR 3265",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3261", "3262", "3263", "3264", "3265"]
+            ListInvalidAppId = ["3260", "3261", "3262", "3263", "3264", "3265"]
         };
 
         internal static GS1AIData Ai_3270 { get; } = new()
@@ -1995,10 +1995,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3271", "3272", "3273", "3274", "3275"]
+            ListInvalidAppId = ["3270", "3271", "3272", "3273", "3274", "3275"]
         };
 
         internal static GS1AIData Ai_3271 { get; } = new()
@@ -2009,10 +2009,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3271", "3272", "3273", "3274", "3275"]
+            ListInvalidAppId = ["3270", "3271", "3272", "3273", "3274", "3275"]
         };
 
         internal static GS1AIData Ai_3272 { get; } = new()
@@ -2023,10 +2023,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3271", "3272", "3273", "3274", "3275"]
+            ListInvalidAppId = ["3270", "3271", "3272", "3273", "3274", "3275"]
         };
 
         internal static GS1AIData Ai_3273 { get; } = new()
@@ -2037,10 +2037,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3271", "3272", "3273", "3274", "3275"]
+            ListInvalidAppId = ["3270", "3271", "3272", "3273", "3274", "3275"]
         };
 
         internal static GS1AIData Ai_3274 { get; } = new()
@@ -2051,10 +2051,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3271", "3272", "3273", "3274", "3275"]
+            ListInvalidAppId = ["3270", "3271", "3272", "3273", "3274", "3275"]
         };
 
         internal static GS1AIData Ai_3275 { get; } = new()
@@ -2065,10 +2065,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3271 OR 3272 OR 3273 OR 3274 OR 3275",
+            Invalid = "3270 OR 3271 OR 3272 OR 3273 OR 3274 OR 3275",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3271", "3272", "3273", "3274", "3275"]
+            ListInvalidAppId = ["3270", "3271", "3272", "3273", "3274", "3275"]
         };
 
         internal static GS1AIData Ai_3280 { get; } = new()
@@ -2079,10 +2079,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3281", "3282", "3283", "3284", "3285"]
+            ListInvalidAppId = ["3280", "3281", "3282", "3283", "3284", "3285"]
         };
 
         internal static GS1AIData Ai_3281 { get; } = new()
@@ -2093,10 +2093,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3281", "3282", "3283", "3284", "3285"]
+            ListInvalidAppId = ["3280", "3281", "3282", "3283", "3284", "3285"]
         };
 
         internal static GS1AIData Ai_3282 { get; } = new()
@@ -2107,10 +2107,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3281", "3282", "3283", "3284", "3285"]
+            ListInvalidAppId = ["3280", "3281", "3282", "3283", "3284", "3285"]
         };
 
         internal static GS1AIData Ai_3283 { get; } = new()
@@ -2121,10 +2121,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3281", "3282", "3283", "3284", "3285"]
+            ListInvalidAppId = ["3280", "3281", "3282", "3283", "3284", "3285"]
         };
 
         internal static GS1AIData Ai_3284 { get; } = new()
@@ -2135,10 +2135,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3281", "3282", "3283", "3284", "3285"]
+            ListInvalidAppId = ["3280", "3281", "3282", "3283", "3284", "3285"]
         };
 
         internal static GS1AIData Ai_3285 { get; } = new()
@@ -2149,10 +2149,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3281 OR 3282 OR 3283 OR 3284 OR 3285",
+            Invalid = "3280 OR 3281 OR 3282 OR 3283 OR 3284 OR 3285",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3281", "3282", "3283", "3284", "3285"]
+            ListInvalidAppId = ["3280", "3281", "3282", "3283", "3284", "3285"]
         };
 
         internal static GS1AIData Ai_3290 { get; } = new()
@@ -2163,10 +2163,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3291", "3292", "3293", "3294", "3295"]
+            ListInvalidAppId = ["3290", "3291", "3292", "3293", "3294", "3295"]
         };
 
         internal static GS1AIData Ai_3291 { get; } = new()
@@ -2177,10 +2177,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3291", "3292", "3293", "3294", "3295"]
+            ListInvalidAppId = ["3290", "3291", "3292", "3293", "3294", "3295"]
         };
 
         internal static GS1AIData Ai_3292 { get; } = new()
@@ -2191,10 +2191,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3291", "3292", "3293", "3294", "3295"]
+            ListInvalidAppId = ["3290", "3291", "3292", "3293", "3294", "3295"]
         };
         internal static GS1AIData Ai_3293 { get; } = new()
         {
@@ -2204,10 +2204,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3291", "3292", "3293", "3294", "3295"]
+            ListInvalidAppId = ["3290", "3291", "3292", "3293", "3294", "3295"]
         };
 
         internal static GS1AIData Ai_3294 { get; } = new()
@@ -2218,10 +2218,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3291", "3292", "3293", "3294", "3295"]
+            ListInvalidAppId = ["3290", "3291", "3292", "3293", "3294", "3295"]
         };
 
         internal static GS1AIData Ai_3295 { get; } = new()
@@ -2232,10 +2232,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3291 OR 3292 OR 3293 OR 3294 OR 3295",
+            Invalid = "3290 OR 3291 OR 3292 OR 3293 OR 3294 OR 3295",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3291", "3292", "3293", "3294", "3295"]
+            ListInvalidAppId = ["3290", "3291", "3292", "3293", "3294", "3295"]
         };
 
         internal static GS1AIData Ai_3300 { get; } = new()
@@ -2246,10 +2246,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3301", "3302", "3303", "3304", "3305"]
+            ListInvalidAppId = ["3300", "3301", "3302", "3303", "3304", "3305"]
         };
 
         internal static GS1AIData Ai_3301 { get; } = new()
@@ -2260,10 +2260,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3301", "3302", "3303", "3304", "3305"]
+            ListInvalidAppId = ["3300", "3301", "3302", "3303", "3304", "3305"]
         };
 
         internal static GS1AIData Ai_3302 { get; } = new()
@@ -2274,10 +2274,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3301", "3302", "3303", "3304", "3305"]
+            ListInvalidAppId = ["3300", "3301", "3302", "3303", "3304", "3305"]
         };
 
         internal static GS1AIData Ai_3303 { get; } = new()
@@ -2288,10 +2288,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3301", "3302", "3303", "3304", "3305"]
+            ListInvalidAppId = ["3300", "3301", "3302", "3303", "3304", "3305"]
         };
 
         internal static GS1AIData Ai_3304 { get; } = new()
@@ -2302,10 +2302,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3301", "3302", "3303", "3304", "3305"]
+            ListInvalidAppId = ["3300", "3301", "3302", "3303", "3304", "3305"]
         };
 
         internal static GS1AIData Ai_3305 { get; } = new()
@@ -2316,10 +2316,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3301 OR 3302 OR 3303 OR 3304 OR 3305",
+            Invalid = "3300 OR 3301 OR 3302 OR 3303 OR 3304 OR 3305",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3301", "3302", "3303", "3304", "3305"]
+            ListInvalidAppId = ["3300", "3301", "3302", "3303", "3304", "3305"]
         };
 
         internal static GS1AIData Ai_3310 { get; } = new()
@@ -2330,10 +2330,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3311", "3312", "3313", "3314", "3315"]
+            ListInvalidAppId = ["3310", "3311", "3312", "3313", "3314", "3315"]
         };
 
         internal static GS1AIData Ai_3311 { get; } = new()
@@ -2344,10 +2344,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3311", "3312", "3313", "3314", "3315"]
+            ListInvalidAppId = ["3310", "3311", "3312", "3313", "3314", "3315"]
         };
 
         internal static GS1AIData Ai_3312 { get; } = new()
@@ -2358,10 +2358,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3311", "3312", "3313", "3314", "3315"]
+            ListInvalidAppId = ["3310", "3311", "3312", "3313", "3314", "3315"]
         };
 
         internal static GS1AIData Ai_3313 { get; } = new()
@@ -2372,10 +2372,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3311", "3312", "3313", "3314", "3315"]
+            ListInvalidAppId = ["3310", "3311", "3312", "3313", "3314", "3315"]
         };
 
         internal static GS1AIData Ai_3314 { get; } = new()
@@ -2386,10 +2386,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3311", "3312", "3313", "3314", "3315"]
+            ListInvalidAppId = ["3310", "3311", "3312", "3313", "3314", "3315"]
         };
 
         internal static GS1AIData Ai_3315 { get; } = new()
@@ -2400,10 +2400,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3311 OR 3312 OR 3313 OR 3314 OR 3315",
+            Invalid = "3310 OR 3311 OR 3312 OR 3313 OR 3314 OR 3315",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3311", "3312", "3313", "3314", "3315"]
+            ListInvalidAppId = ["3310", "3311", "3312", "3313", "3314", "3315"]
         };
 
         internal static GS1AIData Ai_3320 { get; } = new()
@@ -2414,10 +2414,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3321", "3322", "3323", "3324", "3325"]
+            ListInvalidAppId = ["3320", "3321", "3322", "3323", "3324", "3325"]
         };
 
         internal static GS1AIData Ai_3321 { get; } = new()
@@ -2428,10 +2428,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3321", "3322", "3323", "3324", "3325"]
+            ListInvalidAppId = ["3320", "3321", "3322", "3323", "3324", "3325"]
         };
 
         internal static GS1AIData Ai_3322 { get; } = new()
@@ -2442,10 +2442,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3321", "3322", "3323", "3324", "3325"]
+            ListInvalidAppId = ["3320", "3321", "3322", "3323", "3324", "3325"]
         };
 
         internal static GS1AIData Ai_3323 { get; } = new()
@@ -2456,10 +2456,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3321", "3322", "3323", "3324", "3325"]
+            ListInvalidAppId = ["3320", "3321", "3322", "3323", "3324", "3325"]
         };
 
         internal static GS1AIData Ai_3324 { get; } = new()
@@ -2470,10 +2470,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3321", "3322", "3323", "3324", "3325"]
+            ListInvalidAppId = ["3320", "3321", "3322", "3323", "3324", "3325"]
         };
 
         internal static GS1AIData Ai_3325 { get; } = new()
@@ -2484,10 +2484,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3321 OR 3322 OR 3323 OR 3324 OR 3325",
+            Invalid = "3320 OR 3321 OR 3322 OR 3323 OR 3324 OR 3325",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3321", "3322", "3323", "3324", "3325"]
+            ListInvalidAppId = ["3320", "3321", "3322", "3323", "3324", "3325"]
         };
 
         internal static GS1AIData Ai_3330 { get; } = new()
@@ -2498,10 +2498,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3331", "3332", "3333", "3334", "3335"]
+            ListInvalidAppId = ["3330", "3331", "3332", "3333", "3334", "3335"]
         };
 
         internal static GS1AIData Ai_3331 { get; } = new()
@@ -2512,10 +2512,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3331", "3332", "3333", "3334", "3335"]
+            ListInvalidAppId = ["3330", "3331", "3332", "3333", "3334", "3335"]
         };
 
         internal static GS1AIData Ai_3332 { get; } = new()
@@ -2526,10 +2526,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3331", "3332", "3333", "3334", "3335"]
+            ListInvalidAppId = ["3330", "3331", "3332", "3333", "3334", "3335"]
         };
 
         internal static GS1AIData Ai_3333 { get; } = new()
@@ -2540,10 +2540,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3331", "3332", "3333", "3334", "3335"]
+            ListInvalidAppId = ["3330", "3331", "3332", "3333", "3334", "3335"]
         };
 
         internal static GS1AIData Ai_3334 { get; } = new()
@@ -2554,10 +2554,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3331", "3332", "3333", "3334", "3335"]
+            ListInvalidAppId = ["3330", "3331", "3332", "3333", "3334", "3335"]
         };
 
         internal static GS1AIData Ai_3335 { get; } = new()
@@ -2568,10 +2568,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3331 OR 3332 OR 3333 OR 3334 OR 3335",
+            Invalid = "3330 OR 3331 OR 3332 OR 3333 OR 3334 OR 3335",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3331", "3332", "3333", "3334", "3335"]
+            ListInvalidAppId = ["3330", "3331", "3332", "3333", "3334", "3335"]
         };
 
         internal static GS1AIData Ai_3340 { get; } = new()
@@ -2582,10 +2582,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3341", "3342", "3343", "3344", "3345"]
+            ListInvalidAppId = ["3340", "3341", "3342", "3343", "3344", "3345"]
         };
 
         internal static GS1AIData Ai_3341 { get; } = new()
@@ -2596,10 +2596,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3341", "3342", "3343", "3344", "3345"]
+            ListInvalidAppId = ["3340", "3341", "3342", "3343", "3344", "3345"]
         };
 
         internal static GS1AIData Ai_3342 { get; } = new()
@@ -2610,10 +2610,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3341", "3342", "3343", "3344", "3345"]
+            ListInvalidAppId = ["3340", "3341", "3342", "3343", "3344", "3345"]
         };
 
         internal static GS1AIData Ai_3343 { get; } = new()
@@ -2624,10 +2624,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3341", "3342", "3343", "3344", "3345"]
+            ListInvalidAppId = ["3340", "3341", "3342", "3343", "3344", "3345"]
         };
 
         internal static GS1AIData Ai_3344 { get; } = new()
@@ -2638,10 +2638,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3341", "3342", "3343", "3344", "3345"]
+            ListInvalidAppId = ["3340", "3341", "3342", "3343", "3344", "3345"]
         };
 
         internal static GS1AIData Ai_3345 { get; } = new()
@@ -2652,10 +2652,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3341 OR 3342 OR 3343 OR 3344 OR 3345",
+            Invalid = "3340 OR 3341 OR 3342 OR 3343 OR 3344 OR 3345",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3341", "3342", "3343", "3344", "3345"]
+            ListInvalidAppId = ["3340", "3341", "3342", "3343", "3344", "3345"]
         };
 
         internal static GS1AIData Ai_3350 { get; } = new()
@@ -2666,10 +2666,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3351", "3352", "3353", "3354", "3355"]
+            ListInvalidAppId = ["3350", "3351", "3352", "3353", "3354", "3355"]
         };
 
         internal static GS1AIData Ai_3351 { get; } = new()
@@ -2680,10 +2680,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3351", "3352", "3353", "3354", "3355"]
+            ListInvalidAppId = ["3350", "3351", "3352", "3353", "3354", "3355"]
         };
 
         internal static GS1AIData Ai_3352 { get; } = new()
@@ -2694,10 +2694,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3351", "3352", "3353", "3354", "3355"]
+            ListInvalidAppId = ["3350", "3351", "3352", "3353", "3354", "3355"]
         };
 
         internal static GS1AIData Ai_3353 { get; } = new()
@@ -2708,10 +2708,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3351", "3352", "3353", "3354", "3355"]
+            ListInvalidAppId = ["3350", "3351", "3352", "3353", "3354", "3355"]
         };
 
         internal static GS1AIData Ai_3354 { get; } = new()
@@ -2722,10 +2722,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3351", "3352", "3353", "3354", "3355"]
+            ListInvalidAppId = ["3350", "3351", "3352", "3353", "3354", "3355"]
         };
 
         internal static GS1AIData Ai_3355 { get; } = new()
@@ -2736,10 +2736,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3351 OR 3352 OR 3353 OR 3354 OR 3355",
+            Invalid = "3350 OR 3351 OR 3352 OR 3353 OR 3354 OR 3355",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3351", "3352", "3353", "3354", "3355"]
+            ListInvalidAppId = ["3350", "3351", "3352", "3353", "3354", "3355"]
         };
 
         internal static GS1AIData Ai_3360 { get; } = new()
@@ -2750,10 +2750,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3361", "3362", "3363", "3364", "3365"]
+            ListInvalidAppId = ["3360", "3361", "3362", "3363", "3364", "3365"]
         };
 
         internal static GS1AIData Ai_3361 { get; } = new()
@@ -2764,10 +2764,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3361", "3362", "3363", "3364", "3365"]
+            ListInvalidAppId = ["3360", "3361", "3362", "3363", "3364", "3365"]
         };
 
         internal static GS1AIData Ai_3362 { get; } = new()
@@ -2778,10 +2778,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3361", "3362", "3363", "3364", "3365"]
+            ListInvalidAppId = ["3360", "3361", "3362", "3363", "3364", "3365"]
         };
 
         internal static GS1AIData Ai_3363 { get; } = new()
@@ -2792,10 +2792,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3361", "3362", "3363", "3364", "3365"]
+            ListInvalidAppId = ["3360", "3361", "3362", "3363", "3364", "3365"]
         };
 
         internal static GS1AIData Ai_3364 { get; } = new()
@@ -2806,10 +2806,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3361", "3362", "3363", "3364", "3365"]
+            ListInvalidAppId = ["3360", "3361", "3362", "3363", "3364", "3365"]
         };
 
         internal static GS1AIData Ai_3365 { get; } = new()
@@ -2820,10 +2820,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3361 OR 3362 OR 3363 OR 3364 OR 3365",
+            Invalid = "3360 OR 3361 OR 3362 OR 3363 OR 3364 OR 3365",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3361", "3362", "3363", "3364", "3365"]
+            ListInvalidAppId = ["3360", "3361", "3362", "3363", "3364", "3365"]
         };
 
         internal static GS1AIData Ai_3370 { get; } = new()
@@ -2834,10 +2834,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "01",
-            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["01"],
-            ListInvalidAppId = ["3371", "3372", "3373", "3374", "3375"]
+            ListInvalidAppId = ["3370", "3371", "3372", "3373", "3374", "3375"]
         };
 
         internal static GS1AIData Ai_3371 { get; } = new()
@@ -2848,10 +2848,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "01",
-            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["01"],
-            ListInvalidAppId = ["3371", "3372", "3373", "3374", "3375"]
+            ListInvalidAppId = ["3370", "3371", "3372", "3373", "3374", "3375"]
         };
 
         internal static GS1AIData Ai_3372 { get; } = new()
@@ -2862,10 +2862,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "01",
-            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["01"],
-            ListInvalidAppId = ["3371", "3372", "3373", "3374", "3375"]
+            ListInvalidAppId = ["3370", "3371", "3372", "3373", "3374", "3375"]
         };
 
         internal static GS1AIData Ai_3373 { get; } = new()
@@ -2876,10 +2876,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "01",
-            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["01"],
-            ListInvalidAppId = ["3371", "3372", "3373", "3374", "3375"]
+            ListInvalidAppId = ["3370", "3371", "3372", "3373", "3374", "3375"]
         };
 
         internal static GS1AIData Ai_3374 { get; } = new()
@@ -2890,10 +2890,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "01",
-            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["01"],
-            ListInvalidAppId = ["3371", "3372", "3373", "3374", "3375"]
+            ListInvalidAppId = ["3370", "3371", "3372", "3373", "3374", "3375"]
         };
 
         internal static GS1AIData Ai_3375 { get; } = new()
@@ -2904,10 +2904,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "01",
-            Invalid = "3371 OR 3372 OR 3373 OR 3374 OR 3375",
+            Invalid = "3370 OR 3371 OR 3372 OR 3373 OR 3374 OR 3375",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["01"],
-            ListInvalidAppId = ["3371", "3372", "3373", "3374", "3375"]
+            ListInvalidAppId = ["3370", "3371", "3372", "3373", "3374", "3375"]
         };
 
         internal static GS1AIData Ai_3400 { get; } = new()
@@ -2918,10 +2918,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            Invalid = "3400 OR 3401 OR 3402 OR 3403 OR 3404 OR 3405",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3401", "3402", "3403", "3404", "3405"]
+            ListInvalidAppId = ["3400", "3401", "3402", "3403", "3404", "3405"]
         };
 
         internal static GS1AIData Ai_3401 { get; } = new()
@@ -2932,10 +2932,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            Invalid = "3400 OR 3401 OR 3402 OR 3403 OR 3404 OR 3405",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3401", "3402", "3403", "3404", "3405"]
+            ListInvalidAppId = ["3400", "3401", "3402", "3403", "3404", "3405"]
         };
 
         internal static GS1AIData Ai_3402 { get; } = new()
@@ -2946,10 +2946,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            Invalid = "3400 OR 3401 OR 3402 OR 3403 OR 3404 OR 3405",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3401", "3402", "3403", "3404", "3405"]
+            ListInvalidAppId = ["3400", "3401", "3402", "3403", "3404", "3405"]
         };
 
         internal static GS1AIData Ai_3403 { get; } = new()
@@ -2960,10 +2960,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            Invalid = "3400 OR 3401 OR 3402 OR 3403 OR 3404 OR 3405",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3401", "3402", "3403", "3404", "3405"]
+            ListInvalidAppId = ["3400", "3401", "3402", "3403", "3404", "3405"]
         };
 
         internal static GS1AIData Ai_3404 { get; } = new()
@@ -2974,10 +2974,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            Invalid = "3400 OR 3401 OR 3402 OR 3403 OR 3404 OR 3405",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3401", "3402", "3403", "3404", "3405"]
+            ListInvalidAppId = ["3400", "3401", "3402", "3403", "3404", "3405"]
         };
 
         internal static GS1AIData Ai_3405 { get; } = new()
@@ -2988,10 +2988,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3401 OR 3402 OR 3403 OR 3404 OR 3405",
+            Invalid = "3400 OR 3401 OR 3402 OR 3403 OR 3404 OR 3405",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3401", "3402", "3403", "3404", "3405"]
+            ListInvalidAppId = ["3400", "3401", "3402", "3403", "3404", "3405"]
         };
 
         internal static GS1AIData Ai_3410 { get; } = new()
@@ -3002,10 +3002,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            Invalid = "3410 OR 3411 OR 3412 OR 3413 OR 3414 OR 3415",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3411", "3412", "3413", "3414", "3415"]
+            ListInvalidAppId = ["3410", "3411", "3412", "3413", "3414", "3415"]
         };
 
         internal static GS1AIData Ai_3411 { get; } = new()
@@ -3016,10 +3016,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            Invalid = "3410 OR 3411 OR 3412 OR 3413 OR 3414 OR 3415",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3411", "3412", "3413", "3414", "3415"]
+            ListInvalidAppId = ["3410", "3411", "3412", "3413", "3414", "3415"]
         };
 
         internal static GS1AIData Ai_3412 { get; } = new()
@@ -3030,10 +3030,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            Invalid = "3410 OR 3411 OR 3412 OR 3413 OR 3414 OR 3415",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3411", "3412", "3413", "3414", "3415"]
+            ListInvalidAppId = ["3410", "3411", "3412", "3413", "3414", "3415"]
         };
 
         internal static GS1AIData Ai_3413 { get; } = new()
@@ -3044,10 +3044,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            Invalid = "3410 OR 3411 OR 3412 OR 3413 OR 3414 OR 3415",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3411", "3412", "3413", "3414", "3415"]
+            ListInvalidAppId = ["3410", "3411", "3412", "3413", "3414", "3415"]
         };
 
         internal static GS1AIData Ai_3414 { get; } = new()
@@ -3058,10 +3058,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            Invalid = "3410 OR 3411 OR 3412 OR 3413 OR 3414 OR 3415",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3411", "3412", "3413", "3414", "3415"]
+            ListInvalidAppId = ["3410", "3411", "3412", "3413", "3414", "3415"]
         };
 
         internal static GS1AIData Ai_3415 { get; } = new()
@@ -3072,10 +3072,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3411 OR 3412 OR 3413 OR 3414 OR 3415",
+            Invalid = "3410 OR 3411 OR 3412 OR 3413 OR 3414 OR 3415",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3411", "3412", "3413", "3414", "3415"]
+            ListInvalidAppId = ["3410", "3411", "3412", "3413", "3414", "3415"]
         };
 
         internal static GS1AIData Ai_3420 { get; } = new()
@@ -3086,10 +3086,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            Invalid = "3420 OR 3421 OR 3422 OR 3423 OR 3424 OR 3425",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3421", "3422", "3423", "3424", "3425"]
+            ListInvalidAppId = ["3420", "3421", "3422", "3423", "3424", "3425"]
         };
 
         internal static GS1AIData Ai_3421 { get; } = new()
@@ -3100,10 +3100,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            Invalid = "3420 OR 3421 OR 3422 OR 3423 OR 3424 OR 3425",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3421", "3422", "3423", "3424", "3425"]
+            ListInvalidAppId = ["3420", "3421", "3422", "3423", "3424", "3425"]
         };
 
         internal static GS1AIData Ai_3422 { get; } = new()
@@ -3114,10 +3114,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            Invalid = "3420 OR 3421 OR 3422 OR 3423 OR 3424 OR 3425",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3421", "3422", "3423", "3424", "3425"]
+            ListInvalidAppId = ["3420", "3421", "3422", "3423", "3424", "3425"]
         };
 
         internal static GS1AIData Ai_3423 { get; } = new()
@@ -3128,10 +3128,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            Invalid = "3420 OR 3421 OR 3422 OR 3423 OR 3424 OR 3425",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3421", "3422", "3423", "3424", "3425"]
+            ListInvalidAppId = ["3420", "3421", "3422", "3423", "3424", "3425"]
         };
 
         internal static GS1AIData Ai_3424 { get; } = new()
@@ -3142,10 +3142,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            Invalid = "3420 OR 3421 OR 3422 OR 3423 OR 3424 OR 3425",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3421", "3422", "3423", "3424", "3425"]
+            ListInvalidAppId = ["3420", "3421", "3422", "3423", "3424", "3425"]
         };
 
         internal static GS1AIData Ai_3425 { get; } = new()
@@ -3156,10 +3156,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3421 OR 3422 OR 3423 OR 3424 OR 3425",
+            Invalid = "3420 OR 3421 OR 3422 OR 3423 OR 3424 OR 3425",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3421", "3422", "3423", "3424", "3425"]
+            ListInvalidAppId = ["3420", "3421", "3422", "3423", "3424", "3425"]
         };
 
         internal static GS1AIData Ai_3430 { get; } = new()
@@ -3170,10 +3170,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            Invalid = "3430 OR 3431 OR 3432 OR 3433 OR 3434 OR 3435",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3431", "3432", "3433", "3434", "3435"]
+            ListInvalidAppId = ["3430", "3431", "3432", "3433", "3434", "3435"]
         };
 
         internal static GS1AIData Ai_3431 { get; } = new()
@@ -3184,10 +3184,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            Invalid = "3430 OR 3431 OR 3432 OR 3433 OR 3434 OR 3435",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3431", "3432", "3433", "3434", "3435"]
+            ListInvalidAppId = ["3430", "3431", "3432", "3433", "3434", "3435"]
         };
 
         internal static GS1AIData Ai_3432 { get; } = new()
@@ -3198,10 +3198,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            Invalid = "3430 OR 3431 OR 3432 OR 3433 OR 3434 OR 3435",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3431", "3432", "3433", "3434", "3435"]
+            ListInvalidAppId = ["3430", "3431", "3432", "3433", "3434", "3435"]
         };
 
         internal static GS1AIData Ai_3433 { get; } = new()
@@ -3212,10 +3212,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            Invalid = "3430 OR 3431 OR 3432 OR 3433 OR 3434 OR 3435",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3431", "3432", "3433", "3434", "3435"]
+            ListInvalidAppId = ["3430", "3431", "3432", "3433", "3434", "3435"]
         };
 
         internal static GS1AIData Ai_3434 { get; } = new()
@@ -3226,10 +3226,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            Invalid = "3430 OR 3431 OR 3432 OR 3433 OR 3434 OR 3435",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3431", "3432", "3433", "3434", "3435"]
+            ListInvalidAppId = ["3430", "3431", "3432", "3433", "3434", "3435"]
         };
 
         internal static GS1AIData Ai_3435 { get; } = new()
@@ -3240,10 +3240,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3431 OR 3432 OR 3433 OR 3434 OR 3435",
+            Invalid = "3430 OR 3431 OR 3432 OR 3433 OR 3434 OR 3435",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3431", "3432", "3433", "3434", "3435"]
+            ListInvalidAppId = ["3430", "3431", "3432", "3433", "3434", "3435"]
         };
 
         internal static GS1AIData Ai_3440 { get; } = new()
@@ -3254,10 +3254,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            Invalid = "3440 OR 3441 OR 3442 OR 3443 OR 3444 OR 3445",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3441", "3442", "3443", "3444", "3445"]
+            ListInvalidAppId = ["3440", "3441", "3442", "3443", "3444", "3445"]
         };
 
         internal static GS1AIData Ai_3441 { get; } = new()
@@ -3268,10 +3268,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            Invalid = "3440 OR 3441 OR 3442 OR 3443 OR 3444 OR 3445",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3441", "3442", "3443", "3444", "3445"]
+            ListInvalidAppId = ["3440", "3441", "3442", "3443", "3444", "3445"]
         };
 
         internal static GS1AIData Ai_3442 { get; } = new()
@@ -3282,10 +3282,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            Invalid = "3440 OR 3441 OR 3442 OR 3443 OR 3444 OR 3445",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3441", "3442", "3443", "3444", "3445"]
+            ListInvalidAppId = ["3440", "3441", "3442", "3443", "3444", "3445"]
         };
 
         internal static GS1AIData Ai_3443 { get; } = new()
@@ -3296,10 +3296,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            Invalid = "3440 OR 3441 OR 3442 OR 3443 OR 3444 OR 3445",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3441", "3442", "3443", "3444", "3445"]
+            ListInvalidAppId = ["3440", "3441", "3442", "3443", "3444", "3445"]
         };
 
         internal static GS1AIData Ai_3444 { get; } = new()
@@ -3310,10 +3310,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            Invalid = "3440 OR 3441 OR 3442 OR 3443 OR 3444 OR 3445",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3441", "3442", "3443", "3444", "3445"]
+            ListInvalidAppId = ["3440", "3441", "3442", "3443", "3444", "3445"]
         };
 
         internal static GS1AIData Ai_3445 { get; } = new()
@@ -3324,10 +3324,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3441 OR 3442 OR 3443 OR 3444 OR 3445",
+            Invalid = "3440 OR 3441 OR 3442 OR 3443 OR 3444 OR 3445",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3441", "3442", "3443", "3444", "3445"]
+            ListInvalidAppId = ["3440", "3441", "3442", "3443", "3444", "3445"]
         };
 
         internal static GS1AIData Ai_3450 { get; } = new()
@@ -3338,10 +3338,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            Invalid = "3450 OR 3451 OR 3452 OR 3453 OR 3454 OR 3455",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3451", "3452", "3453", "3454", "3455"]
+            ListInvalidAppId = ["3450", "3451", "3452", "3453", "3454", "3455"]
         };
 
         internal static GS1AIData Ai_3451 { get; } = new()
@@ -3352,10 +3352,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            Invalid = "3450 OR 3451 OR 3452 OR 3453 OR 3454 OR 3455",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3451", "3452", "3453", "3454", "3455"]
+            ListInvalidAppId = ["3450", "3451", "3452", "3453", "3454", "3455"]
         };
 
         internal static GS1AIData Ai_3452 { get; } = new()
@@ -3366,10 +3366,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            Invalid = "3450 OR 3451 OR 3452 OR 3453 OR 3454 OR 3455",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3451", "3452", "3453", "3454", "3455"]
+            ListInvalidAppId = ["3450", "3451", "3452", "3453", "3454", "3455"]
         };
 
         internal static GS1AIData Ai_3453 { get; } = new()
@@ -3380,10 +3380,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            Invalid = "3450 OR 3451 OR 3452 OR 3453 OR 3454 OR 3455",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3451", "3452", "3453", "3454", "3455"]
+            ListInvalidAppId = ["3450", "3451", "3452", "3453", "3454", "3455"]
         };
 
         internal static GS1AIData Ai_3454 { get; } = new()
@@ -3394,10 +3394,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            Invalid = "3450 OR 3451 OR 3452 OR 3453 OR 3454 OR 3455",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3451", "3452", "3453", "3454", "3455"]
+            ListInvalidAppId = ["3450", "3451", "3452", "3453", "3454", "3455"]
         };
 
         internal static GS1AIData Ai_3455 { get; } = new()
@@ -3408,10 +3408,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3451 OR 3452 OR 3453 OR 3454 OR 3455",
+            Invalid = "3450 OR 3451 OR 3452 OR 3453 OR 3454 OR 3455",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3451", "3452", "3453", "3454", "3455"]
+            ListInvalidAppId = ["3450", "3451", "3452", "3453", "3454", "3455"]
         };
 
         internal static GS1AIData Ai_3460 { get; } = new()
@@ -3422,10 +3422,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            Invalid = "3460 OR 3461 OR 3462 OR 3463 OR 3464 OR 3465",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3461", "3462", "3463", "3464", "3465"]
+            ListInvalidAppId = ["3460", "3461", "3462", "3463", "3464", "3465"]
         };
 
         internal static GS1AIData Ai_3461 { get; } = new()
@@ -3436,10 +3436,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            Invalid = "3460 OR 3461 OR 3462 OR 3463 OR 3464 OR 3465",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3461", "3462", "3463", "3464", "3465"]
+            ListInvalidAppId = ["3460", "3461", "3462", "3463", "3464", "3465"]
         };
 
         internal static GS1AIData Ai_3462 { get; } = new()
@@ -3450,10 +3450,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            Invalid = "3460 OR 3461 OR 3462 OR 3463 OR 3464 OR 3465",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3461", "3462", "3463", "3464", "3465"]
+            ListInvalidAppId = ["3460", "3461", "3462", "3463", "3464", "3465"]
         };
 
         internal static GS1AIData Ai_3463 { get; } = new()
@@ -3464,10 +3464,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            Invalid = "3460 OR 3461 OR 3462 OR 3463 OR 3464 OR 3465",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3461", "3462", "3463", "3464", "3465"]
+            ListInvalidAppId = ["3460", "3461", "3462", "3463", "3464", "3465"]
         };
 
         internal static GS1AIData Ai_3464 { get; } = new()
@@ -3478,10 +3478,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            Invalid = "3460 OR 3461 OR 3462 OR 3463 OR 3464 OR 3465",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3461", "3462", "3463", "3464", "3465"]
+            ListInvalidAppId = ["3460", "3461", "3462", "3463", "3464", "3465"]
         };
 
         internal static GS1AIData Ai_3465 { get; } = new()
@@ -3492,10 +3492,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3461 OR 3462 OR 3463 OR 3464 OR 3465",
+            Invalid = "3460 OR 3461 OR 3462 OR 3463 OR 3464 OR 3465",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3461", "3462", "3463", "3464", "3465"]
+            ListInvalidAppId = ["3460", "3461", "3462", "3463", "3464", "3465"]
         };
 
         internal static GS1AIData Ai_3470 { get; } = new()
@@ -3506,10 +3506,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            Invalid = "3470 OR 3471 OR 3472 OR 3473 OR 3474 OR 3475",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3471", "3472", "3473", "3474", "3475"]
+            ListInvalidAppId = ["3470", "3471", "3472", "3473", "3474", "3475"]
         };
 
         internal static GS1AIData Ai_3471 { get; } = new()
@@ -3520,10 +3520,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            Invalid = "3470 OR 3471 OR 3472 OR 3473 OR 3474 OR 3475",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3471", "3472", "3473", "3474", "3475"]
+            ListInvalidAppId = ["3470", "3471", "3472", "3473", "3474", "3475"]
         };
 
         internal static GS1AIData Ai_3472 { get; } = new()
@@ -3534,10 +3534,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            Invalid = "3470 OR 3471 OR 3472 OR 3473 OR 3474 OR 3475",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3471", "3472", "3473", "3474", "3475"]
+            ListInvalidAppId = ["3470", "3471", "3472", "3473", "3474", "3475"]
         };
 
         internal static GS1AIData Ai_3473 { get; } = new()
@@ -3548,10 +3548,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            Invalid = "3470 OR 3471 OR 3472 OR 3473 OR 3474 OR 3475",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3471", "3472", "3473", "3474", "3475"]
+            ListInvalidAppId = ["3470", "3471", "3472", "3473", "3474", "3475"]
         };
 
         internal static GS1AIData Ai_3474 { get; } = new()
@@ -3562,10 +3562,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            Invalid = "3470 OR 3471 OR 3472 OR 3473 OR 3474 OR 3475",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3471", "3472", "3473", "3474", "3475"]
+            ListInvalidAppId = ["3470", "3471", "3472", "3473", "3474", "3475"]
         };
 
         internal static GS1AIData Ai_3475 { get; } = new()
@@ -3576,10 +3576,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3471 OR 3472 OR 3473 OR 3474 OR 3475",
+            Invalid = "3470 OR 3471 OR 3472 OR 3473 OR 3474 OR 3475",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3471", "3472", "3473", "3474", "3475"]
+            ListInvalidAppId = ["3470", "3471", "3472", "3473", "3474", "3475"]
         };
 
         internal static GS1AIData Ai_3480 { get; } = new()
@@ -3590,10 +3590,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            Invalid = "3480 OR 3481 OR 3482 OR 3483 OR 3484 OR 3485",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3481", "3482", "3483", "3484", "3485"]
+            ListInvalidAppId = ["3480", "3481", "3482", "3483", "3484", "3485"]
         };
 
         internal static GS1AIData Ai_3481 { get; } = new()
@@ -3604,10 +3604,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            Invalid = "3480 OR 3481 OR 3482 OR 3483 OR 3484 OR 3485",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3481", "3482", "3483", "3484", "3485"]
+            ListInvalidAppId = ["3480", "3481", "3482", "3483", "3484", "3485"]
         };
 
         internal static GS1AIData Ai_3482 { get; } = new()
@@ -3618,10 +3618,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            Invalid = "3480 OR 3481 OR 3482 OR 3483 OR 3484 OR 3485",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3481", "3482", "3483", "3484", "3485"]
+            ListInvalidAppId = ["3480", "3481", "3482", "3483", "3484", "3485"]
         };
 
         internal static GS1AIData Ai_3483 { get; } = new()
@@ -3632,10 +3632,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            Invalid = "3480 OR 3481 OR 3482 OR 3483 OR 3484 OR 3485",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3481", "3482", "3483", "3484", "3485"]
+            ListInvalidAppId = ["3480", "3481", "3482", "3483", "3484", "3485"]
         };
 
         internal static GS1AIData Ai_3484 { get; } = new()
@@ -3646,10 +3646,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            Invalid = "3480 OR 3481 OR 3482 OR 3483 OR 3484 OR 3485",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3481", "3482", "3483", "3484", "3485"]
+            ListInvalidAppId = ["3480", "3481", "3482", "3483", "3484", "3485"]
         };
 
         internal static GS1AIData Ai_3485 { get; } = new()
@@ -3660,10 +3660,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3481 OR 3482 OR 3483 OR 3484 OR 3485",
+            Invalid = "3480 OR 3481 OR 3482 OR 3483 OR 3484 OR 3485",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3481", "3482", "3483", "3484", "3485"]
+            ListInvalidAppId = ["3480", "3481", "3482", "3483", "3484", "3485"]
         };
 
         internal static GS1AIData Ai_3490 { get; } = new()
@@ -3674,10 +3674,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            Invalid = "3490 OR 3491 OR 3492 OR 3493 OR 3494 OR 3495",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3491", "3492", "3493", "3494", "3495"]
+            ListInvalidAppId = ["3490", "3491", "3492", "3493", "3494", "3495"]
         };
 
         internal static GS1AIData Ai_3491 { get; } = new()
@@ -3688,10 +3688,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            Invalid = "3490 OR 3491 OR 3492 OR 3493 OR 3494 OR 3495",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3491", "3492", "3493", "3494", "3495"]
+            ListInvalidAppId = ["3490", "3491", "3492", "3493", "3494", "3495"]
         };
 
         internal static GS1AIData Ai_3492 { get; } = new()
@@ -3702,10 +3702,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            Invalid = "3490 OR 3491 OR 3492 OR 3493 OR 3494 OR 3495",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3491", "3492", "3493", "3494", "3495"]
+            ListInvalidAppId = ["3490", "3491", "3492", "3493", "3494", "3495"]
         };
 
         internal static GS1AIData Ai_3493 { get; } = new()
@@ -3716,10 +3716,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            Invalid = "3490 OR 3491 OR 3492 OR 3493 OR 3494 OR 3495",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3491", "3492", "3493", "3494", "3495"]
+            ListInvalidAppId = ["3490", "3491", "3492", "3493", "3494", "3495"]
         };
 
         internal static GS1AIData Ai_3494 { get; } = new()
@@ -3730,10 +3730,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            Invalid = "3490 OR 3491 OR 3492 OR 3493 OR 3494 OR 3495",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3491", "3492", "3493", "3494", "3495"]
+            ListInvalidAppId = ["3490", "3491", "3492", "3493", "3494", "3495"]
         };
 
         internal static GS1AIData Ai_3495 { get; } = new()
@@ -3744,10 +3744,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3491 OR 3492 OR 3493 OR 3494 OR 3495",
+            Invalid = "3490 OR 3491 OR 3492 OR 3493 OR 3494 OR 3495",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3491", "3492", "3493", "3494", "3495"]
+            ListInvalidAppId = ["3490", "3491", "3492", "3493", "3494", "3495"]
         };
 
         internal static GS1AIData Ai_3500 { get; } = new()
@@ -3758,10 +3758,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            Invalid = "3500 OR 3501 OR 3502 OR 3503 OR 3504 OR 3505",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3501", "3502", "3503", "3504", "3505"]
+            ListInvalidAppId = ["3500", "3501", "3502", "3503", "3504", "3505"]
         };
 
         internal static GS1AIData Ai_3501 { get; } = new()
@@ -3772,10 +3772,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            Invalid = "3500 OR 3501 OR 3502 OR 3503 OR 3504 OR 3505",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3501", "3502", "3503", "3504", "3505"]
+            ListInvalidAppId = ["3500", "3501", "3502", "3503", "3504", "3505"]
         };
 
         internal static GS1AIData Ai_3502 { get; } = new()
@@ -3786,10 +3786,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            Invalid = "3500 OR 3501 OR 3502 OR 3503 OR 3504 OR 3505",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3501", "3502", "3503", "3504", "3505"]
+            ListInvalidAppId = ["3500", "3501", "3502", "3503", "3504", "3505"]
         };
 
         internal static GS1AIData Ai_3503 { get; } = new()
@@ -3800,10 +3800,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            Invalid = "3500 OR 3501 OR 3502 OR 3503 OR 3504 OR 3505",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3501", "3502", "3503", "3504", "3505"]
+            ListInvalidAppId = ["3500", "3501", "3502", "3503", "3504", "3505"]
         };
 
         internal static GS1AIData Ai_3504 { get; } = new()
@@ -3814,10 +3814,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            Invalid = "3500 OR 3501 OR 3502 OR 3503 OR 3504 OR 3505",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3501", "3502", "3503", "3504", "3505"]
+            ListInvalidAppId = ["3500", "3501", "3502", "3503", "3504", "3505"]
         };
 
         internal static GS1AIData Ai_3505 { get; } = new()
@@ -3828,10 +3828,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3501 OR 3502 OR 3503 OR 3504 OR 3505",
+            Invalid = "3500 OR 3501 OR 3502 OR 3503 OR 3504 OR 3505",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3501", "3502", "3503", "3504", "3505"]
+            ListInvalidAppId = ["3500", "3501", "3502", "3503", "3504", "3505"]
         };
 
         internal static GS1AIData Ai_3510 { get; } = new()
@@ -3842,10 +3842,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            Invalid = "3510 OR 3511 OR 3512 OR 3513 OR 3514 OR 3515",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3511", "3512", "3513", "3514", "3515"]
+            ListInvalidAppId = ["3510", "3511", "3512", "3513", "3514", "3515"]
         };
 
         internal static GS1AIData Ai_3511 { get; } = new()
@@ -3856,10 +3856,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            Invalid = "3510 OR 3511 OR 3512 OR 3513 OR 3514 OR 3515",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3511", "3512", "3513", "3514", "3515"]
+            ListInvalidAppId = ["3510", "3511", "3512", "3513", "3514", "3515"]
         };
 
         internal static GS1AIData Ai_3512 { get; } = new()
@@ -3870,10 +3870,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            Invalid = "3510 OR 3511 OR 3512 OR 3513 OR 3514 OR 3515",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3511", "3512", "3513", "3514", "3515"]
+            ListInvalidAppId = ["3510", "3511", "3512", "3513", "3514", "3515"]
         };
 
         internal static GS1AIData Ai_3513 { get; } = new()
@@ -3884,10 +3884,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            Invalid = "3510 OR 3511 OR 3512 OR 3513 OR 3514 OR 3515",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3511", "3512", "3513", "3514", "3515"]
+            ListInvalidAppId = ["3510", "3511", "3512", "3513", "3514", "3515"]
         };
 
         internal static GS1AIData Ai_3514 { get; } = new()
@@ -3898,10 +3898,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            Invalid = "3510 OR 3511 OR 3512 OR 3513 OR 3514 OR 3515",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3511", "3512", "3513", "3514", "3515"]
+            ListInvalidAppId = ["3510", "3511", "3512", "3513", "3514", "3515"]
         };
 
         internal static GS1AIData Ai_3515 { get; } = new()
@@ -3912,10 +3912,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3511 OR 3512 OR 3513 OR 3514 OR 3515",
+            Invalid = "3510 OR 3511 OR 3512 OR 3513 OR 3514 OR 3515",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3511", "3512", "3513", "3514", "3515"]
+            ListInvalidAppId = ["3510", "3511", "3512", "3513", "3514", "3515"]
         };
 
         internal static GS1AIData Ai_3520 { get; } = new()
@@ -3926,10 +3926,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            Invalid = "3520 OR 3521 OR 3522 OR 3523 OR 3524 OR 3525",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3521", "3522", "3523", "3524", "3525"]
+            ListInvalidAppId = ["3520", "3521", "3522", "3523", "3524", "3525"]
         };
 
         internal static GS1AIData Ai_3521 { get; } = new()
@@ -3940,10 +3940,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            Invalid = "3520 OR 3521 OR 3522 OR 3523 OR 3524 OR 3525",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3521", "3522", "3523", "3524", "3525"]
+            ListInvalidAppId = ["3520", "3521", "3522", "3523", "3524", "3525"]
         };
 
         internal static GS1AIData Ai_3522 { get; } = new()
@@ -3954,10 +3954,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            Invalid = "3520 OR 3521 OR 3522 OR 3523 OR 3524 OR 3525",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3521", "3522", "3523", "3524", "3525"]
+            ListInvalidAppId = ["3520", "3521", "3522", "3523", "3524", "3525"]
         };
 
         internal static GS1AIData Ai_3523 { get; } = new()
@@ -3968,10 +3968,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            Invalid = "3520 OR 3521 OR 3522 OR 3523 OR 3524 OR 3525",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3521", "3522", "3523", "3524", "3525"]
+            ListInvalidAppId = ["3520", "3521", "3522", "3523", "3524", "3525"]
         };
 
         internal static GS1AIData Ai_3524 { get; } = new()
@@ -3982,10 +3982,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            Invalid = "3520 OR 3521 OR 3522 OR 3523 OR 3524 OR 3525",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3521", "3522", "3523", "3524", "3525"]
+            ListInvalidAppId = ["3520", "3521", "3522", "3523", "3524", "3525"]
         };
 
         internal static GS1AIData Ai_3525 { get; } = new()
@@ -3996,10 +3996,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3521 OR 3522 OR 3523 OR 3524 OR 3525",
+            Invalid = "3520 OR 3521 OR 3522 OR 3523 OR 3524 OR 3525",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3521", "3522", "3523", "3524", "3525"]
+            ListInvalidAppId = ["3520", "3521", "3522", "3523", "3524", "3525"]
         };
 
         internal static GS1AIData Ai_3530 { get; } = new()
@@ -4010,10 +4010,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            Invalid = "3530 OR 3531 OR 3532 OR 3533 OR 3534 OR 3535",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3531", "3532", "3533", "3534", "3535"]
+            ListInvalidAppId = ["3530", "3531", "3532", "3533", "3534", "3535"]
         };
 
         internal static GS1AIData Ai_3531 { get; } = new()
@@ -4024,10 +4024,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            Invalid = "3530 OR 3531 OR 3532 OR 3533 OR 3534 OR 3535",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3531", "3532", "3533", "3534", "3535"]
+            ListInvalidAppId = ["3530", "3531", "3532", "3533", "3534", "3535"]
         };
 
         internal static GS1AIData Ai_3532 { get; } = new()
@@ -4038,10 +4038,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            Invalid = "3530 OR 3531 OR 3532 OR 3533 OR 3534 OR 3535",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3531", "3532", "3533", "3534", "3535"]
+            ListInvalidAppId = ["3530", "3531", "3532", "3533", "3534", "3535"]
         };
 
         internal static GS1AIData Ai_3533 { get; } = new()
@@ -4052,10 +4052,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            Invalid = "3530 OR 3531 OR 3532 OR 3533 OR 3534 OR 3535",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3531", "3532", "3533", "3534", "3535"]
+            ListInvalidAppId = ["3530", "3531", "3532", "3533", "3534", "3535"]
         };
 
         internal static GS1AIData Ai_3534 { get; } = new()
@@ -4066,10 +4066,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            Invalid = "3530 OR 3531 OR 3532 OR 3533 OR 3534 OR 3535",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3531", "3532", "3533", "3534", "3535"]
+            ListInvalidAppId = ["3530", "3531", "3532", "3533", "3534", "3535"]
         };
 
         internal static GS1AIData Ai_3535 { get; } = new()
@@ -4080,10 +4080,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3531 OR 3532 OR 3533 OR 3534 OR 3535",
+            Invalid = "3530 OR 3531 OR 3532 OR 3533 OR 3534 OR 3535",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3531", "3532", "3533", "3534", "3535"]
+            ListInvalidAppId = ["3530", "3531", "3532", "3533", "3534", "3535"]
         };
 
         internal static GS1AIData Ai_3540 { get; } = new()
@@ -4094,10 +4094,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            Invalid = "3540 OR 3541 OR 3542 OR 3543 OR 3544 OR 3545",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3541", "3542", "3543", "3544", "3545"]
+            ListInvalidAppId = ["3540", "3541", "3542", "3543", "3544", "3545"]
         };
 
         internal static GS1AIData Ai_3541 { get; } = new()
@@ -4108,10 +4108,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            Invalid = "3540 OR 3541 OR 3542 OR 3543 OR 3544 OR 3545",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3541", "3542", "3543", "3544", "3545"]
+            ListInvalidAppId = ["3540", "3541", "3542", "3543", "3544", "3545"]
         };
 
         internal static GS1AIData Ai_3542 { get; } = new()
@@ -4122,10 +4122,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            Invalid = "3540 OR 3541 OR 3542 OR 3543 OR 3544 OR 3545",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3541", "3542", "3543", "3544", "3545"]
+            ListInvalidAppId = ["3540", "3541", "3542", "3543", "3544", "3545"]
         };
 
         internal static GS1AIData Ai_3543 { get; } = new()
@@ -4136,10 +4136,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            Invalid = "3540 OR 3541 OR 3542 OR 3543 OR 3544 OR 3545",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3541", "3542", "3543", "3544", "3545"]
+            ListInvalidAppId = ["3540", "3541", "3542", "3543", "3544", "3545"]
         };
 
         internal static GS1AIData Ai_3544 { get; } = new()
@@ -4150,10 +4150,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            Invalid = "3540 OR 3541 OR 3542 OR 3543 OR 3544 OR 3545",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3541", "3542", "3543", "3544", "3545"]
+            ListInvalidAppId = ["3540", "3541", "3542", "3543", "3544", "3545"]
         };
 
         internal static GS1AIData Ai_3545 { get; } = new()
@@ -4164,10 +4164,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3541 OR 3542 OR 3543 OR 3544 OR 3545",
+            Invalid = "3540 OR 3541 OR 3542 OR 3543 OR 3544 OR 3545",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3541", "3542", "3543", "3544", "3545"]
+            ListInvalidAppId = ["3540", "3541", "3542", "3543", "3544", "3545"]
         };
 
         internal static GS1AIData Ai_3550 { get; } = new()
@@ -4178,10 +4178,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            Invalid = "3550 OR 3551 OR 3552 OR 3553 OR 3554 OR 3555",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3551", "3552", "3553", "3554", "3555"]
+            ListInvalidAppId = ["3550", "3551", "3552", "3553", "3554", "3555"]
         };
 
         internal static GS1AIData Ai_3551 { get; } = new()
@@ -4192,10 +4192,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            Invalid = "3550 OR 3551 OR 3552 OR 3553 OR 3554 OR 3555",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3551", "3552", "3553", "3554", "3555"]
+            ListInvalidAppId = ["3550", "3551", "3552", "3553", "3554", "3555"]
         };
 
         internal static GS1AIData Ai_3552 { get; } = new()
@@ -4206,10 +4206,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            Invalid = "3550 OR 3551 OR 3552 OR 3553 OR 3554 OR 3555",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3551", "3552", "3553", "3554", "3555"]
+            ListInvalidAppId = ["3550", "3551", "3552", "3553", "3554", "3555"]
         };
 
         internal static GS1AIData Ai_3553 { get; } = new()
@@ -4220,10 +4220,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            Invalid = "3550 OR 3551 OR 3552 OR 3553 OR 3554 OR 3555",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3551", "3552", "3553", "3554", "3555"]
+            ListInvalidAppId = ["3550", "3551", "3552", "3553", "3554", "3555"]
         };
 
         internal static GS1AIData Ai_3554 { get; } = new()
@@ -4234,10 +4234,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            Invalid = "3550 OR 3551 OR 3552 OR 3553 OR 3554 OR 3555",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3551", "3552", "3553", "3554", "3555"]
+            ListInvalidAppId = ["3550", "3551", "3552", "3553", "3554", "3555"]
         };
 
         internal static GS1AIData Ai_3555 { get; } = new()
@@ -4248,10 +4248,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3551 OR 3552 OR 3553 OR 3554 OR 3555",
+            Invalid = "3550 OR 3551 OR 3552 OR 3553 OR 3554 OR 3555",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3551", "3552", "3553", "3554", "3555"]
+            ListInvalidAppId = ["3550", "3551", "3552", "3553", "3554", "3555"]
         };
 
         internal static GS1AIData Ai_3560 { get; } = new()
@@ -4262,10 +4262,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            Invalid = "3560 OR 3561 OR 3562 OR 3563 OR 3564 OR 3565",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3561", "3562", "3563", "3564", "3565"]
+            ListInvalidAppId = ["3560", "3561", "3562", "3563", "3564", "3565"]
         };
 
         internal static GS1AIData Ai_3561 { get; } = new()
@@ -4276,10 +4276,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            Invalid = "3560 OR 3561 OR 3562 OR 3563 OR 3564 OR 3565",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3561", "3562", "3563", "3564", "3565"]
+            ListInvalidAppId = ["3560", "3561", "3562", "3563", "3564", "3565"]
         };
 
         internal static GS1AIData Ai_3562 { get; } = new()
@@ -4290,10 +4290,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            Invalid = "3560 OR 3561 OR 3562 OR 3563 OR 3564 OR 3565",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3561", "3562", "3563", "3564", "3565"]
+            ListInvalidAppId = ["3560", "3561", "3562", "3563", "3564", "3565"]
         };
 
         internal static GS1AIData Ai_3563 { get; } = new()
@@ -4304,10 +4304,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            Invalid = "3560 OR 3561 OR 3562 OR 3563 OR 3564 OR 3565",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3561", "3562", "3563", "3564", "3565"]
+            ListInvalidAppId = ["3560", "3561", "3562", "3563", "3564", "3565"]
         };
 
         internal static GS1AIData Ai_3564 { get; } = new()
@@ -4318,10 +4318,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            Invalid = "3560 OR 3561 OR 3562 OR 3563 OR 3564 OR 3565",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3561", "3562", "3563", "3564", "3565"]
+            ListInvalidAppId = ["3560", "3561", "3562", "3563", "3564", "3565"]
         };
 
         internal static GS1AIData Ai_3565 { get; } = new()
@@ -4332,10 +4332,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3561 OR 3562 OR 3563 OR 3564 OR 3565",
+            Invalid = "3560 OR 3561 OR 3562 OR 3563 OR 3564 OR 3565",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3561", "3562", "3563", "3564", "3565"]
+            ListInvalidAppId = ["3560", "3561", "3562", "3563", "3564", "3565"]
         };
 
         internal static GS1AIData Ai_3570 { get; } = new()
@@ -4346,10 +4346,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            Invalid = "3570 OR 3571 OR 3572 OR 3573 OR 3574 OR 3575",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3571", "3572", "3573", "3574", "3575"]
+            ListInvalidAppId = ["3570", "3571", "3572", "3573", "3574", "3575"]
         };
 
         internal static GS1AIData Ai_3571 { get; } = new()
@@ -4360,10 +4360,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            Invalid = "3570 OR 3571 OR 3572 OR 3573 OR 3574 OR 3575",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3571", "3572", "3573", "3574", "3575"]
+            ListInvalidAppId = ["3570", "3571", "3572", "3573", "3574", "3575"]
         };
 
         internal static GS1AIData Ai_3572 { get; } = new()
@@ -4374,10 +4374,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            Invalid = "3570 OR 3571 OR 3572 OR 3573 OR 3574 OR 3575",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3571", "3572", "3573", "3574", "3575"]
+            ListInvalidAppId = ["3570", "3571", "3572", "3573", "3574", "3575"]
         };
 
         internal static GS1AIData Ai_3573 { get; } = new()
@@ -4388,10 +4388,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            Invalid = "3570 OR 3571 OR 3572 OR 3573 OR 3574 OR 3575",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3571", "3572", "3573", "3574", "3575"]
+            ListInvalidAppId = ["3570", "3571", "3572", "3573", "3574", "3575"]
         };
 
         internal static GS1AIData Ai_3574 { get; } = new()
@@ -4402,10 +4402,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            Invalid = "3570 OR 3571 OR 3572 OR 3573 OR 3574 OR 3575",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3571", "3572", "3573", "3574", "3575"]
+            ListInvalidAppId = ["3570", "3571", "3572", "3573", "3574", "3575"]
         };
 
         internal static GS1AIData Ai_3575 { get; } = new()
@@ -4416,10 +4416,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3571 OR 3572 OR 3573 OR 3574 OR 3575",
+            Invalid = "3570 OR 3571 OR 3572 OR 3573 OR 3574 OR 3575",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3571", "3572", "3573", "3574", "3575"]
+            ListInvalidAppId = ["3570", "3571", "3572", "3573", "3574", "3575"]
         };
 
         internal static GS1AIData Ai_3600 { get; } = new()
@@ -4430,10 +4430,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            Invalid = "3600 OR 3601 OR 3602 OR 3603 OR 3604 OR 3605",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3601", "3602", "3603", "3604", "3605"]
+            ListInvalidAppId = ["3600", "3601", "3602", "3603", "3604", "3605"]
         };
 
         internal static GS1AIData Ai_3601 { get; } = new()
@@ -4444,10 +4444,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            Invalid = "3600 OR 3601 OR 3602 OR 3603 OR 3604 OR 3605",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3601", "3602", "3603", "3604", "3605"]
+            ListInvalidAppId = ["3600", "3601", "3602", "3603", "3604", "3605"]
         };
 
         internal static GS1AIData Ai_3602 { get; } = new()
@@ -4458,10 +4458,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            Invalid = "3600 OR 3601 OR 3602 OR 3603 OR 3604 OR 3605",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3601", "3602", "3603", "3604", "3605"]
+            ListInvalidAppId = ["3600", "3601", "3602", "3603", "3604", "3605"]
         };
 
         internal static GS1AIData Ai_3603 { get; } = new()
@@ -4472,10 +4472,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            Invalid = "3600 OR 3601 OR 3602 OR 3603 OR 3604 OR 3605",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3601", "3602", "3603", "3604", "3605"]
+            ListInvalidAppId = ["3600", "3601", "3602", "3603", "3604", "3605"]
         };
 
         internal static GS1AIData Ai_3604 { get; } = new()
@@ -4486,10 +4486,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            Invalid = "3600 OR 3601 OR 3602 OR 3603 OR 3604 OR 3605",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3601", "3602", "3603", "3604", "3605"]
+            ListInvalidAppId = ["3600", "3601", "3602", "3603", "3604", "3605"]
         };
 
         internal static GS1AIData Ai_3605 { get; } = new()
@@ -4500,10 +4500,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3601 OR 3602 OR 3603 OR 3604 OR 3605",
+            Invalid = "3600 OR 3601 OR 3602 OR 3603 OR 3604 OR 3605",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3601", "3602", "3603", "3604", "3605"]
+            ListInvalidAppId = ["3600", "3601", "3602", "3603", "3604", "3605"]
         };
 
         internal static GS1AIData Ai_3610 { get; } = new()
@@ -4514,10 +4514,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            Invalid = "3610 OR 3611 OR 3612 OR 3613 OR 3614 OR 3615",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3611", "3612", "3613", "3614", "3615"]
+            ListInvalidAppId = ["3610", "3611", "3612", "3613", "3614", "3615"]
         };
 
         internal static GS1AIData Ai_3611 { get; } = new()
@@ -4528,10 +4528,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            Invalid = "3610 OR 3611 OR 3612 OR 3613 OR 3614 OR 3615",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3611", "3612", "3613", "3614", "3615"]
+            ListInvalidAppId = ["3610", "3611", "3612", "3613", "3614", "3615"]
         };
 
         internal static GS1AIData Ai_3612 { get; } = new()
@@ -4542,10 +4542,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            Invalid = "3610 OR 3611 OR 3612 OR 3613 OR 3614 OR 3615",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3611", "3612", "3613", "3614", "3615"]
+            ListInvalidAppId = ["3610", "3611", "3612", "3613", "3614", "3615"]
         };
 
         internal static GS1AIData Ai_3613 { get; } = new()
@@ -4556,10 +4556,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            Invalid = "3610 OR 3611 OR 3612 OR 3613 OR 3614 OR 3615",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3611", "3612", "3613", "3614", "3615"]
+            ListInvalidAppId = ["3610", "3611", "3612", "3613", "3614", "3615"]
         };
 
         internal static GS1AIData Ai_3614 { get; } = new()
@@ -4570,10 +4570,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            Invalid = "3610 OR 3611 OR 3612 OR 3613 OR 3614 OR 3615",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3611", "3612", "3613", "3614", "3615"]
+            ListInvalidAppId = ["3610", "3611", "3612", "3613", "3614", "3615"]
         };
 
         internal static GS1AIData Ai_3615 { get; } = new()
@@ -4584,10 +4584,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3611 OR 3612 OR 3613 OR 3614 OR 3615",
+            Invalid = "3610 OR 3611 OR 3612 OR 3613 OR 3614 OR 3615",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3611", "3612", "3613", "3614", "3615"]
+            ListInvalidAppId = ["3610", "3611", "3612", "3613", "3614", "3615"]
         };
 
         internal static GS1AIData Ai_3620 { get; } = new()
@@ -4598,10 +4598,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            Invalid = "3620 OR 3621 OR 3622 OR 3623 OR 3624 OR 3625",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3621", "3622", "3623", "3624", "3625"]
+            ListInvalidAppId = ["3620", "3621", "3622", "3623", "3624", "3625"]
         };
 
         internal static GS1AIData Ai_3621 { get; } = new()
@@ -4612,10 +4612,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            Invalid = "3620 OR 3621 OR 3622 OR 3623 OR 3624 OR 3625",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3621", "3622", "3623", "3624", "3625"]
+            ListInvalidAppId = ["3620", "3621", "3622", "3623", "3624", "3625"]
         };
 
         internal static GS1AIData Ai_3622 { get; } = new()
@@ -4626,10 +4626,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            Invalid = "3620 OR 3621 OR 3622 OR 3623 OR 3624 OR 3625",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3621", "3622", "3623", "3624", "3625"]
+            ListInvalidAppId = ["3620", "3621", "3622", "3623", "3624", "3625"]
         };
 
         internal static GS1AIData Ai_3623 { get; } = new()
@@ -4640,10 +4640,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            Invalid = "3620 OR 3621 OR 3622 OR 3623 OR 3624 OR 3625",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3621", "3622", "3623", "3624", "3625"]
+            ListInvalidAppId = ["3620", "3621", "3622", "3623", "3624", "3625"]
         };
 
         internal static GS1AIData Ai_3624 { get; } = new()
@@ -4654,10 +4654,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            Invalid = "3620 OR 3621 OR 3622 OR 3623 OR 3624 OR 3625",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3621", "3622", "3623", "3624", "3625"]
+            ListInvalidAppId = ["3620", "3621", "3622", "3623", "3624", "3625"]
         };
 
         internal static GS1AIData Ai_3625 { get; } = new()
@@ -4668,10 +4668,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3621 OR 3622 OR 3623 OR 3624 OR 3625",
+            Invalid = "3620 OR 3621 OR 3622 OR 3623 OR 3624 OR 3625",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3621", "3622", "3623", "3624", "3625"]
+            ListInvalidAppId = ["3620", "3621", "3622", "3623", "3624", "3625"]
         };
 
         internal static GS1AIData Ai_3630 { get; } = new()
@@ -4682,10 +4682,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            Invalid = "3630 OR 3631 OR 3632 OR 3633 OR 3634 OR 3635",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3631", "3632", "3633", "3634", "3635"]
+            ListInvalidAppId = ["3630", "3631", "3632", "3633", "3634", "3635"]
         };
 
         internal static GS1AIData Ai_3631 { get; } = new()
@@ -4696,10 +4696,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            Invalid = "3630 OR 3631 OR 3632 OR 3633 OR 3634 OR 3635",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3631", "3632", "3633", "3634", "3635"]
+            ListInvalidAppId = ["3630", "3631", "3632", "3633", "3634", "3635"]
         };
 
         internal static GS1AIData Ai_3632 { get; } = new()
@@ -4710,10 +4710,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            Invalid = "3630 OR 3631 OR 3632 OR 3633 OR 3634 OR 3635",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3631", "3632", "3633", "3634", "3635"]
+            ListInvalidAppId = ["3630", "3631", "3632", "3633", "3634", "3635"]
         };
 
         internal static GS1AIData Ai_3633 { get; } = new()
@@ -4724,10 +4724,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            Invalid = "3630 OR 3631 OR 3632 OR 3633 OR 3634 OR 3635",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3631", "3632", "3633", "3634", "3635"]
+            ListInvalidAppId = ["3630", "3631", "3632", "3633", "3634", "3635"]
         };
 
         internal static GS1AIData Ai_3634 { get; } = new()
@@ -4738,10 +4738,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            Invalid = "3630 OR 3631 OR 3632 OR 3633 OR 3634 OR 3635",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3631", "3632", "3633", "3634", "3635"]
+            ListInvalidAppId = ["3630", "3631", "3632", "3633", "3634", "3635"]
         };
 
         internal static GS1AIData Ai_3635 { get; } = new()
@@ -4752,10 +4752,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3631 OR 3632 OR 3633 OR 3634 OR 3635",
+            Invalid = "3630 OR 3631 OR 3632 OR 3633 OR 3634 OR 3635",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3631", "3632", "3633", "3634", "3635"]
+            ListInvalidAppId = ["3630", "3631", "3632", "3633", "3634", "3635"]
         };
 
         internal static GS1AIData Ai_3640 { get; } = new()
@@ -4766,10 +4766,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            Invalid = "3640 OR 3641 OR 3642 OR 3643 OR 3644 OR 3645",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3641", "3642", "3643", "3644", "3645"]
+            ListInvalidAppId = ["3640", "3641", "3642", "3643", "3644", "3645"]
         };
 
         internal static GS1AIData Ai_3641 { get; } = new()
@@ -4780,10 +4780,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            Invalid = "3640 OR 3641 OR 3642 OR 3643 OR 3644 OR 3645",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3641", "3642", "3643", "3644", "3645"]
+            ListInvalidAppId = ["3640", "3641", "3642", "3643", "3644", "3645"]
         };
 
         internal static GS1AIData Ai_3642 { get; } = new()
@@ -4794,10 +4794,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            Invalid = "3640 OR 3641 OR 3642 OR 3643 OR 3644 OR 3645",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3641", "3642", "3643", "3644", "3645"]
+            ListInvalidAppId = ["3640", "3641", "3642", "3643", "3644", "3645"]
         };
 
         internal static GS1AIData Ai_3643 { get; } = new()
@@ -4808,10 +4808,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            Invalid = "3640 OR 3641 OR 3642 OR 3643 OR 3644 OR 3645",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3641", "3642", "3643", "3644", "3645"]
+            ListInvalidAppId = ["3640", "3641", "3642", "3643", "3644", "3645"]
         };
 
         internal static GS1AIData Ai_3644 { get; } = new()
@@ -4822,10 +4822,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            Invalid = "3640 OR 3641 OR 3642 OR 3643 OR 3644 OR 3645",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3641", "3642", "3643", "3644", "3645"]
+            ListInvalidAppId = ["3640", "3641", "3642", "3643", "3644", "3645"]
         };
 
         internal static GS1AIData Ai_3645 { get; } = new()
@@ -4836,10 +4836,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3641 OR 3642 OR 3643 OR 3644 OR 3645",
+            Invalid = "3640 OR 3641 OR 3642 OR 3643 OR 3644 OR 3645",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3641", "3642", "3643", "3644", "3645"]
+            ListInvalidAppId = ["3640", "3641", "3642", "3643", "3644", "3645"]
         };
 
         internal static GS1AIData Ai_3650 { get; } = new()
@@ -4850,10 +4850,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            Invalid = "3650 OR 3651 OR 3652 OR 3653 OR 3654 OR 3655",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3651", "3652", "3653", "3654", "3655"]
+            ListInvalidAppId = ["3650", "3651", "3652", "3653", "3654", "3655"]
         };
 
         internal static GS1AIData Ai_3651 { get; } = new()
@@ -4864,10 +4864,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            Invalid = "3650 OR 3651 OR 3652 OR 3653 OR 3654 OR 3655",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3651", "3652", "3653", "3654", "3655"]
+            ListInvalidAppId = ["3650", "3651", "3652", "3653", "3654", "3655"]
         };
 
         internal static GS1AIData Ai_3652 { get; } = new()
@@ -4878,10 +4878,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            Invalid = "3650 OR 3651 OR 3652 OR 3653 OR 3654 OR 3655",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3651", "3652", "3653", "3654", "3655"]
+            ListInvalidAppId = ["3650", "3651", "3652", "3653", "3654", "3655"]
         };
 
         internal static GS1AIData Ai_3653 { get; } = new()
@@ -4892,10 +4892,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            Invalid = "3650 OR 3651 OR 3652 OR 3653 OR 3654 OR 3655",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3651", "3652", "3653", "3654", "3655"]
+            ListInvalidAppId = ["3650", "3651", "3652", "3653", "3654", "3655"]
         };
 
         internal static GS1AIData Ai_3654 { get; } = new()
@@ -4906,10 +4906,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            Invalid = "3650 OR 3651 OR 3652 OR 3653 OR 3654 OR 3655",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3651", "3652", "3653", "3654", "3655"]
+            ListInvalidAppId = ["3650", "3651", "3652", "3653", "3654", "3655"]
         };
 
         internal static GS1AIData Ai_3655 { get; } = new()
@@ -4920,10 +4920,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3651 OR 3652 OR 3653 OR 3654 OR 3655",
+            Invalid = "3650 OR 3651 OR 3652 OR 3653 OR 3654 OR 3655",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3651", "3652", "3653", "3654", "3655"]
+            ListInvalidAppId = ["3650", "3651", "3652", "3653", "3654", "3655"]
         };
 
         internal static GS1AIData Ai_3660 { get; } = new()
@@ -4934,10 +4934,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            Invalid = "3660 OR 3661 OR 3662 OR 3663 OR 3664 OR 3665",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3661", "3662", "3663", "3664", "3665"]
+            ListInvalidAppId = ["3660", "3661", "3662", "3663", "3664", "3665"]
         };
 
         internal static GS1AIData Ai_3661 { get; } = new()
@@ -4948,10 +4948,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            Invalid = "3660 OR 3661 OR 3662 OR 3663 OR 3664 OR 3665",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3661", "3662", "3663", "3664", "3665"]
+            ListInvalidAppId = ["3660", "3661", "3662", "3663", "3664", "3665"]
         };
 
         internal static GS1AIData Ai_3662 { get; } = new()
@@ -4962,10 +4962,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            Invalid = "3660 OR 3661 OR 3662 OR 3663 OR 3664 OR 3665",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3661", "3662", "3663", "3664", "3665"]
+            ListInvalidAppId = ["3660", "3661", "3662", "3663", "3664", "3665"]
         };
 
         internal static GS1AIData Ai_3663 { get; } = new()
@@ -4976,10 +4976,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            Invalid = "3660 OR 3661 OR 3662 OR 3663 OR 3664 OR 3665",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3661", "3662", "3663", "3664", "3665"]
+            ListInvalidAppId = ["3660", "3661", "3662", "3663", "3664", "3665"]
         };
 
         internal static GS1AIData Ai_3664 { get; } = new()
@@ -4990,10 +4990,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            Invalid = "3660 OR 3661 OR 3662 OR 3663 OR 3664 OR 3665",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3661", "3662", "3663", "3664", "3665"]
+            ListInvalidAppId = ["3660", "3661", "3662", "3663", "3664", "3665"]
         };
 
         internal static GS1AIData Ai_3665 { get; } = new()
@@ -5004,10 +5004,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(01, 02)",
-            Invalid = "3661 OR 3662 OR 3663 OR 3664 OR 3665",
+            Invalid = "3660 OR 3661 OR 3662 OR 3663 OR 3664 OR 3665",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["01", "02"],
-            ListInvalidAppId = ["3661", "3662", "3663", "3664", "3665"]
+            ListInvalidAppId = ["3660", "3661", "3662", "3663", "3664", "3665"]
         };
 
         internal static GS1AIData Ai_3670 { get; } = new()
@@ -5018,10 +5018,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            Invalid = "3670 OR 3671 OR 3672 OR 3673 OR 3674 OR 3675",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3671", "3672", "3673", "3674", "3675"]
+            ListInvalidAppId = ["3670", "3671", "3672", "3673", "3674", "3675"]
         };
 
         internal static GS1AIData Ai_3671 { get; } = new()
@@ -5032,10 +5032,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            Invalid = "3670 OR 3671 OR 3672 OR 3673 OR 3674 OR 3675",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3671", "3672", "3673", "3674", "3675"]
+            ListInvalidAppId = ["3670", "3671", "3672", "3673", "3674", "3675"]
         };
 
         internal static GS1AIData Ai_3672 { get; } = new()
@@ -5046,10 +5046,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            Invalid = "3670 OR 3671 OR 3672 OR 3673 OR 3674 OR 3675",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3671", "3672", "3673", "3674", "3675"]
+            ListInvalidAppId = ["3670", "3671", "3672", "3673", "3674", "3675"]
         };
 
         internal static GS1AIData Ai_3673 { get; } = new()
@@ -5060,10 +5060,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            Invalid = "3670 OR 3671 OR 3672 OR 3673 OR 3674 OR 3675",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3671", "3672", "3673", "3674", "3675"]
+            ListInvalidAppId = ["3670", "3671", "3672", "3673", "3674", "3675"]
         };
 
         internal static GS1AIData Ai_3674 { get; } = new()
@@ -5074,10 +5074,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            Invalid = "3670 OR 3671 OR 3672 OR 3673 OR 3674 OR 3675",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3671", "3672", "3673", "3674", "3675"]
+            ListInvalidAppId = ["3670", "3671", "3672", "3673", "3674", "3675"]
         };
 
         internal static GS1AIData Ai_3675 { get; } = new()
@@ -5088,10 +5088,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3671 OR 3672 OR 3673 OR 3674 OR 3675",
+            Invalid = "3670 OR 3671 OR 3672 OR 3673 OR 3674 OR 3675",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3671", "3672", "3673", "3674", "3675"]
+            ListInvalidAppId = ["3670", "3671", "3672", "3673", "3674", "3675"]
         };
 
         internal static GS1AIData Ai_3680 { get; } = new()
@@ -5102,10 +5102,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            Invalid = "3680 OR 3681 OR 3682 OR 3683 OR 3684 OR 3685",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3681", "3682", "3683", "3684", "3685"]
+            ListInvalidAppId = ["3680", "3681", "3682", "3683", "3684", "3685"]
         };
 
         internal static GS1AIData Ai_3681 { get; } = new()
@@ -5116,10 +5116,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            Invalid = "3680 OR 3681 OR 3682 OR 3683 OR 3684 OR 3685",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3681", "3682", "3683", "3684", "3685"]
+            ListInvalidAppId = ["3680", "3681", "3682", "3683", "3684", "3685"]
         };
 
         internal static GS1AIData Ai_3682 { get; } = new()
@@ -5130,10 +5130,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            Invalid = "3680 OR 3681 OR 3682 OR 3683 OR 3684 OR 3685",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3681", "3682", "3683", "3684", "3685"]
+            ListInvalidAppId = ["3680", "3681", "3682", "3683", "3684", "3685"]
         };
 
         internal static GS1AIData Ai_3683 { get; } = new()
@@ -5144,10 +5144,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            Invalid = "3680 OR 3681 OR 3682 OR 3683 OR 3684 OR 3685",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3681", "3682", "3683", "3684", "3685"]
+            ListInvalidAppId = ["3680", "3681", "3682", "3683", "3684", "3685"]
         };
 
         internal static GS1AIData Ai_3684 { get; } = new()
@@ -5158,10 +5158,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            Invalid = "3680 OR 3681 OR 3682 OR 3683 OR 3684 OR 3685",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3681", "3682", "3683", "3684", "3685"]
+            ListInvalidAppId = ["3680", "3681", "3682", "3683", "3684", "3685"]
         };
 
         internal static GS1AIData Ai_3685 { get; } = new()
@@ -5172,10 +5172,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3681 OR 3682 OR 3683 OR 3684 OR 3685",
+            Invalid = "3680 OR 3681 OR 3682 OR 3683 OR 3684 OR 3685",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3681", "3682", "3683", "3684", "3685"]
+            ListInvalidAppId = ["3680", "3681", "3682", "3683", "3684", "3685"]
         };
 
         internal static GS1AIData Ai_3690 { get; } = new()
@@ -5186,10 +5186,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            Invalid = "3690 OR 3691 OR 3692 OR 3693 OR 3694 OR 3695",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3691", "3692", "3693", "3694", "3695"]
+            ListInvalidAppId = ["3690", "3691", "3692", "3693", "3694", "3695"]
         };
 
         internal static GS1AIData Ai_3691 { get; } = new()
@@ -5200,10 +5200,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            Invalid = "3690 OR 3691 OR 3692 OR 3693 OR 3694 OR 3695",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3691", "3692", "3693", "3694", "3695"]
+            ListInvalidAppId = ["3690", "3691", "3692", "3693", "3694", "3695"]
         };
 
         internal static GS1AIData Ai_3692 { get; } = new()
@@ -5214,10 +5214,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            Invalid = "3690 OR 3691 OR 3692 OR 3693 OR 3694 OR 3695",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3691", "3692", "3693", "3694", "3695"]
+            ListInvalidAppId = ["3690", "3691", "3692", "3693", "3694", "3695"]
         };
 
         internal static GS1AIData Ai_3693 { get; } = new()
@@ -5228,10 +5228,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            Invalid = "3690 OR 3691 OR 3692 OR 3693 OR 3694 OR 3695",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3691", "3692", "3693", "3694", "3695"]
+            ListInvalidAppId = ["3690", "3691", "3692", "3693", "3694", "3695"]
         };
 
         internal static GS1AIData Ai_3694 { get; } = new()
@@ -5242,10 +5242,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            Invalid = "3690 OR 3691 OR 3692 OR 3693 OR 3694 OR 3695",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3691", "3692", "3693", "3694", "3695"]
+            ListInvalidAppId = ["3690", "3691", "3692", "3693", "3694", "3695"]
         };
 
         internal static GS1AIData Ai_3695 { get; } = new()
@@ -5256,10 +5256,10 @@
             Format = "N6",
             Regex = @"(\d{6})",
             Mandatory = "oneOf(00, 01)",
-            Invalid = "3691 OR 3692 OR 3693 OR 3694 OR 3695",
+            Invalid = "3690 OR 3691 OR 3692 OR 3693 OR 3694 OR 3695",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["00", "01"],
-            ListInvalidAppId = ["3691", "3692", "3693", "3694", "3695"]
+            ListInvalidAppId = ["3690", "3691", "3692", "3693", "3694", "3695"]
         };
 
         internal static GS1AIData Ai_3900 { get; } = new()
@@ -5271,10 +5271,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(255, (8020 AND 415))",
-            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
             ListMandatoryAppIdOR = ["255", "8020", "415"],
-            ListInvalidAppId = ["3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
+            ListInvalidAppId = ["3900", "3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3901 { get; } = new()
@@ -5286,10 +5286,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(255, (8020 AND 415))",
-            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
             ListMandatoryAppIdOR = ["255", "8020", "415"],
-            ListInvalidAppId = ["3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
+            ListInvalidAppId = ["3900", "3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3902 { get; } = new()
@@ -5301,10 +5301,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(255, (8020 AND 415))",
-            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
             ListMandatoryAppIdOR = ["255", "8020", "415"],
-            ListInvalidAppId = ["3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
+            ListInvalidAppId = ["3900", "3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3903 { get; } = new()
@@ -5316,10 +5316,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(255, (8020 AND 415))",
-            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
             ListMandatoryAppIdOR = ["255", "8020", "415"],
-            ListInvalidAppId = ["3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
+            ListInvalidAppId = ["3900", "3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3904 { get; } = new()
@@ -5331,10 +5331,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(255, (8020 AND 415))",
-            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
             ListMandatoryAppIdOR = ["255", "8020", "415"],
-            ListInvalidAppId = ["3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
+            ListInvalidAppId = ["3900", "3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3905 { get; } = new()
@@ -5346,10 +5346,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(255, (8020 AND 415))",
-            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
             ListMandatoryAppIdOR = ["255", "8020", "415"],
-            ListInvalidAppId = ["3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
+            ListInvalidAppId = ["3900", "3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3906 { get; } = new()
@@ -5361,10 +5361,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(255, (8020 AND 415))",
-            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
             ListMandatoryAppIdOR = ["255", "8020", "415"],
-            ListInvalidAppId = ["3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
+            ListInvalidAppId = ["3900", "3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3907 { get; } = new()
@@ -5376,10 +5376,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(255, (8020 AND 415))",
-            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
             ListMandatoryAppIdOR = ["255", "8020", "415"],
-            ListInvalidAppId = ["3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
+            ListInvalidAppId = ["3900", "3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3908 { get; } = new()
@@ -5391,10 +5391,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(255, (8020 AND 415))",
-            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
             ListMandatoryAppIdOR = ["255", "8020", "415"],
-            ListInvalidAppId = ["3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
+            ListInvalidAppId = ["3900", "3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3909 { get; } = new()
@@ -5406,10 +5406,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(255, (8020 AND 415))",
-            Invalid = "(3901-3909) OR (3910-3919) OR (3940-3943) OR 8111",
+            Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
             ListMandatoryAppIdOR = ["255", "8020", "415"],
-            ListInvalidAppId = ["3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
+            ListInvalidAppId = ["3900", "3901", "3902", "3903", "3904", "3905", "3906", "3907", "3908", "3909", "3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919", "3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3910 { get; } = new()
@@ -5421,10 +5421,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "8020 AND 415",
-            Invalid = "(3911-3919)",
+            Invalid = "(3910-3919)",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["8020", "415"],
-            ListInvalidAppId = ["3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
+            ListInvalidAppId = ["3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
         };
 
         internal static GS1AIData Ai_3911 { get; } = new()
@@ -5436,10 +5436,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "8020 AND 415",
-            Invalid = "(3911-3919)",
+            Invalid = "(3910-3919)",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["8020", "415"],
-            ListInvalidAppId = ["3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
+            ListInvalidAppId = ["3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
         };
 
         internal static GS1AIData Ai_3912 { get; } = new()
@@ -5451,10 +5451,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "8020 AND 415",
-            Invalid = "(3911-3919)",
+            Invalid = "(3910-3919)",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["8020", "415"],
-            ListInvalidAppId = ["3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
+            ListInvalidAppId = ["3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
         };
 
         internal static GS1AIData Ai_3913 { get; } = new()
@@ -5466,10 +5466,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "8020 AND 415",
-            Invalid = "(3911-3919)",
+            Invalid = "(3910-3919)",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["8020", "415"],
-            ListInvalidAppId = ["3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
+            ListInvalidAppId = ["3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
         };
 
         internal static GS1AIData Ai_3914 { get; } = new()
@@ -5481,10 +5481,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "8020 AND 415",
-            Invalid = "(3911-3919)",
+            Invalid = "(3910-3919)",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["8020", "415"],
-            ListInvalidAppId = ["3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
+            ListInvalidAppId = ["3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
         };
 
         internal static GS1AIData Ai_3915 { get; } = new()
@@ -5496,10 +5496,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "8020 AND 415",
-            Invalid = "(3911-3919)",
+            Invalid = "(3910-3919)",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["8020", "415"],
-            ListInvalidAppId = ["3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
+            ListInvalidAppId = ["3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
         };
 
         internal static GS1AIData Ai_3916 { get; } = new()
@@ -5511,10 +5511,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "8020 AND 415",
-            Invalid = "(3911-3919)",
+            Invalid = "(3910-3919)",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["8020", "415"],
-            ListInvalidAppId = ["3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
+            ListInvalidAppId = ["3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
         };
 
         internal static GS1AIData Ai_3917 { get; } = new()
@@ -5526,10 +5526,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "8020 AND 415",
-            Invalid = "(3911-3919)",
+            Invalid = "(3910-3919)",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["8020", "415"],
-            ListInvalidAppId = ["3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
+            ListInvalidAppId = ["3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
         };
 
         internal static GS1AIData Ai_3918 { get; } = new()
@@ -5541,10 +5541,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "8020 AND 415",
-            Invalid = "(3911-3919)",
+            Invalid = "(3910-3919)",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["8020", "415"],
-            ListInvalidAppId = ["3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
+            ListInvalidAppId = ["3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
         };
 
         internal static GS1AIData Ai_3919 { get; } = new()
@@ -5556,10 +5556,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "8020 AND 415",
-            Invalid = "(3911-3919)",
+            Invalid = "(3910-3919)",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["8020", "415"],
-            ListInvalidAppId = ["3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
+            ListInvalidAppId = ["3910", "3911", "3912", "3913", "3914", "3915", "3916", "3917", "3918", "3919"]
         };
 
         internal static GS1AIData Ai_3920 { get; } = new()
@@ -5571,15 +5571,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3921-3929) OR (3930-3939)",
+            Invalid = "(3920-3929) OR (3930-3939)",
             DataAttribute = true,
-            ListMandatoryAppIdXOR = ["30", "3100", "3101", "3102", "3103", "3104", "3105", "3106", "3107", "3108", "3109", "3110", "3111", "3112", "3113", "3114", "3115", "3116", "3117", "3118", "3119", "3120", "3121", "3122", "3123", "3124", "3125", "3126", "3127", "3128", "3129", "3130", "3131", "3132", "3133", "3134", "3135", "3136", "3137", "3138", "3139", "3140", "3141", "3142", "3143", "3144", "3145", "3146", "3147", "3148", "3149",
-                "3150",
-                "(3151-3195)",
-                "(3200-3295)",
-                "(3500-3595)",
-                "(3600-3695)"],
-            ListInvalidAppId = ["3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3921 { get; } = new()
@@ -5591,8 +5586,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3921-3929) OR (3930-3939)",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3922 { get; } = new()
@@ -5604,8 +5601,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3921-3929) OR (3930-3939)",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3923 { get; } = new()
@@ -5617,8 +5616,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3921-3929) OR (3930-3939)",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3924 { get; } = new()
@@ -5630,8 +5631,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3921-3929) OR (3930-3939)",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3925 { get; } = new()
@@ -5643,8 +5646,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3921-3929) OR (3930-3939)",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3926 { get; } = new()
@@ -5656,8 +5661,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3921-3929) OR (3930-3939)",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3927 { get; } = new()
@@ -5669,8 +5676,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3921-3929) OR (3930-3939)",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3928 { get; } = new()
@@ -5682,8 +5691,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3921-3929) OR (3930-3939)",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3929 { get; } = new()
@@ -5695,8 +5706,10 @@
             Regex = @"(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3921-3929) OR (3930-3939)",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3930 { get; } = new()
@@ -5708,8 +5721,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3931-3939)",
-            DataAttribute = true
+            Invalid = "(3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_39310 { get; } = new()
@@ -5721,8 +5736,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3931-3939)",
-            DataAttribute = true
+            Invalid = "(3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3932 { get; } = new()
@@ -5734,8 +5751,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3931-3939)",
-            DataAttribute = true
+            Invalid = "(3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3933 { get; } = new()
@@ -5747,8 +5766,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3931-3939)",
-            DataAttribute = true
+            Invalid = "(3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3934 { get; } = new()
@@ -5760,8 +5781,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3931-3939)",
-            DataAttribute = true
+            Invalid = "(3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3935 { get; } = new()
@@ -5773,8 +5796,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3931-3939)",
-            DataAttribute = true
+            Invalid = "(3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3936 { get; } = new()
@@ -5786,8 +5811,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3931-3939)",
-            DataAttribute = true
+            Invalid = "(3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3937 { get; } = new()
@@ -5799,8 +5826,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3931-3939)",
-            DataAttribute = true
+            Invalid = "(3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3938 { get; } = new()
@@ -5812,8 +5841,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3931-3939)",
-            DataAttribute = true
+            Invalid = "(3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3939 { get; } = new()
@@ -5825,8 +5856,10 @@
             Regex = @"(\d{3})(\d{1,15})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3931-3939)",
-            DataAttribute = true
+            Invalid = "(3930-3939)",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939"]
         };
 
         internal static GS1AIData Ai_3940 { get; } = new()
@@ -5838,8 +5871,10 @@
             Regex = @"(\d{4})",
             Fnc1Required = true,
             Mandatory = "255",
-            Invalid = "(3941-3943) OR 8111",
-            DataAttribute = true
+            Invalid = "(3940-3943) OR 8111",
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["255"],
+            ListInvalidAppId = ["3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3941 { get; } = new()
@@ -5851,8 +5886,10 @@
             Regex = @"(\d{4})",
             Fnc1Required = true,
             Mandatory = "255",
-            Invalid = "(3941-3943) OR 8111",
-            DataAttribute = true
+            Invalid = "(3940-3943) OR 8111",
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["255"],
+            ListInvalidAppId = ["3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3942 { get; } = new()
@@ -5864,8 +5901,10 @@
             Regex = @"(\d{4})",
             Fnc1Required = true,
             Mandatory = "255",
-            Invalid = "(3941-3943) OR 8111",
-            DataAttribute = true
+            Invalid = "(3940-3943) OR 8111",
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["255"],
+            ListInvalidAppId = ["3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3943 { get; } = new()
@@ -5877,8 +5916,10 @@
             Regex = @"(\d{4})",
             Fnc1Required = true,
             Mandatory = "255",
-            Invalid = "(3941-3943) OR 8111",
-            DataAttribute = true
+            Invalid = "(3940-3943) OR 8111",
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["255"],
+            ListInvalidAppId = ["3940", "3941", "3942", "3943", "8111"]
         };
 
         internal static GS1AIData Ai_3950 { get; } = new()
@@ -5890,8 +5931,10 @@
             Regex = @"(\d{6})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939) OR (3950-3955) OR 8005",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939", "3950", "3951", "3952", "3953", "3954", "3955", "8005"]
         };
 
         internal static GS1AIData Ai_3951 { get; } = new()
@@ -5903,8 +5946,10 @@
             Regex = @"(\d{6})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939) OR (3950-3955) OR 8005",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939", "3950", "3951", "3952", "3953", "3954", "3955", "8005"]
         };
 
         internal static GS1AIData Ai_3952 { get; } = new()
@@ -5916,8 +5961,10 @@
             Regex = @"(\d{6})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939) OR (3950-3955) OR 8005",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939", "3950", "3951", "3952", "3953", "3954", "3955", "8005"]
         };
 
         internal static GS1AIData Ai_3953 { get; } = new()
@@ -5929,8 +5976,10 @@
             Regex = @"(\d{6})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939) OR (3950-3955) OR 8005",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939", "3950", "3951", "3952", "3953", "3954", "3955", "8005"]
         };
 
         internal static GS1AIData Ai_3954 { get; } = new()
@@ -5942,8 +5991,10 @@
             Regex = @"(\d{6})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939) OR (3950-3955) OR 8005",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939", "3950", "3951", "3952", "3953", "3954", "3955", "8005"]
         };
 
         internal static GS1AIData Ai_3955 { get; } = new()
@@ -5955,8 +6006,10 @@
             Regex = @"(\d{6})",
             Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3920-3929) OR (3930-3939) OR (3951-3955) OR 8005",
-            DataAttribute = true
+            Invalid = "(3920-3929) OR (3930-3939) OR (3950-3955) OR 8005",
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["30", "31nn", "32nn", "35nn", "36nn"],
+            ListInvalidAppId = ["3920", "3921", "3922", "3923", "3924", "3925", "3926", "3927", "3928", "3929", "3930", "3931", "3932", "3933", "3934", "3935", "3936", "3937", "3938", "3939", "3950", "3951", "3952", "3953", "3954", "3955", "8005"]
         };
 
         internal static GS1AIData Ai_4300 { get; } = new()
@@ -5968,7 +6021,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4301 { get; } = new()
@@ -5980,7 +6034,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4302 { get; } = new()
@@ -5992,7 +6047,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4303 { get; } = new()
@@ -6004,7 +6060,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             Fnc1Required = true,
             Mandatory = "4302 AND 00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["4302", "00"]
         };
 
         internal static GS1AIData Ai_4304 { get; } = new()
@@ -6016,7 +6073,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4305 { get; } = new()
@@ -6028,7 +6086,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4306 { get; } = new()
@@ -6040,7 +6099,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4307 { get; } = new()
@@ -6052,7 +6112,8 @@
             Regex = @"([A-Z0-9]{2})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4308 { get; } = new()
@@ -6064,7 +6125,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4309 { get; } = new()
@@ -6076,7 +6138,8 @@
             Regex = @"(\d{20})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4310 { get; } = new()
@@ -6088,7 +6151,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4311 { get; } = new()
@@ -6100,7 +6164,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4312 { get; } = new()
@@ -6112,7 +6177,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4313 { get; } = new()
@@ -6124,7 +6190,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             Fnc1Required = true,
             Mandatory = "4312 AND 00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["4312", "00"]
         };
 
         internal static GS1AIData Ai_4314 { get; } = new()
@@ -6136,7 +6203,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4315 { get; } = new()
@@ -6148,7 +6216,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4316 { get; } = new()
@@ -6160,7 +6229,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4317 { get; } = new()
@@ -6172,7 +6242,8 @@
             Regex = @"([A-Z0-9]{2})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4318 { get; } = new()
@@ -6184,7 +6255,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4319 { get; } = new()
@@ -6196,7 +6268,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4320 { get; } = new()
@@ -6208,7 +6281,8 @@
             Regex = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4321 { get; } = new()
@@ -6220,7 +6294,8 @@
             Regex = @"([01])",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4322 { get; } = new()
@@ -6232,7 +6307,8 @@
             Regex = @"([01])",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4323 { get; } = new()
@@ -6244,7 +6320,8 @@
             Regex = @"([01])",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4324 { get; } = new()
@@ -6256,7 +6333,8 @@
             Regex = @"(\d{10})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4325 { get; } = new()
@@ -6268,7 +6346,8 @@
             Regex = @"(\d{10})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4326 { get; } = new()
@@ -6280,7 +6359,8 @@
             Regex = @"(\d{6})",
             Fnc1Required = true,
             Mandatory = "00",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4330 { get; } = new()
@@ -6293,7 +6373,8 @@
             Fnc1Required = true,
             Mandatory = "00",
             Invalid = "4331",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4331 { get; } = new()
@@ -6306,7 +6387,8 @@
             Fnc1Required = true,
             Mandatory = "00",
             Invalid = "4330",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4332 { get; } = new()
@@ -6319,7 +6401,8 @@
             Fnc1Required = true,
             Mandatory = "00",
             Invalid = "4333",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_4333 { get; } = new()
@@ -6332,7 +6415,8 @@
             Fnc1Required = true,
             Mandatory = "00",
             Invalid = "4332",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_7001 { get; } = new()
@@ -6344,7 +6428,8 @@
             Regex = @"(\d{13})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02, 8006, 8026)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02", "8006", "8026"]
         };
 
         internal static GS1AIData Ai_7002 { get; } = new()
@@ -6356,7 +6441,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,30})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7003 { get; } = new()
@@ -6368,7 +6454,8 @@
             Regex = @"(\d{10})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7004 { get; } = new()
@@ -6380,7 +6467,8 @@
             Regex = @"(\d{0,4})",
             Fnc1Required = true,
             Mandatory = "01 AND 10",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["01", "10"]
         };
 
         internal static GS1AIData Ai_7005 { get; } = new()
@@ -6392,7 +6480,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,12})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7006 { get; } = new()
@@ -6404,7 +6493,8 @@
             Regex = @"(\d{6})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7007 { get; } = new()
@@ -6416,7 +6506,8 @@
             Regex = @"(\d{6})(\d{6})?",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7008 { get; } = new()
@@ -6428,7 +6519,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,3})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7009 { get; } = new()
@@ -6440,7 +6532,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,10})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7010 { get; } = new()
@@ -6452,7 +6545,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,2})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7011 { get; } = new()
@@ -6464,7 +6558,8 @@
             Regex = @"(\d{6})(\d{4})?",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7020 { get; } = new()
@@ -6476,7 +6571,9 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
             Fnc1Required = true,
             Mandatory = "oneOf((416 AND 01), (416 AND 8006))",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["416"],
+            ListMandatoryAppIdXOR = ["01", "8006"]
         };
 
         internal static GS1AIData Ai_7021 { get; } = new()
@@ -6488,7 +6585,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8006)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8006"]
         };
 
         internal static GS1AIData Ai_7022 { get; } = new()
@@ -6500,7 +6598,9 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
             Fnc1Required = true,
             Mandatory = "oneOf((7021 AND 01), (7021 AND 8006))",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["7021"],
+            ListMandatoryAppIdXOR = ["01", "8006"]
         };
 
         internal static GS1AIData Ai_7023 { get; } = new()
@@ -6523,7 +6623,8 @@
             Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7031 { get; } = new()
@@ -6535,7 +6636,8 @@
             Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7032 { get; } = new()
@@ -6547,7 +6649,8 @@
             Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7033 { get; } = new()
@@ -6559,7 +6662,8 @@
             Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7034 { get; } = new()
@@ -6571,7 +6675,8 @@
             Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7035 { get; } = new()
@@ -6583,7 +6688,8 @@
             Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7036 { get; } = new()
@@ -6595,7 +6701,8 @@
             Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7037 { get; } = new()
@@ -6607,7 +6714,8 @@
             Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7038 { get; } = new()
@@ -6619,7 +6727,8 @@
             Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7039 { get; } = new()
@@ -6631,7 +6740,8 @@
             Regex = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_7040 { get; } = new()
@@ -6653,7 +6763,8 @@
             Format = "X..4",
             Regex = @"([!%-?A-Z_a-z\x22]{1,4})",
             Fnc1Required = true,
-            Mandatory = "00"
+            Mandatory = "00",
+            ListMandatoryAppIdAND = ["00"]
         };
 
         internal static GS1AIData Ai_7230 { get; } = new()
@@ -6665,7 +6776,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8004)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8004"]
         };
 
         internal static GS1AIData Ai_7231 { get; } = new()
@@ -6677,7 +6789,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8004)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8004"]
         };
 
         internal static GS1AIData Ai_7232 { get; } = new()
@@ -6689,7 +6802,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8004)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8004"]
         };
 
         internal static GS1AIData Ai_7233 { get; } = new()
@@ -6701,7 +6815,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8004)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8004"]
         };
 
         internal static GS1AIData Ai_7234 { get; } = new()
@@ -6713,7 +6828,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8004)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8004"]
         };
 
         internal static GS1AIData Ai_7235 { get; } = new()
@@ -6725,7 +6841,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8004)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8004"]
         };
 
         internal static GS1AIData Ai_7236 { get; } = new()
@@ -6737,7 +6854,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8004)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8004"]
         };
 
         internal static GS1AIData Ai_7237 { get; } = new()
@@ -6749,7 +6867,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8004)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8004"]
         };
 
         internal static GS1AIData Ai_7238 { get; } = new()
@@ -6761,7 +6880,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8004)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8004"]
         };
 
         internal static GS1AIData Ai_7239 { get; } = new()
@@ -6773,7 +6893,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{3,30})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8004)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8004"]
         };
 
         internal static GS1AIData Ai_7240 { get; } = new()
@@ -6785,7 +6906,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8006)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8006"]
         };
 
         internal static GS1AIData Ai_7241 { get; } = new()
@@ -6797,7 +6919,8 @@
             Regex = @"(\d{2})",
             Fnc1Required = true,
             Mandatory = "oneOf(8017, 8018)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["8017", "8018"]
         };
 
         internal static GS1AIData Ai_7242 { get; } = new()
@@ -6809,7 +6932,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,25})",
             Fnc1Required = true,
             Mandatory = "oneOf(8017, 8018)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["8017", "8018"]
         };
 
         internal static GS1AIData Ai_7250 { get; } = new()
@@ -6822,7 +6946,8 @@
             Fnc1Required = true,
             Mandatory = "8018",
             Invalid = "7251",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["8018"]
         };
 
         internal static GS1AIData Ai_7251 { get; } = new()
@@ -6835,7 +6960,8 @@
             Fnc1Required = true,
             Mandatory = "8018",
             Invalid = "7250",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["8018"]
         };
 
         internal static GS1AIData Ai_7252 { get; } = new()
@@ -6847,7 +6973,8 @@
             Regex = @"(\d{1})",
             Fnc1Required = true,
             Mandatory = "8018",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["8018"]
         };
 
         internal static GS1AIData Ai_7253 { get; } = new()
@@ -6860,7 +6987,9 @@
             Fnc1Required = true,
             Mandatory = "oneOf(8017, 8018)",
             Invalid = "7256 OR 7259",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["8017", "8018"],
+            ListInvalidAppId = ["7256", "7259"]
         };
 
         internal static GS1AIData Ai_7254 { get; } = new()
@@ -6873,7 +7002,9 @@
             Fnc1Required = true,
             Mandatory = "oneOf(8017, 8018)",
             Invalid = "7256 OR 7259",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["8017", "8018"],
+            ListInvalidAppId = ["7256", "7259"]
         };
 
         internal static GS1AIData Ai_7255 { get; } = new()
@@ -6886,7 +7017,9 @@
             Fnc1Required = true,
             Mandatory = "oneOf(8017, 8018)",
             Invalid = "7256 OR 7259",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["8017", "8018"],
+            ListInvalidAppId = ["7256", "7259"]
         };
 
         internal static GS1AIData Ai_7256 { get; } = new()
@@ -6899,7 +7032,9 @@
             Fnc1Required = true,
             Mandatory = "oneOf(8017, 8018)",
             Invalid = "7253 OR 7254 OR 7255 OR 7259",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["8017", "8018"],
+            ListInvalidAppId = ["7253", "7254", "7255", "7259"]
         };
 
         internal static GS1AIData Ai_7259 { get; } = new()
@@ -6912,7 +7047,9 @@
             Fnc1Required = true,
             Mandatory = "8018",
             Invalid = "7253 OR 7254 OR 7255 OR 7256",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["8018"],
+            ListInvalidAppId = ["7253", "7254", "7255", "7256"]
         };
 
         internal static GS1AIData Ai_8001 { get; } = new()
@@ -6924,7 +7061,8 @@
             Regex = @"(\d{4})(\d{5})(\d{3})(\d{1})(\d{1})",
             Fnc1Required = true,
             Mandatory = "01",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["01"]
         };
 
         internal static GS1AIData Ai_8002 { get; } = new()
@@ -6973,7 +7111,8 @@
             Regex = @"(\d{6})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_8006 { get; } = new()
@@ -6988,7 +7127,8 @@
             Invalid = "01 OR 37",
             PrimaryKey = true,
             Qualifiers = "22 AND 10 AND 21",
-            DataAttribute = true
+            DataAttribute = true,
+            ListInvalidAppId = ["01", "37"]
         };
 
         internal static GS1AIData Ai_8007 { get; } = new()
@@ -7000,7 +7140,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,34})",
             Fnc1Required = true,
             Mandatory = "8020 AND 415",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["8020", "415"]
         };
 
         internal static GS1AIData Ai_8008 { get; } = new()
@@ -7012,7 +7153,8 @@
             Regex = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01])(?:[01]\d|2[0-3]))((?:[0-5]\d)(?:[0-5]\d)?)?",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "02"]
         };
 
         internal static GS1AIData Ai_8009 { get; } = new()
@@ -7047,7 +7189,8 @@
             Format = "N..12",
             Regex = @"(\d{1,12})",
             Fnc1Required = true,
-            Mandatory = "8010"
+            Mandatory = "8010",
+            ListMandatoryAppIdAND = ["8010"]
         };
 
         internal static GS1AIData Ai_8012 { get; } = new()
@@ -7059,7 +7202,8 @@
             Regex = @"([!%-?A-Z_a-z\x22]{1,20})",
             Fnc1Required = true,
             Mandatory = "oneOf(01, 8006)",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["01", "8006"]
         };
 
         internal static GS1AIData Ai_8013 { get; } = new()
@@ -7086,7 +7230,8 @@
             Invalid = "8018",
             PrimaryKey = true,
             Qualifiers = "8019",
-            DataAttribute = true
+            DataAttribute = true,
+            ListInvalidAppId = ["8018"]
         };
 
         internal static GS1AIData Ai_8018 { get; } = new()
@@ -7101,7 +7246,8 @@
             Invalid = "8017",
             PrimaryKey = true,
             Qualifiers = "8019",
-            DataAttribute = true
+            DataAttribute = true,
+            ListInvalidAppId = ["8017"]
         };
 
         internal static GS1AIData Ai_8019 { get; } = new()
@@ -7112,7 +7258,8 @@
             Format = "N..10",
             Regex = @"(\d{1,10})",
             Fnc1Required = true,
-            Mandatory = "oneOf(8017, 8018)"
+            Mandatory = "oneOf(8017, 8018)",
+            ListMandatoryAppIdXOR = ["8017", "8018"]
         };
 
         internal static GS1AIData Ai_8020 { get; } = new()
@@ -7123,7 +7270,8 @@
             Format = "X..25",
             Regex = @"([!%-?A-Z_a-z\x22]{1,25})",
             Fnc1Required = true,
-            Mandatory = "415 AND 8007"
+            Mandatory = "415 AND 8007",
+            ListMandatoryAppIdAND = ["415", "8007"]
         };
 
         internal static GS1AIData Ai_8026 { get; } = new()
@@ -7136,7 +7284,9 @@
             Fnc1Required = true,
             Mandatory = "00 AND 37",
             Invalid = "02 OR 8006",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["00", "37"],
+            ListInvalidAppId = ["02", "8006"]
         };
 
         internal static GS1AIData Ai_8030 { get; } = new()
@@ -7149,6 +7299,7 @@
             Fnc1Required = true,
             Mandatory = "oneOf((01 AND 21), (8006 AND 21), (8010 AND 8011), 8003, 8004, 8017, 8018, 00, 253, 255)",
             DataAttribute = true
+            //ListMandatoryAppIdXOR = ["01", "8006", "8010", "8003", "8004", "8017", "8018", "00", "253", "255"]
         };
 
         internal static GS1AIData Ai_8040 { get; } = new()
@@ -7160,7 +7311,8 @@
             Regex = @"(\d{15})",
             Fnc1Required = true,
             Mandatory = "01 AND 21",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["01", "21"]
         };
 
         internal static GS1AIData Ai_8041 { get; } = new()
@@ -7172,7 +7324,8 @@
             Regex = @"(\d{15})",
             Fnc1Required = true,
             Mandatory = "01 AND 21 AND 8040",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["01", "21", "8040"]
         };
 
         internal static GS1AIData Ai_8042 { get; } = new()
@@ -7184,7 +7337,8 @@
             Regex = @"(\d{32})",
             Fnc1Required = true,
             Mandatory = "01 AND 21 AND 8040",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["01", "21", "8040"]
         };
 
         internal static GS1AIData Ai_8043 { get; } = new()
@@ -7196,7 +7350,8 @@
             Regex = @"(\d{18,20})",
             Fnc1Required = true,
             Mandatory = "01 AND 21 AND 8040",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["01", "21", "8040"]
         };
 
         internal static GS1AIData Ai_8110 { get; } = new()
@@ -7218,7 +7373,8 @@
             Regex = @"(\d{4})",
             Fnc1Required = true,
             Mandatory = "255",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdAND = ["255"]
         };
 
         internal static GS1AIData Ai_8112 { get; } = new()
