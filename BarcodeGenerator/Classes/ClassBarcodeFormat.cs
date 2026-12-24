@@ -533,19 +533,31 @@ namespace BarcodeGenerator
 
             // The conversions have span overloads that do not allocate
             Span<char> buffer = stackalloc char[128];
-            if (Gs1ElementString.TryToHri(element, buffer, out int charsWritten, out _))
+            //if (Gs1ElementString.TryToHri(element, buffer, out int charsWritten, out _))
+            //{
+            //    Console.Out.WriteLine(buffer[..charsWritten]);
+            //}
+
+            //Debug.WriteLine($"element: {element}");
+            //Debug.WriteLine($"hri: {hri}");
+            //Debug.WriteLine($"uri: {uri}");
+            //Debug.WriteLine($"fromUri: {fromUri}");
+
+            //// Remove the hostname (https://id.gs1.org)
+            //uri = uri.Split("://id.gs1.org")[1];
+
+            //return hostName + uri;
+
+            if (!Gs1ElementString.TryToDigitalLink(element, out uri, out Gs1Error linkError) || string.IsNullOrEmpty(uri))
             {
-                Console.Out.WriteLine(buffer[..charsWritten]);
+                Debug.WriteLine($"{linkError.Kind} at {linkError.Offset}");
+                return string.Empty;
             }
 
-            Debug.WriteLine($"element: {element}");
-            Debug.WriteLine($"hri: {hri}");
-            Debug.WriteLine($"uri: {uri}");
-            Debug.WriteLine($"fromUri: {fromUri}");
+            // Remove the library's default hostname (https://id.gs1.org), whatever the scheme
+            int index = uri.IndexOf("://id.gs1.org", StringComparison.OrdinalIgnoreCase);
+            uri = index >= 0 ? uri[(index + "://id.gs1.org".Length)..] : new Uri(uri).PathAndQuery;
 
-            // Remove the hostname (https://id.gs1.org)
-            uri = uri.Split("://id.gs1.org")[1];
-            
             return hostName + uri;
         }
 
