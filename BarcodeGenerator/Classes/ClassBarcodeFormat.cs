@@ -1,4 +1,5 @@
-﻿using FeatherQR.Gs1;
+﻿using FeatherQR;
+using FeatherQR.Gs1;
 using System.Web;
 //using Solidsoft.Reply.Gs1DigitalLinkLib;
 //using TagDataTranslation.DigitalLink;
@@ -502,14 +503,12 @@ namespace BarcodeGenerator
         /// <param name="hostName"></param>
         /// <param name="element"></param>
         /// <returns></returns>
-        internal static async Task<string> FormatGS1DigitalLinkFeatherQRGS1(string hostName, string element)
+        internal static async Task<string> FormatGS1DigitalLinkFeatherQRGS1(string hostName, string elementA)
         {
-            Debug.WriteLine($"Parameter element: {element}");
-
-            // Using the library FeatherQR.GS1 for formatting the GS1 identifier to a valid GS1 Digital Link
+            Debug.WriteLine($"Parameter element: {elementA}");
 
             // TryValidate checks lengths, characters, check digits, dates, and AI combinations
-            if (!Gs1ElementString.TryFromHri(element, out element, out Gs1Error error)
+            if (!Gs1ElementString.TryFromHri(elementA, out var element, out var error)
                 || !Gs1ElementString.TryValidate(element, out error))
             {
                 Debug.WriteLine($"{error.Kind} at {error.Offset}");
@@ -522,41 +521,32 @@ namespace BarcodeGenerator
                 return string.Empty;
             }
 
-            Gs1ElementString.TryToHri(element, out string? hri, out _);
-            Gs1ElementString.TryToDigitalLink(element, out string? uri, out _);
-            Gs1ElementString.TryFromDigitalLink(uri, out string? fromUri, out _);
+            Gs1ElementString.TryToHri(element, out var hri, out _);
+            Gs1ElementString.TryToDigitalLink(element, out var uri, out _);
+            Gs1ElementString.TryFromDigitalLink(uri, out var fromUri, out _);
 
-            foreach (Gs1Element item in Gs1ElementString.EnumerateElements(element))
+            foreach (var item in Gs1ElementString.EnumerateElements(element))
             {
-                Debug.WriteLine($"{item.Ai} = {item.Value}"); // the first line is 01 = 09520123456788
+                Debug.WriteLine($"{item.Ai} = {item.Value}");
             }
 
             // The conversions have span overloads that do not allocate
             Span<char> buffer = stackalloc char[128];
-            //if (Gs1ElementString.TryToHri(element, buffer, out int charsWritten, out _))
-            //{
-            //    Console.Out.WriteLine(buffer[..charsWritten]);
-            //}
-
-            //Debug.WriteLine($"element: {element}");
-            //Debug.WriteLine($"hri: {hri}");
-            //Debug.WriteLine($"uri: {uri}");
-            //Debug.WriteLine($"fromUri: {fromUri}");
-
-            //// Remove the hostname (https://id.gs1.org)
-            //uri = uri.Split("://id.gs1.org")[1];
-
-            //return hostName + uri;
-
-            if (!Gs1ElementString.TryToDigitalLink(element, out uri, out Gs1Error linkError) || string.IsNullOrEmpty(uri))
+            if (Gs1ElementString.TryToHri(element, buffer, out int charsWritten, out _))
             {
-                Debug.WriteLine($"{linkError.Kind} at {linkError.Offset}");
-                return string.Empty;
+                Console.Out.WriteLine(buffer[..charsWritten]);
             }
 
-            // Remove the library's default hostname (https://id.gs1.org), whatever the scheme
-            int index = uri.IndexOf("://id.gs1.org", StringComparison.OrdinalIgnoreCase);
-            uri = index >= 0 ? uri[(index + "://id.gs1.org".Length)..] : new Uri(uri).PathAndQuery;
+            if (uri.Contains("https://id.gs1.org", StringComparison.OrdinalIgnoreCase))
+            {
+                uri = uri.Replace("https://id.gs1.org", string.Empty, StringComparison.OrdinalIgnoreCase);
+            }
+            else
+            {
+                uri = new Uri(uri).PathAndQuery;
+            }
+
+            Debug.WriteLine($"hostName: {hostName}, uri: {uri}");
 
             return hostName + uri;
         }
