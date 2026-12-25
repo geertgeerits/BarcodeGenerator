@@ -506,49 +506,58 @@ namespace BarcodeGenerator
         {
             Debug.WriteLine($"Parameter element: {cElement}");
 
-            // TryValidate checks lengths, characters, check digits, dates, and AI combinations
-            if (!Gs1ElementString.TryFromHri(cElement, out var element, out var error)
-                || !Gs1ElementString.TryValidate(element, out error))
+            try
             {
-                await Application.Current!.Windows[0].Page!.DisplayAlertAsync(
-                    CodeLang.ErrorTitle_Text,
-                    $"{error.Kind} at {error.Offset}",
-                    CodeLang.ButtonClose_Text);
+                // TryValidate checks lengths, characters, check digits, dates, and AI combinations
+                if (!Gs1ElementString.TryFromHri(cElement, out var element, out var error)
+                    || !Gs1ElementString.TryValidate(element, out error))
+                {
+                    await Application.Current!.Windows[0].Page!.DisplayAlertAsync(
+                        CodeLang.ErrorTitle_Text,
+                        $"{error.Kind} at {error.Offset}",
+                        CodeLang.ButtonClose_Text);
 
-                return string.Empty;
-            }
+                    return string.Empty;
+                }
 
-            Gs1ElementString.TryToHri(element, out var hri, out _);
-            Gs1ElementString.TryToDigitalLink(element, out var uri, out _);
-            Gs1ElementString.TryFromDigitalLink(uri, out var fromUri, out _);
+                Gs1ElementString.TryToHri(element, out var hri, out _);
+                Gs1ElementString.TryToDigitalLink(element, out var uri, out _);
+                Gs1ElementString.TryFromDigitalLink(uri, out var fromUri, out _);
 #if DEBUG
-            foreach (Gs1Element item in Gs1ElementString.EnumerateElements(element))
-            {
-                Debug.WriteLine($"{item.Ai} = {item.Value}");
-            }
+                foreach (Gs1Element item in Gs1ElementString.EnumerateElements(element))
+                {
+                    Debug.WriteLine($"{item.Ai} = {item.Value}");
+                }
 #endif
-            // The conversions have span overloads that do not allocate
-            Span<char> buffer = stackalloc char[128];
-            if (Gs1ElementString.TryToHri(element, buffer, out int charsWritten, out _))
+                // The conversions have span overloads that do not allocate
+                Span<char> buffer = stackalloc char[128];
+                if (Gs1ElementString.TryToHri(element, buffer, out int charsWritten, out _))
+                {
+                    Console.Out.WriteLine(buffer[..charsWritten]);
+                }
+
+                // If the URI contains the cDefaultHostName and the cHostName is not cDefaultHostName, remove the cDefaultHostName from the URI
+                string cDefaultHostName = "https://id.gs1.org";
+
+                if (uri.Contains(cDefaultHostName, StringComparison.OrdinalIgnoreCase) && cHostName != cDefaultHostName)
+                {
+                    uri = uri.Replace(cDefaultHostName, string.Empty, StringComparison.OrdinalIgnoreCase);
+                }
+                else
+                {
+                    uri = new Uri(uri).PathAndQuery;
+                }
+
+                Debug.WriteLine($"cHostName: {cHostName}, uri: {uri}");
+
+                return cHostName + uri;
+            }
+            catch (Exception ex)
             {
-                Console.Out.WriteLine(buffer[..charsWritten]);
+                Debug.WriteLine($"ClassBarcodeFormat.FormatGS1DigitalLinkFeatherQRGS1 - Error formatting GS1 Digital Link for {cElement}: {ex}");
             }
 
-            // If the URI contains the cDefaultHostName and the cHostName is not cDefaultHostName, remove the cDefaultHostName from the URI
-            string cDefaultHostName = "https://id.gs1.org";
-
-            if (uri.Contains(cDefaultHostName, StringComparison.OrdinalIgnoreCase) && cHostName != cDefaultHostName)
-            {
-                uri = uri.Replace(cDefaultHostName, string.Empty, StringComparison.OrdinalIgnoreCase);
-            }
-            else
-            {
-                uri = new Uri(uri).PathAndQuery;
-            }
-
-            Debug.WriteLine($"cHostName: {cHostName}, uri: {uri}");
-
-            return cHostName + uri;
+            return string.Empty;
         }
 
         ///// <summary>

@@ -812,12 +812,12 @@ namespace BarcodeGenerator
                 }
             }
 
-            // N3+X..9 - ISO country code
-            if (cKey is "421")
+            // N3+X..9 or N3+X..27 - ISO country code
+            if (cKey is "421" or "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
             {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 4, 12)}";
+                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 4, data.LengthMaximum)}";
 
-                if (cValue.Length is < 4 or > 12 || !ValueIsDigit(cValue[..3]) || !IsKnownISOCountryCode(cValue[..3]))
+                if (cValue.Length < 4 || cValue.Length > data.LengthMaximum || !ValueIsDigit(cValue[..3]) || !IsKnownISOCountryCode(cValue[..3]))
                 {
                     return false;
                 }
@@ -837,20 +837,9 @@ namespace BarcodeGenerator
             // N3+N..12 - ISO country code
             else if (cKey is "423" or "425")
             {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, 15)}";
+                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, data.LengthMaximum)}";
 
-                if (cValue.Length is < 4 or > 15 || !ValueIsDigit(cValue) || !IsKnownISOCountryCode(cValue[..3]))
-                {
-                    return false;
-                }
-            }
-
-            // N3+X..27 - ISO country code
-            else if (cKey is "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
-            {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 4, 30)}";
-
-                if (cValue.Length is < 4 or > 30 || !ValueIsDigit(cValue[..3]) || !IsKnownISOCountryCode(cValue[..3]))
+                if (cValue.Length < 4 || cValue.Length > data.LengthMaximum || !ValueIsDigit(cValue) || !IsKnownISOCountryCode(cValue[..3]))
                 {
                     return false;
                 }
@@ -860,9 +849,9 @@ namespace BarcodeGenerator
             else if (cKey is "3910" or "3911" or "3912" or "3913" or "3914" or "3915" or "3916" or "3917" or "3918" or "3919"
                 or "3930" or "3931" or "3932" or "3933" or "3934" or "3935" or "3936" or "3937" or "3938" or "3939")
             {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, 18)}";
+                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, data.LengthMaximum)}";
 
-                if (cValue.Length is < 4 or > 18 || !ValueIsDigit(cValue) || !IsKnownISOCurrencyCode(cValue[..3]))
+                if (cValue.Length < 4 || cValue.Length > data.LengthMaximum || !ValueIsDigit(cValue) || !IsKnownISOCurrencyCode(cValue[..3]))
                 {
                     return false;
                 }

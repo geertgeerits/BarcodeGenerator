@@ -10,7 +10,7 @@
         internal required string Format { get; init; }
         internal required string Pattern { get; init; }
         internal bool CheckDigit { get; init; }
-        internal bool Fnc1Required { get; init; }
+        internal int LengthMaximum { get; init; }
         internal string? Mandatory { get; init; }
         internal string? Invalid { get; init; }
         internal bool PrimaryKey { get; init; }
@@ -71,7 +71,7 @@
             Title = "BATCH/LOT",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "oneOf(01, 02, 8006, 8026)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)", "(8006)", "(8026)"]
@@ -168,7 +168,7 @@
             Title = "SERIAL",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "oneOf(01, 8006)",
             Invalid = "235",
             ListMandatoryAppIdXOR = ["(01)", "(8006)"],
@@ -181,7 +181,7 @@
             Title = "CPV",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "01",
             ListMandatoryAppIdAND = ["(01)"]
         };
@@ -193,7 +193,7 @@
             Title = "VAR. COUNT",
             Format = "N..8",
             Pattern = @"(\d{0,8})",
-            Fnc1Required = true,
+            LengthMaximum = 8,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -206,7 +206,7 @@
             Title = "COUNT",
             Format = "N..8",
             Pattern = @"(\d{1,8})",
-            Fnc1Required = true,
+            LengthMaximum = 8,
             Mandatory = "oneOf((00 AND 02), (00 AND 8026))",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"],
@@ -220,7 +220,7 @@
             Title = "INTERNAL",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             DataAttribute = true
         };
 
@@ -231,7 +231,7 @@
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
-            Fnc1Required = true,
+            LengthMaximum = 90,
             DataAttribute = true
         };
 
@@ -242,7 +242,7 @@
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
-            Fnc1Required = true,
+            LengthMaximum = 90,
             DataAttribute = true
         };
 
@@ -253,7 +253,7 @@
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
-            Fnc1Required = true,
+            LengthMaximum = 90,
             DataAttribute = true
         };
 
@@ -264,7 +264,7 @@
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
-            Fnc1Required = true,
+            LengthMaximum = 90,
             DataAttribute = true
         };
 
@@ -275,7 +275,7 @@
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
-            Fnc1Required = true,
+            LengthMaximum = 90,
             DataAttribute = true
         };
 
@@ -286,7 +286,7 @@
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
-            Fnc1Required = true,
+            LengthMaximum = 90,
             DataAttribute = true
         };
 
@@ -297,7 +297,7 @@
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
-            Fnc1Required = true,
+            LengthMaximum = 90,
             DataAttribute = true
         };
 
@@ -308,7 +308,7 @@
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
-            Fnc1Required = true,
+            LengthMaximum = 90,
             DataAttribute = true
         };
 
@@ -319,7 +319,7 @@
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
-            Fnc1Required = true,
+            LengthMaximum = 90,
             DataAttribute = true
         };
 
@@ -330,7 +330,7 @@
             Title = "TPX",
             Format = "X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,28})",
-            Fnc1Required = true,
+            LengthMaximum = 28,
             Mandatory = "01"
         };
 
@@ -341,7 +341,7 @@
             Title = "ADDITIONAL ID",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02, 8006, 8026)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)", "(8006)", "(8026)"]
@@ -354,7 +354,7 @@
             Title = "CUST. PART No.",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02, 8006, 8026)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)", "(8006)", "(8026)"]
@@ -367,7 +367,7 @@
             Title = "MTO VARIANT",
             Format = "N..6",
             Pattern = @"(\d{1,6})",
-            Fnc1Required = true,
+            LengthMaximum = 6,
             Mandatory = "oneOf(01, 02, 8006, 8026)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)", "(8006)", "(8026)"]
@@ -380,7 +380,7 @@
             Title = "PCN",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "01",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"]
@@ -393,7 +393,7 @@
             Title = "SECONDARY SERIAL",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf((01 AND 21), (8006 AND 21))",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(21)"],
@@ -407,7 +407,7 @@
             Title = "REF. TO SOURCE",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 8006)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8006)"]
@@ -421,7 +421,7 @@
             Format = "N13[+X..17]",
             Pattern = @"(\d{13})([!%-?A-Z_a-z\x22]{0,17})",
             CheckDigit = true,
-            Fnc1Required = true,
+            LengthMaximum = 30,
             PrimaryKey = true,
             DataAttribute = true
         };
@@ -433,7 +433,7 @@
             Title = "GLN EXTENSION COMPONENT",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "414",
             ListMandatoryAppIdAND = ["(414)"]
         };
@@ -446,7 +446,7 @@
             Format = "N13[+N..12]",
             Pattern = @"(\d{13})(\d{0,12})",
             CheckDigit = true,
-            Fnc1Required = true,
+            LengthMaximum = 25,
             Invalid = "01 OR 02 OR 415 OR 8006 OR 8020 OR 8026",
             PrimaryKey = true,
             DataAttribute = true,
@@ -460,7 +460,7 @@
             Title = "ORDER NUMBER",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             DataAttribute = true
         };
 
@@ -471,7 +471,7 @@
             Title = "GINC",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             PrimaryKey = true,
             DataAttribute = true
         };
@@ -484,7 +484,7 @@
             Format = "N17",
             Pattern = @"(\d{17})",
             CheckDigit = true,
-            Fnc1Required = true,
+            LengthMaximum = 17,
             PrimaryKey = true,
             DataAttribute = true
         };
@@ -496,7 +496,7 @@
             Title = "ROUTE",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -605,7 +605,7 @@
             Title = "SHIP TO POST",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             DataAttribute = true
         };
 
@@ -616,9 +616,10 @@
             Title = "SHIP TO POST",
             Format = "N3+X..9",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,9})",
-            Fnc1Required = true,
+            LengthMaximum = 12,
             Invalid = "4307",
-            DataAttribute = true
+            DataAttribute = true,
+            ListMandatoryAppIdXOR = ["(01)", "(02)"]    // ?
         };
 
         internal static GS1AIData Ai_422 { get; } = new()
@@ -628,7 +629,6 @@
             Title = "BILL TO POST",
             Format = "N3",
             Pattern = @"(\d{3})",
-            Fnc1Required = true,
             Mandatory = "oneOf(01, 02, 8006, 8026)",
             Invalid = "426",
             DataAttribute = true,
@@ -643,7 +643,7 @@
             Title = "COUNTRY - INITIAL PROCESS",
             Format = "N3+N..12",
             Pattern = @"((?:\d{3}){1,5})",
-            Fnc1Required = true,
+            LengthMaximum = 15,
             Mandatory = "oneOf(01, 02)",
             Invalid = "426",
             DataAttribute = true,
@@ -658,7 +658,6 @@
             Title = "COUNTRY - PROCESS",
             Format = "N3",
             Pattern = @"(\d{3})",
-            Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
             Invalid = "426",
             DataAttribute = true,
@@ -673,7 +672,7 @@
             Title = "COUNTRY - DISASSEMBLY",
             Format = "N3+N..12",
             Pattern = @"((?:\d{3}){1,5})",
-            Fnc1Required = true,
+            LengthMaximum = 15,
             Mandatory = "oneOf(01, 02)",
             Invalid = "426",
             DataAttribute = true,
@@ -688,7 +687,6 @@
             Title = "COUNTRY - FULL PROCESS",
             Format = "N3",
             Pattern = @"(\d{3})",
-            Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -701,7 +699,7 @@
             Title = "ORIGIN SUBDIVISION",
             Format = "X..3",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,3})",
-            Fnc1Required = true,
+            LengthMaximum = 3,
             Mandatory = "oneOf((422 AND 01), (422 AND 02))",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(422)"],
@@ -715,7 +713,7 @@
             Title = "NHRN PZN",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "01",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"]
@@ -728,7 +726,7 @@
             Title = "NHRN CIP",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "01",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"]
@@ -741,7 +739,7 @@
             Title = "NHRN CN",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "01",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"]
@@ -754,7 +752,7 @@
             Title = "NHRN DRN",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "01",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"]
@@ -767,7 +765,7 @@
             Title = "NHRN AIC",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "01",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"]
@@ -780,7 +778,7 @@
             Title = "NHRN NDC",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "01",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"]
@@ -793,7 +791,7 @@
             Title = "NHRN AIC",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "01",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"]
@@ -806,7 +804,7 @@
             Title = "NHRN SRN",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "01",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"]
@@ -1561,7 +1559,7 @@
             Title = "AMOUNT",
             Format = "N..15",
             Pattern = @"(\d{1,15})",
-            Fnc1Required = true,
+            LengthMaximum = 15,
             Mandatory = "oneOf(255, (8020 AND 415))",
             Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
@@ -1576,7 +1574,7 @@
             Title = "AMOUNT",
             Format = "N3+N..15",
             Pattern = @"(\d{3})(\d{1,15})",
-            Fnc1Required = true,
+            LengthMaximum = 18,
             Mandatory = "8020 AND 415",
             Invalid = "(3910-3919)",
             DataAttribute = true,
@@ -1591,7 +1589,7 @@
             Title = "PRICE",
             Format = "N..15",
             Pattern = @"(\d{1,15})",
-            Fnc1Required = true,
+            LengthMaximum = 15,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
             Invalid = "(3920-3929) OR (3930-3939)",
             DataAttribute = true,
@@ -1606,7 +1604,7 @@
             Title = "PRICE",
             Format = "N3+N..15",
             Pattern = @"(\d{3})(\d{1,15})",
-            Fnc1Required = true,
+            LengthMaximum = 18,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
             Invalid = "(3930-3939)",
             DataAttribute = true,
@@ -1621,7 +1619,6 @@
             Title = "PRCNT OFF",
             Format = "N4",
             Pattern = @"(\d{4})",
-            Fnc1Required = true,
             Mandatory = "255",
             Invalid = "(3940-3943) OR 8111",
             DataAttribute = true,
@@ -1636,7 +1633,6 @@
             Title = "PRICE/UoM",
             Format = "N6",
             Pattern = @"(\d{6})",
-            Fnc1Required = true,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
             Invalid = "(3920-3929) OR (3930-3939) OR (3950-3955) OR 8005",
             DataAttribute = true,
@@ -1651,7 +1647,7 @@
             Title = "SHIP TO COMP",
             Format = "X..35",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
-            Fnc1Required = true,
+            LengthMaximum = 35,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1664,7 +1660,7 @@
             Title = "SHIP TO NAME",
             Format = "X..35",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
-            Fnc1Required = true,
+            LengthMaximum = 35,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1677,7 +1673,7 @@
             Title = "SHIP TO ADD1",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1690,7 +1686,7 @@
             Title = "SHIP TO ADD2",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             Mandatory = "4302 AND 00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(4302)", "(00)"]
@@ -1703,7 +1699,7 @@
             Title = "SHIP TO SUB",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1716,7 +1712,7 @@
             Title = "SHIP TO LOC",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1729,7 +1725,7 @@
             Title = "SHIP TO REG",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1742,7 +1738,6 @@
             Title = "SHIP TO COUNTRY",
             Format = "X2",
             Pattern = @"([A-Z0-9]{2})",
-            Fnc1Required = true,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1755,7 +1750,7 @@
             Title = "SHIP TO PHONE",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1768,7 +1763,6 @@
             Title = "SHIP TO GEO",
             Format = "N20",
             Pattern = @"(\d{20})",
-            Fnc1Required = true,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1781,7 +1775,7 @@
             Title = "RTN TO COMP",
             Format = "X..35",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
-            Fnc1Required = true,
+            LengthMaximum = 35,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1794,7 +1788,7 @@
             Title = "RTN TO NAME",
             Format = "X..35",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
-            Fnc1Required = true,
+            LengthMaximum = 35,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1807,7 +1801,7 @@
             Title = "RTN TO ADD1",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1820,7 +1814,7 @@
             Title = "RTN TO ADD2",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             Mandatory = "4312 AND 00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(4312)", "(00)"]
@@ -1833,7 +1827,7 @@
             Title = "RTN TO SUB",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1846,7 +1840,7 @@
             Title = "RTN TO LOC",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1859,7 +1853,7 @@
             Title = "RTN TO REG",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1872,7 +1866,6 @@
             Title = "RTN TO COUNTRY",
             Format = "X2",
             Pattern = @"([A-Z0-9]{2})",
-            Fnc1Required = true,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1885,7 +1878,7 @@
             Title = "RTN TO POST",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1898,7 +1891,7 @@
             Title = "RTN TO PHONE",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1911,7 +1904,7 @@
             Title = "SRV DESCRIPTION",
             Format = "X..35",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
-            Fnc1Required = true,
+            LengthMaximum = 35,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1924,7 +1917,6 @@
             Title = "DANGEROUS GOODS",
             Format = "N1",
             Pattern = @"([01])",
-            Fnc1Required = true,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1937,7 +1929,6 @@
             Title = "AUTH LEAVE",
             Format = "N1",
             Pattern = @"([01])",
-            Fnc1Required = true,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1950,7 +1941,6 @@
             Title = "SIG REQUIRED",
             Format = "N1",
             Pattern = @"([01])",
-            Fnc1Required = true,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1963,7 +1953,6 @@
             Title = "TEMP INDICATOR",
             Format = "N10",
             Pattern = @"(\d{10})",
-            Fnc1Required = true,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1976,7 +1965,6 @@
             Title = "NAFT DEL DT",
             Format = "N10",
             Pattern = @"(\d{10})",
-            Fnc1Required = true,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -1989,7 +1977,6 @@
             Title = "REL DATE",
             Format = "N6",
             Pattern = @"(\d{6})",
-            Fnc1Required = true,
             Mandatory = "00",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(00)"]
@@ -2002,7 +1989,7 @@
             Title = "MAX TEMP F",
             Format = "N6+[-]",
             Pattern = @"(\d{6}[-]?)",
-            Fnc1Required = true,
+            LengthMaximum = 7,
             Mandatory = "00",
             Invalid = "4331",
             DataAttribute = true,
@@ -2016,7 +2003,7 @@
             Title = "MAX TEMP C",
             Format = "N6+[-]",
             Pattern = @"(\d{6}[-]?)",
-            Fnc1Required = true,
+            LengthMaximum = 7,
             Mandatory = "00",
             Invalid = "4330",
             DataAttribute = true,
@@ -2030,7 +2017,7 @@
             Title = "MIN TEMP F",
             Format = "N6+[-]",
             Pattern = @"(\d{6}[-]?)",
-            Fnc1Required = true,
+            LengthMaximum = 7,
             Mandatory = "00",
             Invalid = "4333",
             DataAttribute = true,
@@ -2044,7 +2031,7 @@
             Title = "MIN TEMP C",
             Format = "N6+[-]",
             Pattern = @"(\d{6}[-]?)",
-            Fnc1Required = true,
+            LengthMaximum = 7,
             Mandatory = "00",
             Invalid = "4332",
             DataAttribute = true,
@@ -2058,7 +2045,6 @@
             Title = "NSN",
             Format = "N13",
             Pattern = @"(\d{13})",
-            Fnc1Required = true,
             Mandatory = "oneOf(01, 02, 8006, 8026)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)", "(8006)", "(8026)"]
@@ -2071,7 +2057,7 @@
             Title = "MEAT CUT",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2084,7 +2070,6 @@
             Title = "EXPIRY TIME",
             Format = "N10",
             Pattern = @"(\d{10})",
-            Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2097,7 +2082,7 @@
             Title = "ACTIVE POTENCY",
             Format = "N..4",
             Pattern = @"(\d{0,4})",
-            Fnc1Required = true,
+            LengthMaximum = 4,
             Mandatory = "01 AND 10",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)", "(10)"]
@@ -2110,7 +2095,7 @@
             Title = "CATCH AREA",
             Format = "X..12",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,12})",
-            Fnc1Required = true,
+            LengthMaximum = 12,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2123,7 +2108,6 @@
             Title = "FIRST FREEZE DATE",
             Format = "N6",
             Pattern = @"(\d{6})",
-            Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2136,7 +2120,7 @@
             Title = "CATCH DATE",
             Format = "N6[+N6]",
             Pattern = @"(\d{6})(\d{6})?",
-            Fnc1Required = true,
+            LengthMaximum = 12,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2149,7 +2133,7 @@
             Title = "AQUATIC SPECIES",
             Format = "X..3",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,3})",
-            Fnc1Required = true,
+            LengthMaximum = 3,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2162,7 +2146,7 @@
             Title = "FISHING GEAR TYPE",
             Format = "X..10",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,10})",
-            Fnc1Required = true,
+            LengthMaximum = 10,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2175,7 +2159,7 @@
             Title = "PROD METHOD",
             Format = "X..2",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,2})",
-            Fnc1Required = true,
+            LengthMaximum = 2,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2188,7 +2172,7 @@
             Title = "TEST BY DATE",
             Format = "N6[+N4]",
             Pattern = @"(\d{6})(\d{4})?",
-            Fnc1Required = true,
+            LengthMaximum = 10,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2201,7 +2185,7 @@
             Title = "REFURB LOT",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "oneOf((416 AND 01), (416 AND 8006))",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(416)"],
@@ -2215,7 +2199,7 @@
             Title = "\tFUNC STAT",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "oneOf(01, 8006)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8006)"]
@@ -2228,7 +2212,7 @@
             Title = "REV STAT",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "oneOf((7021 AND 01), (7021 AND 8006))",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(7021)"],
@@ -2242,7 +2226,7 @@
             Title = "GIAI - ASSEMBLY",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             DataAttribute = true
         };
 
@@ -2253,7 +2237,7 @@
             Title = "PROCESSOR # 0",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2266,7 +2250,7 @@
             Title = "PROCESSOR # 1",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2279,7 +2263,7 @@
             Title = "PROCESSOR # 2",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2292,7 +2276,7 @@
             Title = "PROCESSOR # 3",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2305,7 +2289,7 @@
             Title = "PROCESSOR # 4",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2318,7 +2302,7 @@
             Title = "PROCESSOR # 5",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2331,7 +2315,7 @@
             Title = "PROCESSOR # 6",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2344,7 +2328,7 @@
             Title = "PROCESSOR # 7",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2357,7 +2341,7 @@
             Title = "PROCESSOR # 8",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2370,7 +2354,7 @@
             Title = "PROCESSOR # 9",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2383,7 +2367,7 @@
             Title = "UIC+EXT",
             Format = "N1+X3",
             Pattern = @"(\d)([!%-?A-Z_a-z\x22])([!%-?A-Z_a-z\x22])([!%-?A-Z_a-z\x22])",
-            Fnc1Required = true,
+            LengthMaximum = 4,
             DataAttribute = true
         };
 
@@ -2394,7 +2378,7 @@
             Title = "UFRGT UNIT TYPE",
             Format = "X..4",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,4})",
-            Fnc1Required = true,
+            LengthMaximum = 4,
             Mandatory = "00",
             ListMandatoryAppIdAND = ["(00)"]
         };
@@ -2406,7 +2390,7 @@
             Title = "CERT # 0",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 8004)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8004)"]
@@ -2419,7 +2403,7 @@
             Title = "CERT # 1",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 8004)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8004)"]
@@ -2432,7 +2416,7 @@
             Title = "CERT # 2",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 8004)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8004)"]
@@ -2445,7 +2429,7 @@
             Title = "CERT # 3",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 8004)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8004)"]
@@ -2458,7 +2442,7 @@
             Title = "CERT # 4",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 8004)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8004)"]
@@ -2471,7 +2455,7 @@
             Title = "CERT # 5",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 8004)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8004)"]
@@ -2484,7 +2468,7 @@
             Title = "CERT # 6",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 8004)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8004)"]
@@ -2497,7 +2481,7 @@
             Title = "CERT # 7",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 8004)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8004)"]
@@ -2510,7 +2494,7 @@
             Title = "CERT # 8",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 8004)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8004)"]
@@ -2523,7 +2507,7 @@
             Title = "CERT # 9",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             Mandatory = "oneOf(01, 8004)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8004)"]
@@ -2536,7 +2520,7 @@
             Title = "PROTOCOL",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "oneOf(01, 8006)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8006)"]
@@ -2549,7 +2533,6 @@
             Title = "AIDC MEDIA TYPE",
             Format = "N2",
             Pattern = @"(\d{2})",
-            Fnc1Required = true,
             Mandatory = "oneOf(8017, 8018)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(8017)", "(8018)"]
@@ -2562,7 +2545,7 @@
             Title = "VCN",
             Format = "X..25",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,25})",
-            Fnc1Required = true,
+            LengthMaximum = 25,
             Mandatory = "oneOf(8017, 8018)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(8017)", "(8018)"]
@@ -2575,7 +2558,6 @@
             Title = "DOB",
             Format = "N8",
             Pattern = @"(\d{4}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
-            Fnc1Required = true,
             Mandatory = "8018",
             Invalid = "7251",
             DataAttribute = true,
@@ -2590,7 +2572,6 @@
             Title = "DOB TIME",
             Format = "N12",
             Pattern = @"(\d{4}(?:0\d|1[0-2])(?:[0-2]\d|3[01])(?:[01]\d|2[0-3])(?:[0-5]\d))",
-            Fnc1Required = true,
             Mandatory = "8018",
             Invalid = "7250",
             DataAttribute = true,
@@ -2605,7 +2586,6 @@
             Title = "BIO SEX",
             Format = "N1",
             Pattern = @"(\d{1})",
-            Fnc1Required = true,
             Mandatory = "8018",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(8018)"]
@@ -2618,7 +2598,7 @@
             Title = "FAMILY NAME",
             Format = "X..40",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,40})",
-            Fnc1Required = true,
+            LengthMaximum = 40,
             Mandatory = "oneOf(8017, 8018)",
             Invalid = "7256 OR 7259",
             DataAttribute = true,
@@ -2633,7 +2613,7 @@
             Title = "GIVEN NAME",
             Format = "X..40",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,40})",
-            Fnc1Required = true,
+            LengthMaximum = 40,
             Mandatory = "oneOf(8017, 8018)",
             Invalid = "7256 OR 7259",
             DataAttribute = true,
@@ -2648,7 +2628,7 @@
             Title = "SUFFIX",
             Format = "X..10",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,10})",
-            Fnc1Required = true,
+            LengthMaximum = 10,
             Mandatory = "oneOf(8017, 8018)",
             Invalid = "7256 OR 7259",
             DataAttribute = true,
@@ -2663,7 +2643,7 @@
             Title = "FULL NAME",
             Format = "X..90",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,90})",
-            Fnc1Required = true,
+            LengthMaximum = 90,
             Mandatory = "oneOf(8017, 8018)",
             Invalid = "7253 OR 7254 OR 7255 OR 7259",
             DataAttribute = true,
@@ -2678,7 +2658,7 @@
             Title = "PERSON ADDR",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             Mandatory = "8018",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(8018)"]
@@ -2691,7 +2671,7 @@
             Title = "BIRTH SEQUENCE",
             Format = "N1+X1+N1",
             Pattern = @"(\d[/]\d)",
-            Fnc1Required = true,
+            LengthMaximum = 3,
             Mandatory = "8018 AND 7259",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(8018)", "(7259)"]
@@ -2704,7 +2684,7 @@
             Title = "BABY",
             Format = "X..40",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,40})",
-            Fnc1Required = true,
+            LengthMaximum = 40,
             Mandatory = "8018",
             Invalid = "7253 OR 7254 OR 7255 OR 7256",
             DataAttribute = true,
@@ -2719,7 +2699,6 @@
             Title = "DIMENSIONS",
             Format = "N14",
             Pattern = @"(\d{4})(\d{5})(\d{3})(\d{1})(\d{1})",
-            Fnc1Required = true,
             Mandatory = "01",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)"]
@@ -2732,7 +2711,7 @@
             Title = "CMT No.",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             DataAttribute = true
         };
 
@@ -2744,7 +2723,7 @@
             Format = "N14[+X..16]",
             Pattern = @"(0)(\d{13})([!%-?A-Z_a-z\x22]{0,16})",
             CheckDigit = true,
-            Fnc1Required = true,
+            LengthMaximum = 30,
             PrimaryKey = true,
             DataAttribute = true
         };
@@ -2756,7 +2735,7 @@
             Title = "GIAI",
             Format = "X..30]",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             PrimaryKey = true,
             Qualifiers = "7040",
             DataAttribute = true
@@ -2769,7 +2748,6 @@
             Title = "PRICE PER UNIT",
             Format = "N6",
             Pattern = @"(\d{6})",
-            Fnc1Required = true,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2783,7 +2761,7 @@
             Format = "N14+N2+N2",
             Pattern = @"(\d{14})(\d{4})",
             CheckDigit = true,
-            Fnc1Required = true,
+            LengthMaximum = 18,
             Invalid = "01 OR 37",
             PrimaryKey = true,
             Qualifiers = "22 AND 10 AND 21",
@@ -2798,7 +2776,7 @@
             Title = "IBAN",
             Format = "X..34",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,34})",
-            Fnc1Required = true,
+            LengthMaximum = 34,
             Mandatory = "8020 AND 415",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(8020)", "(415)"]
@@ -2811,7 +2789,7 @@
             Title = "PROD TIME",
             Format = "N8[+N..4]",
             Pattern = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01])(?:[01]\d|2[0-3]))((?:[0-5]\d)(?:[0-5]\d)?)?",
-            Fnc1Required = true,
+            LengthMaximum = 12,
             Mandatory = "oneOf(01, 02)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(02)"]
@@ -2824,7 +2802,7 @@
             Title = "OPTSEN",
             Format = "X..50",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,50})",
-            Fnc1Required = true,
+            LengthMaximum = 50,
             DataAttribute = true
         };
 
@@ -2835,7 +2813,7 @@
             Title = "CPID",
             Format = "Y..30",
             Pattern = @"([A-Z0-9/#-]{5,30})",
-            Fnc1Required = true,
+            LengthMaximum = 30,
             PrimaryKey = true,
             Qualifiers = "8011",
             DataAttribute = true
@@ -2848,7 +2826,7 @@
             Title = "CPID SERIAL",
             Format = "N..12",
             Pattern = @"(\d{1,12})",
-            Fnc1Required = true,
+            LengthMaximum = 12,
             Mandatory = "8010",
             ListMandatoryAppIdAND = ["(8010)"]
         };
@@ -2860,7 +2838,7 @@
             Title = "VERSION",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "oneOf(01, 8006)",
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(01)", "(8006)"]
@@ -2874,7 +2852,7 @@
             Format = "X..25",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,25})",
             CheckDigit = true,
-            Fnc1Required = true,
+            LengthMaximum = 25,
             PrimaryKey = true,
             DataAttribute = true
         };
@@ -2887,7 +2865,6 @@
             Format = "N18",
             Pattern = @"(\d{18})",
             CheckDigit = true,
-            Fnc1Required = true,
             Invalid = "8018",
             PrimaryKey = true,
             Qualifiers = "8019",
@@ -2903,7 +2880,6 @@
             Format = "N18",
             Pattern = @"(\d{18})",
             CheckDigit = true,
-            Fnc1Required = true,
             Invalid = "8017",
             PrimaryKey = true,
             Qualifiers = "8019",
@@ -2918,7 +2894,7 @@
             Title = "SRIN",
             Format = "N..10",
             Pattern = @"(\d{1,10})",
-            Fnc1Required = true,
+            LengthMaximum = 10,
             Mandatory = "oneOf(8017, 8018)",
             ListMandatoryAppIdXOR = ["(8017)", "(8018)"]
         };
@@ -2930,7 +2906,7 @@
             Title = "REF No.",
             Format = "X..25",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,25})",
-            Fnc1Required = true,
+            LengthMaximum = 25,
             Mandatory = "415 AND 8007",
             ListMandatoryAppIdAND = ["(415)", "(8007)"]
         };
@@ -2943,7 +2919,7 @@
             Format = "N14+N2+N2",
             Pattern = @"(\d{14})(\d{4})",
             CheckDigit = true,
-            Fnc1Required = true,
+            LengthMaximum = 18,
             Mandatory = "00 AND 37",
             Invalid = "02 OR 8006",
             DataAttribute = true,
@@ -2958,7 +2934,7 @@
             Title = "DIGSIG",
             Format = "Z..90",
             Pattern = @"([0-9A-Za-z_-]{1,90})",
-            Fnc1Required = true,
+            LengthMaximum = 90,
             Mandatory = "oneOf((01 AND 21), (8006 AND 21), (8010 AND 8011), 8003, 8004, 8017, 8018, 00, 253, 255)",
             DataAttribute = true
             //ListMandatoryAppIdXOR = ["(21)", "(8006)", "(8010)", "(8003)", "(8004)", "(8017)", "(8018)", "(00)", "(253)", "(255)"]
@@ -2971,7 +2947,6 @@
             Title = "IMEI",
             Format = "N15",
             Pattern = @"(\d{15})",
-            Fnc1Required = true,
             Mandatory = "01 AND 21",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)", "(21)"]
@@ -2984,7 +2959,6 @@
             Title = "IMEI2",
             Format = "N15",
             Pattern = @"(\d{15})",
-            Fnc1Required = true,
             Mandatory = "01 AND 21 AND 8040",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)", "(21)", "(8040)"]
@@ -2997,7 +2971,6 @@
             Title = "ESIM",
             Format = "N32",
             Pattern = @"(\d{32})",
-            Fnc1Required = true,
             Mandatory = "01 AND 21 AND 8040",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)", "(21)", "(8040)"]
@@ -3010,7 +2983,7 @@
             Title = "PSIM",
             Format = "N18+[N1..N2]",
             Pattern = @"(\d{18,20})",
-            Fnc1Required = true,
+            LengthMaximum = 20,
             Mandatory = "01 AND 21 AND 8040",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(01)", "(21)", "(8040)"]
@@ -3023,7 +2996,7 @@
             Title = "COUPON CODE",
             Format = "X..70",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             DataAttribute = true
         };
 
@@ -3034,7 +3007,6 @@
             Title = "POINTS",
             Format = "N4",
             Pattern = @"(\d{4})",
-            Fnc1Required = true,
             Mandatory = "255",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(255)"]
@@ -3047,7 +3019,7 @@
             Title = "POS OFFER COUPON",
             Format = "X..70",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,70})",
-            Fnc1Required = true,
+            LengthMaximum = 70,
             DataAttribute = true
         };
     }
