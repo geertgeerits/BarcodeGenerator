@@ -834,7 +834,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // N3+N..12 - ISO country code
+            // N3+N..12 - ISO country code - !!!BUG!!! in Feather validation ???
             else if (cKey is "423" or "425")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, data.LengthMaximum)}";
