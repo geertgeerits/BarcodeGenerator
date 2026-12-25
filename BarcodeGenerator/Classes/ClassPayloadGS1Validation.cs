@@ -837,11 +837,29 @@ namespace BarcodeGenerator
             // N3+N..12 - ISO country code - !!!BUG!!! in Feather validation ???
             else if (cKey is "423" or "425")
             {
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, data.LengthMaximum)}";
-
-                if (cValue.Length < 4 || cValue.Length > data.LengthMaximum || !ValueIsDigit(cValue) || !IsKnownISOCountryCode(cValue[..3]))
+                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, "3-6-9-12-15")}";
+                if (cValue.Length is not 3 and not 6 and not 9 and not 12 and not 15)
                 {
                     return false;
+                }
+
+                if (!ValueIsDigit(cValue))
+                {
+                    return false;
+                }
+
+                switch (cValue.Length)
+                {
+                    case 3 when !IsKnownISOCountryCode(cValue[..3]):
+                        return false;
+                    case 6 when !IsKnownISOCountryCode(cValue.Substring(3, 3)):
+                        return false;
+                    case 9 when !IsKnownISOCountryCode(cValue.Substring(6, 3)):
+                        return false;
+                    case 12 when !IsKnownISOCountryCode(cValue.Substring(9, 3)):
+                        return false;
+                    case 15 when !IsKnownISOCountryCode(cValue.Substring(12, 3)):
+                        return false;
                 }
             }
 
