@@ -1,5 +1,4 @@
-﻿using FeatherQR;
-using FeatherQR.Gs1;
+﻿using FeatherQR.Gs1;
 using System.Web;
 //using Solidsoft.Reply.Gs1DigitalLinkLib;
 //using TagDataTranslation.DigitalLink;
@@ -500,19 +499,17 @@ namespace BarcodeGenerator
         /// <summary>
         /// Format the GS1 identifier to a valid GS1 Digital Link using the library FeatherQR.GS1
         /// </summary>
-        /// <param name="hostName"></param>
-        /// <param name="element"></param>
+        /// <param name="cHostName"></param>
+        /// <param name="cElement"></param>
         /// <returns></returns>
-        internal static async Task<string> FormatGS1DigitalLinkFeatherQRGS1(string hostName, string elementA)
+        internal static async Task<string> FormatGS1DigitalLinkFeatherQRGS1(string cHostName, string cElement)
         {
-            Debug.WriteLine($"Parameter element: {elementA}");
+            Debug.WriteLine($"Parameter element: {cElement}");
 
             // TryValidate checks lengths, characters, check digits, dates, and AI combinations
-            if (!Gs1ElementString.TryFromHri(elementA, out var element, out var error)
+            if (!Gs1ElementString.TryFromHri(cElement, out var element, out var error)
                 || !Gs1ElementString.TryValidate(element, out error))
             {
-                Debug.WriteLine($"{error.Kind} at {error.Offset}");
-
                 await Application.Current!.Windows[0].Page!.DisplayAlertAsync(
                     CodeLang.ErrorTitle_Text,
                     $"{error.Kind} at {error.Offset}",
@@ -524,12 +521,12 @@ namespace BarcodeGenerator
             Gs1ElementString.TryToHri(element, out var hri, out _);
             Gs1ElementString.TryToDigitalLink(element, out var uri, out _);
             Gs1ElementString.TryFromDigitalLink(uri, out var fromUri, out _);
-
-            foreach (var item in Gs1ElementString.EnumerateElements(element))
+#if DEBUG
+            foreach (Gs1Element item in Gs1ElementString.EnumerateElements(element))
             {
                 Debug.WriteLine($"{item.Ai} = {item.Value}");
             }
-
+#endif
             // The conversions have span overloads that do not allocate
             Span<char> buffer = stackalloc char[128];
             if (Gs1ElementString.TryToHri(element, buffer, out int charsWritten, out _))
@@ -537,18 +534,21 @@ namespace BarcodeGenerator
                 Console.Out.WriteLine(buffer[..charsWritten]);
             }
 
-            if (uri.Contains("https://id.gs1.org", StringComparison.OrdinalIgnoreCase))
+            // If the URI contains the cDefaultHostName and the cHostName is not cDefaultHostName, remove the cDefaultHostName from the URI
+            string cDefaultHostName = "https://id.gs1.org";
+
+            if (uri.Contains(cDefaultHostName, StringComparison.OrdinalIgnoreCase) && cHostName != cDefaultHostName)
             {
-                uri = uri.Replace("https://id.gs1.org", string.Empty, StringComparison.OrdinalIgnoreCase);
+                uri = uri.Replace(cDefaultHostName, string.Empty, StringComparison.OrdinalIgnoreCase);
             }
             else
             {
                 uri = new Uri(uri).PathAndQuery;
             }
 
-            Debug.WriteLine($"hostName: {hostName}, uri: {uri}");
+            Debug.WriteLine($"cHostName: {cHostName}, uri: {uri}");
 
-            return hostName + uri;
+            return cHostName + uri;
         }
 
         ///// <summary>

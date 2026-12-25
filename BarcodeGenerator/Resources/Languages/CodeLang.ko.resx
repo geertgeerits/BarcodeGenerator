@@ -1172,4 +1172,7 @@ Microsoft, Microsoft Store, Microsoft Store 로고 및 Windows는 Microsoft Corp
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>다음 애플리케이션 식별자 중 정확히 하나가 포함되어야 합니다: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>값에 잘못된 문자가 포함되어 있거나 길이가 올바르지 않습니다.</value>
+  </data>
 </root>

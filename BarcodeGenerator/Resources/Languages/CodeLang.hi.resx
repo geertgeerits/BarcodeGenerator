@@ -1168,4 +1168,7 @@ Microsoft, Microsoft Store, Microsoft Store लोगो और Windows, Microso
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>इन एप्लिकेशन आइडेंटिफ़ायर में से ठीक एक मौजूद होना चाहिए: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>वैल्यू में अमान्य कैरेक्टर हैं या इसकी लंबाई गलत है।</value>
+  </data>
 </root>

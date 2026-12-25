@@ -1171,4 +1171,7 @@ Voit muuttaa ympyrän sisällä olevan QR-koodin kokoa säätämällä asetusten
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Tasan yhden näistä sovellustunnisteista on oltava mukana: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>Arvo sisältää virheellisiä merkkejä tai on vääränpituinen.</value>
+  </data>
 </root>

@@ -1169,4 +1169,7 @@ Microsoft, Microsoft Store, Microsoft Store লোগো এবং Windows হ�
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>এই অ্যাপ্লিকেশন শনাক্তকারীগুলোর মধ্যে ঠিক একটি অবশ্যই থাকতে হবে: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>মানটিতে অবৈধ অক্ষর রয়েছে অথবা এর দৈর্ঘ্য সঠিক নয়।</value>
+  </data>
 </root>

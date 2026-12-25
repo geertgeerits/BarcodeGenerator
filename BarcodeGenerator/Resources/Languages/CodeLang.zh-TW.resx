@@ -1172,4 +1172,7 @@ Microsoft、Microsoft Store、Microsoft Store 標誌和 Windows 是 Microsoft Co
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>必須包含這些應用程式識別碼中的其中一個（且僅限一個）：{0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>該值包含無效字元，或長度不正確。</value>
+  </data>
 </root>

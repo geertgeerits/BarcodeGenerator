@@ -1171,4 +1171,7 @@
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Πρέπει να υπάρχει ακριβώς ένα από αυτά τα αναγνωριστικά εφαρμογής: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>Η τιμή περιέχει μη έγκυρους χαρακτήρες ή έχει λανθασμένο μήκος.</value>
+  </data>
 </root>

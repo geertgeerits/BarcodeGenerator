@@ -1171,4 +1171,7 @@ Pas de 'quiet zone' (vrije ruimte) in de instellingen aan om de grootte van de Q
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Precies één van deze applicatie-identificatoren moet aanwezig zijn: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>De waarde bevat ongeldige tekens of heeft de verkeerde lengte.</value>
+  </data>
 </root>

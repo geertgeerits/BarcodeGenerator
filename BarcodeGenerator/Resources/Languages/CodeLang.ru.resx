@@ -1171,4 +1171,7 @@ Microsoft, Microsoft Store, логотип Microsoft Store и Windows являю
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Должен присутствовать ровно один из этих идентификаторов приложений: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>Значение содержит недопустимые символы или имеет неверную длину.</value>
+  </data>
 </root>

@@ -1171,4 +1171,7 @@ Chcete-li změnit velikost QR kódu uvnitř kruhu, upravte v nastavení tzv. tic
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Musí být přítomen právě jeden z těchto identifikátorů aplikace: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>Hodnota obsahuje neplatné znaky nebo má nesprávnou délku.</value>
+  </data>
 </root>

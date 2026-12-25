@@ -1170,4 +1170,7 @@ Um die Größe des QR-Codes innerhalb des Kreises zu ändern, passen Sie die Ruh
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Genau eine dieser Anwendungskennungen muss vorhanden sein: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>Der Wert enthält ungültige Zeichen oder hat die falsche Länge.</value>
+  </data>
 </root>

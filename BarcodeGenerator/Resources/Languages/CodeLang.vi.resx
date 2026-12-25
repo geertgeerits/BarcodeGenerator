@@ -1174,4 +1174,7 @@ Các ngôn ngữ được hỗ trợ bao gồm: tiếng Ả Rập, tiếng Benga
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Phải có mặt chính xác một trong các định danh ứng dụng sau đây: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>Giá trị chứa các ký tự không hợp lệ hoặc có độ dài không đúng.</value>
+  </data>
 </root>

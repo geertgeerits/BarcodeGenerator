@@ -1171,4 +1171,7 @@ Daire içindeki QR kodunun boyutunu değiştirmek için ayarlardan "sessiz bölg
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Bu uygulama tanımlayıcılarından tam olarak biri bulunmalıdır: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>Değer, geçersiz karakterler içeriyor veya yanlış uzunlukta.</value>
+  </data>
 </root>

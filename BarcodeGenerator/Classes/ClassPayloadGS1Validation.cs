@@ -26,7 +26,7 @@ namespace BarcodeGenerator
         private static readonly string _IBAN_CharacterSet = _DIGIT + _UPPERALPHA;
 
         // Selection between amount and coupon for the application identifier (AI) 390n - "Amount" or "Coupon"
-        private static string cSelectAmountCoupon = "Amount";
+        //private static string cSelectAmountCoupon = "Amount";
 
         // Selection between trade and logistic measures for the application identifier (AI) 3nnn - "Trade" or "Logistic"
         //private static string cSelectTradeLogistic = "Trade";
@@ -801,17 +801,11 @@ namespace BarcodeGenerator
                 }
             }
 
-            // 1 * 34 XCHAR - IBAN (International Bank Account Number) - (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid - DE75512108001245126195 is invalid
-            // https://ref.gs1.org/standards/genspecs/ - If element string then mandatory associated element string 8020 and 415 
+            // 1 * 34 XCHAR - IBAN (International Bank Account Number)
+            // https://ref.gs1.org/standards/genspecs/ - (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid - DE75512108001245126195 is invalid
             if (cKey is "8007")
             {
-                if (cValue.Length is < 1 or > 34 || !ValueIsInCharacterSubset(cValue, _IBAN_CharacterSet))
-                {
-                    cErrorMessage = $"{CodeLang.ErrorIbanInvalid_Text}";
-                    return false;
-                }
-
-                if (!ClassPayloadValidation.IsValidIban(null!, cValue))
+                if (cValue.Length is < 5 or > 34 || !ValueIsInCharacterSubset(cValue, _IBAN_CharacterSet) || !ClassPayloadValidation.IsValidIban(null!, cValue))
                 {
                     cErrorMessage = $"{CodeLang.ErrorIbanInvalid_Text}";
                     return false;
@@ -877,7 +871,7 @@ namespace BarcodeGenerator
             // Validate the value against the regex pattern defined in the GS1AIData for the specific Application Identifier (AI)
             if (!Regex.IsMatch(cValue, data.Pattern))
             {
-                cErrorMessage = CodeLang.ErrorGS1ValueContainsCharacterInvalid_Text;
+                cErrorMessage = CodeLang.ErrorGS1ValueContainsCharacterOrLengthInvalid_Text;
                 return false;
             }
 
@@ -1303,7 +1297,7 @@ namespace BarcodeGenerator
         /// <param name="gs1Identifier"></param>
         /// <param name="key"></param>
         /// <returns></returns>
-        private static bool HasInvalidApplicationIdentifier(List<string> listInvalidAppId, string gs1Identifier, string key)
+        private static bool HasInvalidApplicationIdentifier(List<string>? listInvalidAppId, string gs1Identifier, string key)
         {
             if (listInvalidAppId != null && listInvalidAppId.Count > 0)
             {
@@ -1355,7 +1349,7 @@ namespace BarcodeGenerator
         /// <param name="listMandatoryAppIdAND"></param>
         /// <param name="gs1Identifier"></param>
         /// <returns></returns>
-        private static bool HasMandatoryApplicationIdentifierAND(List<string> listMandatoryAppIdAND, string gs1Identifier)
+        private static bool HasMandatoryApplicationIdentifierAND(List<string>? listMandatoryAppIdAND, string gs1Identifier)
         {
             if (listMandatoryAppIdAND != null && listMandatoryAppIdAND.Count > 0)
             {
@@ -1386,7 +1380,7 @@ namespace BarcodeGenerator
         /// <param name="listMandatoryAppIdOR">The list of alternative GS1 application IDs.</param>
         /// <param name="gs1Identifier">The GS1 identifier string to validate.</param>
         /// <returns>True if at least one ID is found; otherwise, false.</returns>
-        private static bool HasMandatoryApplicationIdentifierOR(List<string> listMandatoryAppIdOR, string gs1Identifier)
+        private static bool HasMandatoryApplicationIdentifierOR(List<string>? listMandatoryAppIdOR, string gs1Identifier)
         {
             // If there are no rules to check, it implicitly passes
             if (listMandatoryAppIdOR == null || listMandatoryAppIdOR.Count == 0)
@@ -1422,7 +1416,7 @@ namespace BarcodeGenerator
         /// <param name="listMandatoryAppIdXOR"></param>
         /// <param name="gs1Identifier"></param>
         /// <returns></returns>
-        private static bool HasMandatoryApplicationIdentifierXOR(List<string> listMandatoryAppIdXOR, string gs1Identifier)
+        private static bool HasMandatoryApplicationIdentifierXOR(List<string>? listMandatoryAppIdXOR, string gs1Identifier)
         {
             if (listMandatoryAppIdXOR == null || listMandatoryAppIdXOR.Count == 0)
             {

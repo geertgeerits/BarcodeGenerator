@@ -1171,4 +1171,7 @@ To change the size of the QR code within the circle, adjust the quiet zone in th
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Exactly one of these application identifiers must be present: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>The value contains invalid characters or is the wrong length.</value>
+  </data>
 </root>

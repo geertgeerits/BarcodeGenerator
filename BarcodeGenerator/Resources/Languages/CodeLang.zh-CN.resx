@@ -1171,4 +1171,7 @@ Microsoft、Microsoft Store、Microsoft Store 徽标和 Windows 是 Microsoft Co
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>必须且仅能包含这些应用程序标识符中的一个：{0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>该值包含无效字符，或长度不正确。</value>
+  </data>
 </root>

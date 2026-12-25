@@ -1172,4 +1172,7 @@
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>يجب أن يتوفر واحد فقط من معرفات التطبيقات هذه: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>تحتوي القيمة على أحرف غير صالحة أو أن طولها غير صحيح.</value>
+  </data>
 </root>

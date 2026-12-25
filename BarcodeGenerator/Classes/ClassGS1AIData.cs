@@ -1,25 +1,25 @@
 ﻿namespace BarcodeGenerator
 {
-    // Using a class or struct for GS1 AI data because the type contains nested GS1AIData values.
+    // Using a class for GS1 AI data because the type contains nested GS1AIData values.
     // https://ref.gs1.org/ai/
-    internal readonly struct GS1AIData
+    internal sealed class GS1AIData
     {
-        internal string Ai { get; init; }
-        internal string Description { get; init; }
-        internal string Title { get; init; }
-        internal string Format { get; init; }
-        internal string Pattern { get; init; }
+        internal required string Ai { get; init; }
+        internal required string Description { get; init; }
+        internal required string Title { get; init; }
+        internal required string Format { get; init; }
+        internal required string Pattern { get; init; }
         internal bool CheckDigit { get; init; }
         internal bool Fnc1Required { get; init; }
-        internal string Mandatory { get; init; }
-        internal string Invalid { get; init; }
+        internal string? Mandatory { get; init; }
+        internal string? Invalid { get; init; }
         internal bool PrimaryKey { get; init; }
-        internal string Qualifiers { get; init; }
+        internal string? Qualifiers { get; init; }
         internal bool DataAttribute { get; init; }
-        internal List<string> ListMandatoryAppIdAND { get; init; }
-        internal List<string> ListMandatoryAppIdOR { get; init; }
-        internal List<string> ListMandatoryAppIdXOR { get; init; }
-        internal List<string> ListInvalidAppId { get; init; }
+        internal List<string>? ListMandatoryAppIdAND { get; init; }
+        internal List<string>? ListMandatoryAppIdOR { get; init; }
+        internal List<string>? ListMandatoryAppIdXOR { get; init; }
+        internal List<string>? ListInvalidAppId { get; init; }
 
         // Add GS1 AI data here - Not all of the data must be added to the GS1AIData struct type
         internal static GS1AIData Ai_00 { get; } = new()
@@ -2961,7 +2961,7 @@
             Fnc1Required = true,
             Mandatory = "oneOf((01 AND 21), (8006 AND 21), (8010 AND 8011), 8003, 8004, 8017, 8018, 00, 253, 255)",
             DataAttribute = true
-            //ListMandatoryAppIdXOR = ["(01)", "(8006)", "(8010)", "(8003)", "(8004)", "(8017)", "(8018)", "(00)", "(253)", "(255)"]
+            //ListMandatoryAppIdXOR = ["(21)", "(8006)", "(8010)", "(8003)", "(8004)", "(8017)", "(8018)", "(00)", "(253)", "(255)"]
         };
 
         internal static GS1AIData Ai_8040 { get; } = new()
@@ -3020,6 +3020,7 @@
         {
             Ai = "8110",
             Description = "Coupon code identification for use in North America",
+            Title = "COUPON CODE",
             Format = "X..70",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,70})",
             Fnc1Required = true,
@@ -3043,6 +3044,7 @@
         {
             Ai = "8112",
             Description = "Positive offer file coupon code identification for use in North America",
+            Title = "POS OFFER COUPON",
             Format = "X..70",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,70})",
             Fnc1Required = true,
@@ -3067,7 +3069,8 @@ In a nutshell, classes are suitable when you need objects with behavior and comp
 structs are suitable for lightweight values and minimal behavior,
 and records are ideal for immutable data structures with straightforward equality rules.
 
-Kort gezegd zijn classes geschikt wanneer je objecten met gedrag en complexe logica nodig hebt,
-structs zijn geschikt voor lichtgewicht waarden met minimaal gedrag,
-en records zijn ideaal voor onveranderlijke datastructuren met eenvoudige gelijkheidsregels.
+Use a sealed class for GS1AIData. It has many fields and holds List<string> references,
+so it isn’t a small value type; each struct assignment copies its fields, while a class assignment
+copies only a reference. Your init properties still let you create the catalog entries once
+and keep their properties init-only.
 */

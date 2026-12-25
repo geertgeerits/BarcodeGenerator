@@ -1185,4 +1185,7 @@ Microsoft、Microsoft Store、Microsoft Storeロゴ、およびWindowsは、Micr
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>以下のアプリケーション識別子のうち、いずれか1つだけを含める必要があります: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>値に無効な文字が含まれているか、長さが正しくありません。</value>
+  </data>
 </root>

@@ -1171,4 +1171,7 @@ Microsoft، Microsoft Store، Microsoft Store لوگو اور Windows Microsoft 
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>ان ایپلیکیشن شناخت کنندگان میں سے بالکل ایک کا موجود ہونا ضروری ہے: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>ویلیو میں غلط کردار (characters) شامل ہیں یا اس کی لمبائی درست نہیں ہے۔</value>
+  </data>
 </root>

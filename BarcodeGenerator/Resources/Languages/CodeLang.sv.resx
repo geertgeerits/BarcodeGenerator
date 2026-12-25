@@ -1171,4 +1171,7 @@ För att ändra storleken på QR-koden inuti cirkeln justerar du tyst zon i inst
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Exakt en av dessa applikationsidentifierare måste finnas med: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>Värdet innehåller ogiltiga tecken eller har fel längd.</value>
+  </data>
 </root>

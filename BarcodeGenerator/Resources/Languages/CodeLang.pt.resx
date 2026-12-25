@@ -1171,4 +1171,7 @@ Para alterar o tamanho do código QR dentro do círculo, ajuste a zona de silên
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Exatamente um destes identificadores de aplicação deve estar presente: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>O valor contém caracteres inválidos ou apresenta um comprimento incorreto.</value>
+  </data>
 </root>

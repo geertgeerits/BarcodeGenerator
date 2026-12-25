@@ -1169,4 +1169,7 @@ Microsoft, Microsoft Store, логотип Microsoft Store та Windows є то�
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Має бути присутній рівно один із цих ідентифікаторів застосунків: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>Значення містить неприпустимі символи або має неправильну довжину.</value>
+  </data>
 </root>

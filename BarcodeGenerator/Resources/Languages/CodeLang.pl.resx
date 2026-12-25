@@ -1171,4 +1171,7 @@ Aby zmienić rozmiar kodu QR wewnątrz okręgu, dostosuj strefę ciszy w ustawie
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Musi być obecny dokładnie jeden z wymienionych identyfikatorów aplikacji: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>Wartość zawiera niedozwolone znaki lub ma nieprawidłową długość.</value>
+  </data>
 </root>

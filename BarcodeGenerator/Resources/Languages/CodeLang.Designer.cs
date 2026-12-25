@@ -1241,6 +1241,15 @@ namespace BarcodeGenerator.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The value contains invalid characters or is the wrong length..
+        /// </summary>
+        internal static string ErrorGS1ValueContainsCharacterOrLengthInvalid_Text {
+            get {
+                return ResourceManager.GetString("ErrorGS1ValueContainsCharacterOrLengthInvalid_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The value length is not valid..
         /// </summary>
         internal static string ErrorGS1ValueLengthInvalid_Text {

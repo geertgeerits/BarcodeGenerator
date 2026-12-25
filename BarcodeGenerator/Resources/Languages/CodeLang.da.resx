@@ -1171,4 +1171,7 @@ For at ændre størrelsen på QR-koden inde i cirklen skal du justere frizonen i
   <data name="ErrorGS1AppIDMissingXOR_Text" xml:space="preserve">
     <value>Præcis én af disse applikationsidentifikatorer skal være til stede: {0}</value>
   </data>
+  <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
+    <value>Værdien indeholder ugyldige tegn eller har den forkerte længde.</value>
+  </data>
 </root>
