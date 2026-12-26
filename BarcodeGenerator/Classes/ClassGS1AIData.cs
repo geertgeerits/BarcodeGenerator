@@ -3041,6 +3041,7 @@ In a nutshell, classes are suitable when you need objects with behavior and comp
 structs are suitable for lightweight values and minimal behavior,
 and records are ideal for immutable data structures with straightforward equality rules.
 
+Why using a sealed class instead of a struct for GS1AIData?
 Use a sealed class for GS1AIData. It has many fields and holds List<string> references,
 so it isn’t a small value type; each struct assignment copies its fields, while a class assignment
 copies only a reference. Your init properties still let you create the catalog entries once

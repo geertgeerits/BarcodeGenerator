@@ -1133,10 +1133,10 @@ För att ändra storleken på QR-koden inuti cirkeln justerar du tyst zon i inst
     <value>Behålla detta IBAN?</value>
   </data>
   <data name="ErrorGS1CountryInvalid_Text" xml:space="preserve">
-    <value>Landskoden är ogiltig.</value>
+    <value>Landskoden {0} är inte giltig.</value>
   </data>
   <data name="ErrorGS1CurrencyInvalid_Text" xml:space="preserve">
-    <value>Valutakoden är ogiltig.</value>
+    <value>Valutakoden {0} är inte giltig.</value>
   </data>
   <data name="Example_Text" xml:space="preserve">
     <value>exempel:</value>

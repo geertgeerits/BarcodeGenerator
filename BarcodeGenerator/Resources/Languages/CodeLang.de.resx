@@ -1132,10 +1132,10 @@ Um die Größe des QR-Codes innerhalb des Kreises zu ändern, passen Sie die Ruh
     <value>Diese IBAN behalten?</value>
   </data>
   <data name="ErrorGS1CountryInvalid_Text" xml:space="preserve">
-    <value>Der Ländercode ist ungültig.</value>
+    <value>Der Ländercode {0} ist ungültig.</value>
   </data>
   <data name="ErrorGS1CurrencyInvalid_Text" xml:space="preserve">
-    <value>Der Währungscode ist ungültig.</value>
+    <value>Der Währungscode {0} ist ungültig.</value>
   </data>
   <data name="Example_Text" xml:space="preserve">
     <value>Beispiel:</value>

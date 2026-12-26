@@ -1133,10 +1133,10 @@ Microsoft, Microsoft Store, логотип Microsoft Store и Windows являю
     <value>Сохранить этот IBAN?</value>
   </data>
   <data name="ErrorGS1CountryInvalid_Text" xml:space="preserve">
-    <value>Код страны недействителен.</value>
+    <value>Код страны {0} недействителен.</value>
   </data>
   <data name="ErrorGS1CurrencyInvalid_Text" xml:space="preserve">
-    <value>Код валюты недействителен.</value>
+    <value>Код валюты {0} недействителен.</value>
   </data>
   <data name="Example_Text" xml:space="preserve">
     <value>пример:</value>

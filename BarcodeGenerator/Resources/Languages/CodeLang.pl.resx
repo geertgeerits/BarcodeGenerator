@@ -1133,10 +1133,10 @@ Aby zmienić rozmiar kodu QR wewnątrz okręgu, dostosuj strefę ciszy w ustawie
     <value>Zachować ten numer IBAN?</value>
   </data>
   <data name="ErrorGS1CountryInvalid_Text" xml:space="preserve">
-    <value>Kod kraju jest nieprawidłowy.</value>
+    <value>Kod kraju {0} jest nieprawidłowy.</value>
   </data>
   <data name="ErrorGS1CurrencyInvalid_Text" xml:space="preserve">
-    <value>Kod waluty jest nieprawidłowy.</value>
+    <value>Kod waluty {0} jest nieprawidłowy.</value>
   </data>
   <data name="Example_Text" xml:space="preserve">
     <value>przykład:</value>

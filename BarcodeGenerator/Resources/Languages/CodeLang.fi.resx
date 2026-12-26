@@ -1133,10 +1133,10 @@ Voit muuttaa ympyrän sisällä olevan QR-koodin kokoa säätämällä asetusten
     <value>Säilytetäänkö tämä IBAN?</value>
   </data>
   <data name="ErrorGS1CountryInvalid_Text" xml:space="preserve">
-    <value>Maakoodi ei ole kelvollinen.</value>
+    <value>Maakoodi {0} ei ole kelvollinen.</value>
   </data>
   <data name="ErrorGS1CurrencyInvalid_Text" xml:space="preserve">
-    <value>Valuuttakoodi ei ole kelvollinen.</value>
+    <value>Valuuttakoodi {0} ei ole kelvollinen.</value>
   </data>
   <data name="Example_Text" xml:space="preserve">
     <value>esimerkki:</value>

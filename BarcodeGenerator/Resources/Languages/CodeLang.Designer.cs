@@ -1178,7 +1178,7 @@ namespace BarcodeGenerator.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The country code is not valid..
+        ///   Looks up a localized string similar to The country code {0} is not valid..
         /// </summary>
         internal static string ErrorGS1CountryInvalid_Text {
             get {
@@ -1187,7 +1187,7 @@ namespace BarcodeGenerator.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The currency code is not valid..
+        ///   Looks up a localized string similar to The currency code {0} is not valid..
         /// </summary>
         internal static string ErrorGS1CurrencyInvalid_Text {
             get {

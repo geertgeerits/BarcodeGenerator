@@ -1133,10 +1133,10 @@ Microsoft، Microsoft Store، Microsoft Store لوگو اور Windows Microsoft 
     <value>کیا یہ IBAN برقرار رکھیں؟</value>
   </data>
   <data name="ErrorGS1CountryInvalid_Text" xml:space="preserve">
-    <value>ملک کا کوڈ درست نہیں ہے۔</value>
+    <value>ملک کا کوڈ {0} درست نہیں ہے۔</value>
   </data>
   <data name="ErrorGS1CurrencyInvalid_Text" xml:space="preserve">
-    <value>کرنسی کا کوڈ درست نہیں ہے۔</value>
+    <value>کرنسی کا کوڈ {0} درست نہیں ہے۔</value>
   </data>
   <data name="Example_Text" xml:space="preserve">
     <value>مثال:</value>

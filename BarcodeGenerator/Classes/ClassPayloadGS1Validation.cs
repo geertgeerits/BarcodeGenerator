@@ -834,32 +834,29 @@ namespace BarcodeGenerator
                 }
             }
 
-            // N3+N..12 - ISO country code - !!!BUG!!! in Feather validation ???
+            // N3+N..12 - ISO country code (1 to 5 country codes) 
             else if (cKey is "423" or "425")
             {
+                // Check if the length of the value is 3, 6, 9, 12, or 15 digits
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, "3-6-9-12-15")}";
                 if (cValue.Length is not 3 and not 6 and not 9 and not 12 and not 15)
                 {
                     return false;
                 }
 
+                // Check if the value is all digits
                 if (!ValueIsDigit(cValue))
                 {
                     return false;
                 }
 
-                switch (cValue.Length)
+                // Check if the 1 to 5 countries codes are a known ISO country code
+                for (int i = 0; i < cValue.Length; i += 3)
                 {
-                    case 3 when !IsKnownISOCountryCode(cValue[..3]):
+                    if (!IsKnownISOCountryCode(cValue.Substring(i, 3)))
+                    {
                         return false;
-                    case 6 when !IsKnownISOCountryCode(cValue.Substring(3, 3)):
-                        return false;
-                    case 9 when !IsKnownISOCountryCode(cValue.Substring(6, 3)):
-                        return false;
-                    case 12 when !IsKnownISOCountryCode(cValue.Substring(9, 3)):
-                        return false;
-                    case 15 when !IsKnownISOCountryCode(cValue.Substring(12, 3)):
-                        return false;
+                    }
                 }
             }
 
@@ -1011,13 +1008,13 @@ namespace BarcodeGenerator
                 }
 
                 // If the country code is not found, return false
-                cErrorMessage = CodeLang.ErrorGS1CountryInvalid_Text;
+                cErrorMessage = $"{string.Format(CodeLang.ErrorGS1CountryInvalid_Text, cCountryCode)}";
                 return false;
             }
             catch (Exception ex)
             {
                 Debug.WriteLine($"Error in IsKnownISOCountryCode: {ex.Message}");
-                cErrorMessage = CodeLang.ErrorGS1CountryInvalid_Text;
+                cErrorMessage = $"{string.Format(CodeLang.ErrorGS1CountryInvalid_Text, cCountryCode)}";
                 return false;
             }
         }
@@ -1067,14 +1064,14 @@ namespace BarcodeGenerator
                 }
 
                 // If the currency code is not found, return false
-                cErrorMessage = CodeLang.ErrorGS1CurrencyInvalid_Text;
+                cErrorMessage = $"{string.Format(CodeLang.ErrorGS1CurrencyInvalid_Text, cCurrencyCode)}";
                 return false;
             }
 
             catch (Exception ex)
             {
                 Debug.WriteLine($"Error in IsKnownISOCurrencyCode: {ex.Message}");
-                cErrorMessage = CodeLang.ErrorGS1CurrencyInvalid_Text;
+                cErrorMessage = $"{string.Format(CodeLang.ErrorGS1CurrencyInvalid_Text, cCurrencyCode)}";
                 return false;
             }
         }

@@ -1133,10 +1133,10 @@ Chcete-li změnit velikost QR kódu uvnitř kruhu, upravte v nastavení tzv. tic
     <value>Ponechat toto IBAN?</value>
   </data>
   <data name="ErrorGS1CountryInvalid_Text" xml:space="preserve">
-    <value>Kód země není platný.</value>
+    <value>Kód země {0} není platný.</value>
   </data>
   <data name="ErrorGS1CurrencyInvalid_Text" xml:space="preserve">
-    <value>Kód měny není platný.</value>
+    <value>Kód měny {0} není platný.</value>
   </data>
   <data name="Example_Text" xml:space="preserve">
     <value>příklad:</value>

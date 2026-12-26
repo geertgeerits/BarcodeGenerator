@@ -1131,10 +1131,10 @@ Microsoft, Microsoft Store, логотип Microsoft Store та Windows є то�
     <value>Зберегти цей IBAN?</value>
   </data>
   <data name="ErrorGS1CountryInvalid_Text" xml:space="preserve">
-    <value>Код країни недійсний.</value>
+    <value>Код країни {0} є недійсним.</value>
   </data>
   <data name="ErrorGS1CurrencyInvalid_Text" xml:space="preserve">
-    <value>Код валюти недійсний.</value>
+    <value>Код валюти {0} є недійсним.</value>
   </data>
   <data name="Example_Text" xml:space="preserve">
     <value>приклад:</value>

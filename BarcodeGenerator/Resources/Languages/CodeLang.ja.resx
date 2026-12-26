@@ -1147,10 +1147,10 @@ Microsoft、Microsoft Store、Microsoft Storeロゴ、およびWindowsは、Micr
     <value>このIBANを保持しますか？</value>
   </data>
   <data name="ErrorGS1CountryInvalid_Text" xml:space="preserve">
-    <value>国コードが無効です。</value>
+    <value>国コード {0} は無効です。</value>
   </data>
   <data name="ErrorGS1CurrencyInvalid_Text" xml:space="preserve">
-    <value>通貨コードが無効です。</value>
+    <value>通貨コード {0} は無効です。</value>
   </data>
   <data name="Example_Text" xml:space="preserve">
     <value>例：</value>

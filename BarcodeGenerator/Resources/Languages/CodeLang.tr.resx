@@ -1133,10 +1133,10 @@ Daire içindeki QR kodunun boyutunu değiştirmek için ayarlardan "sessiz bölg
     <value>Bu IBAN'ı sakla?</value>
   </data>
   <data name="ErrorGS1CountryInvalid_Text" xml:space="preserve">
-    <value>Ülke kodu geçerli değil.</value>
+    <value>{0} ülke kodu geçerli değil.</value>
   </data>
   <data name="ErrorGS1CurrencyInvalid_Text" xml:space="preserve">
-    <value>Para birimi kodu geçerli değil.</value>
+    <value>{0} para birimi kodu geçerli değil.</value>
   </data>
   <data name="Example_Text" xml:space="preserve">
     <value>örnek:</value>
