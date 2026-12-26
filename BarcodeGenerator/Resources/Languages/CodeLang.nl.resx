@@ -1174,4 +1174,7 @@ Pas de 'quiet zone' (vrije ruimte) in de instellingen aan om de grootte van de Q
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>De waarde bevat ongeldige tekens of heeft de verkeerde lengte.</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>De waarde moet {0} of {1} zijn.</value>
+  </data>
 </root>

@@ -1175,4 +1175,7 @@ Microsoft, Microsoft Store, Microsoft Store 로고 및 Windows는 Microsoft Corp
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>값에 잘못된 문자가 포함되어 있거나 길이가 올바르지 않습니다.</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>값은 {0} 또는 {1}이어야 합니다.</value>
+  </data>
 </root>

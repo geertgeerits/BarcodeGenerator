@@ -801,9 +801,25 @@ namespace BarcodeGenerator
                 }
             }
 
+            // dimensions = 14 DIGIT - AI (8001) - Roll products - width, length, core diameter, direction, splices 
+            // N1 to N4: slit width in millimetres (width of the roll) 
+            // N5 to N9: actual length in metres
+            // N10 to N12: internal core diameter in millimetres 
+            // N13: winding direction(face out 0, face in 1, undefined 9)
+            // N14: number of splices(0 to 8 = actual number, 9 = number unknown)
+            else if (cKey == "8001")
+            {
+                // Validate the value on digit 13 - winding direction(face out 0, face in 1, undefined 9)
+                if (cValue[12] != '0' && cValue[12] != '1' && cValue[12] != '9')
+                {
+                    cErrorMessage = $"{string.Format(CodeLang.ErrorGS1ValueMustBe_Text, "at position 13: 0, 1", 9)}";
+                    return false;
+                }
+            }
+
             // 1 * 34 XCHAR - IBAN (International Bank Account Number)
             // https://ref.gs1.org/standards/genspecs/ - (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid - DE75512108001245126195 is invalid
-            if (cKey is "8007")
+            else if (cKey is "8007")
             {
                 if (cValue.Length is < 5 or > 34 || !ValueIsInCharacterSubset(cValue, _IBAN_CharacterSet) || !ClassPayloadValidation.IsValidIban(null!, cValue))
                 {
@@ -813,7 +829,7 @@ namespace BarcodeGenerator
             }
 
             // N3+X..9 or N3+X..27 - Three-digit code of the numerical international standard ISO 3166
-            if (cKey is "421" or "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
+            else if (cKey is "421" or "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 4, data.LengthMaximum)}";
 
@@ -838,7 +854,7 @@ namespace BarcodeGenerator
             else if (cKey is "423" or "425")
             {
                 // Check if the length of the value is 3, 6, 9, 12, or 15 digits
-                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, "3-6-9-12-15")}";
+                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, "3/6/9/12/15")}";
                 if (cValue.Length is not 3 and not 6 and not 9 and not 12 and not 15)
                 {
                     return false;
@@ -877,6 +893,29 @@ namespace BarcodeGenerator
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, data.LengthMaximum)}";
 
                 if (cValue.Length < 4 || cValue.Length > data.LengthMaximum || !ValueIsDigit(cValue) || !IsKnownISOCurrencyCode(cValue[..3]))
+                {
+                    return false;
+                }
+            }
+
+            // BOOLEAN - 1 * 1 DIGIT - 0 / 1 - 0 = false, 1 = true - dangerousGoods, authToLeave, sigRequired
+            else if (cKey is "4321" or "4322" or "4323" && cValue != "0" && cValue != "1")
+            {
+                cErrorMessage = $"{string.Format(CodeLang.ErrorGS1ValueMustBe_Text, 0, 1)}";
+                return false;
+            }
+
+            // 6 DIGIT
+            else if ((cKey.StartsWith('3') && cKey.Length == 4) || cKey is "8005")
+            {
+                // Pad the value to nValueLength digits and replace only the value belonging to AI
+                if (cValue.Length < 6)
+                {
+                    cValue = FillWithLeadingZeros(editor, ref gs1Identifier, cKey, cValue, 6);
+                }
+
+                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 6)}";
+                if (cValue.Length > 6 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
@@ -1555,7 +1594,9 @@ Examples of valid and invalid GS1 identifiers:
 255:    (255)0952012345672 is valid - (255)0952012345679 is invalid
 402:    (402)9520123456788 is valid - (402)09520123456789000 is invalid
 414:    (414)9520123456788 is valid - (414)9520123456780 is invalid
-8003:   (8003)95201234567881122 is valid - (8003)95201234567891122 is invalid
+3112:   (01)123(3112)222 = (01)00000000000123(3112)000222 is valid - (3112)0002223 is invalid
+8001:   (01)00000000000123(8001)12345678901294 is valid - (8001)12345678901284 is invalid
+8003:   (8003)09520123456788ABC is valid - (8003)9520123456789ABC is invalid
 8006:   (8006)095201234567881122 is valid - (8006)095201234567891122 is invalid
 8007:   (415)0000000000123(8020)ABC(8007)DE75512108001245126199 is valid - (415)0000000000123(8020)ABC(8007)DE75512108001245126195 is invalid
 8018:   (8018)195201234567891232 is valid - (8018)195201234567891230 is invalid

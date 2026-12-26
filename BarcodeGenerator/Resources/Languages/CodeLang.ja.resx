@@ -1188,4 +1188,7 @@ Microsoft、Microsoft Store、Microsoft Storeロゴ、およびWindowsは、Micr
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>値に無効な文字が含まれているか、長さが正しくありません。</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>値は{0}または{1}でなければなりません。</value>
+  </data>
 </root>

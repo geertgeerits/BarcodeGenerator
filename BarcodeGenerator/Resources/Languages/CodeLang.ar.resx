@@ -1175,4 +1175,7 @@
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>تحتوي القيمة على أحرف غير صالحة أو أن طولها غير صحيح.</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>يجب أن تكون القيمة {0} أو {1}.</value>
+  </data>
 </root>

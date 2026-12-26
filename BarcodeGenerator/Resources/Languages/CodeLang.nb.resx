@@ -1174,4 +1174,7 @@ For å endre størrelsen på QR-koden inne i sirkelen, justerer du «quiet zone�
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>Verdien inneholder ugyldige tegn eller har feil lengde.</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>Verdien må være {0} eller {1}.</value>
+  </data>
 </root>

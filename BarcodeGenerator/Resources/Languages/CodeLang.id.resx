@@ -1174,4 +1174,7 @@ Untuk mengubah ukuran kode QR di dalam lingkaran, sesuaikan zona senyap (*quiet 
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>Nilai tersebut mengandung karakter yang tidak sah atau memiliki panjang yang tidak sesuai.</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>Nilainya harus {0} atau {1}.</value>
+  </data>
 </root>

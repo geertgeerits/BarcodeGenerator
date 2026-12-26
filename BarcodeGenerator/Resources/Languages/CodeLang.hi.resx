@@ -1171,4 +1171,7 @@ Microsoft, Microsoft Store, Microsoft Store लोगो और Windows, Microso
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>वैल्यू में अमान्य कैरेक्टर हैं या इसकी लंबाई गलत है।</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>मान {0} या {1} होना चाहिए.</value>
+  </data>
 </root>

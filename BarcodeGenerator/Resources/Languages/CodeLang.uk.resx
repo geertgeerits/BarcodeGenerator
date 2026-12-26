@@ -1172,4 +1172,7 @@ Microsoft, Microsoft Store, логотип Microsoft Store та Windows є то�
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>Значення містить неприпустимі символи або має неправильну довжину.</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>Значення має бути {0} або {1}.</value>
+  </data>
 </root>

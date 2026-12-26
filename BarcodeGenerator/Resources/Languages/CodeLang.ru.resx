@@ -1174,4 +1174,7 @@ Microsoft, Microsoft Store, логотип Microsoft Store и Windows являю
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>Значение содержит недопустимые символы или имеет неверную длину.</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>Значение должно быть {0} или {1}.</value>
+  </data>
 </root>

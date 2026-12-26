@@ -1177,4 +1177,7 @@ Các ngôn ngữ được hỗ trợ bao gồm: tiếng Ả Rập, tiếng Benga
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>Giá trị chứa các ký tự không hợp lệ hoặc có độ dài không đúng.</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>Giá trị phải là {0} hoặc {1}.</value>
+  </data>
 </root>

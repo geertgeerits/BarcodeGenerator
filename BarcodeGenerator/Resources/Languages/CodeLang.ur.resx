@@ -1174,4 +1174,7 @@ Microsoft، Microsoft Store، Microsoft Store لوگو اور Windows Microsoft 
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>ویلیو میں غلط کردار (characters) شامل ہیں یا اس کی لمبائی درست نہیں ہے۔</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>قدر {0} یا {1} ہونی چاہیے۔</value>
+  </data>
 </root>

@@ -1174,4 +1174,7 @@
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>Η τιμή περιέχει μη έγκυρους χαρακτήρες ή έχει λανθασμένο μήκος.</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>Η τιμή πρέπει να είναι {0} ή {1}.</value>
+  </data>
 </root>

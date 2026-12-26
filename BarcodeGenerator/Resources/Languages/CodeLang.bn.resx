@@ -1172,4 +1172,7 @@ Microsoft, Microsoft Store, Microsoft Store লোগো এবং Windows হ�
   <data name="ErrorGS1ValueContainsCharacterOrLengthInvalid_Text" xml:space="preserve">
     <value>মানটিতে অবৈধ অক্ষর রয়েছে অথবা এর দৈর্ঘ্য সঠিক নয়।</value>
   </data>
+  <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
+    <value>মানটি অবশ্যই {0} অথবা {1} হতে হবে।</value>
+  </data>
 </root>
