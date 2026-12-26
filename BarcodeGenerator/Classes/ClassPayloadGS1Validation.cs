@@ -812,29 +812,29 @@ namespace BarcodeGenerator
                 }
             }
 
-            // N3+X..9 or N3+X..27 - ISO country code
+            // N3+X..9 or N3+X..27 - Three-digit code of the numerical international standard ISO 3166
             if (cKey is "421" or "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 4, data.LengthMaximum)}";
 
-                if (cValue.Length < 4 || cValue.Length > data.LengthMaximum || !ValueIsDigit(cValue[..3]) || !IsKnownISOCountryCode(cValue[..3]))
+                if (cValue.Length < 4 || cValue.Length > data.LengthMaximum || !ValueIsDigit(cValue[..3]) || !IsKnownISOCountryCodeNum3(cValue[..3]))
                 {
                     return false;
                 }
             }
 
-            // N3 - ISO country code
+            // N3 - Three-digit code of the numerical international standard ISO 3166
             else if (cKey is "422" or "424" or "426")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 3)}";
 
-                if (cValue.Length != 3 || !ValueIsDigit(cValue) || !IsKnownISOCountryCode(cValue))
+                if (cValue.Length != 3 || !ValueIsDigit(cValue) || !IsKnownISOCountryCodeNum3(cValue))
                 {
                     return false;
                 }
             }
 
-            // N3+N..12 - ISO country code (1 to 5 country codes) 
+            // N3+N..12 - Three-digit code of the numerical international standard ISO 3166 (1 to 5 country codes) 
             else if (cKey is "423" or "425")
             {
                 // Check if the length of the value is 3, 6, 9, 12, or 15 digits
@@ -853,14 +853,24 @@ namespace BarcodeGenerator
                 // Check if the 1 to 5 countries codes are a known ISO country code
                 for (int i = 0; i < cValue.Length; i += 3)
                 {
-                    if (!IsKnownISOCountryCode(cValue.Substring(i, 3)))
+                    if (!IsKnownISOCountryCodeNum3(cValue.Substring(i, 3)))
                     {
                         return false;
                     }
                 }
             }
 
-            // N3+N..15 - ISO currency code - amountISOCode, priceISOCode
+            // X2 - Alpha-2 codes from ISO 3166 Country Codes
+            else if (cKey is "4307" or "4317")
+            {
+                cErrorMessage = $"{string.Format(CodeLang.ErrorLengthCharacters_Text, 2)}";
+                if (cValue.Length != 2 || !ValueIsInCharacterSubset(cValue, _UPPERALPHA) || !IsKnownISOCountryCodeAlfa2(cValue))
+                {
+                    return false;
+                }
+            }
+
+            // N3+N..15 - Three-digit code of the numerical ISO currency code - amountISOCode, priceISOCode
             else if (cKey is "3910" or "3911" or "3912" or "3913" or "3914" or "3915" or "3916" or "3917" or "3918" or "3919"
                 or "3930" or "3931" or "3932" or "3933" or "3934" or "3935" or "3936" or "3937" or "3938" or "3939")
             {
@@ -991,17 +1001,47 @@ namespace BarcodeGenerator
         }
 
         /// <summary>
-        /// Check if the provided country code is a valid ISO country code by searching in the predefined list of known ISO country codes
+        /// Check if the provided country code is a valid ISO numeric 3 country code by searching in the predefined list of known ISO country codes
         /// </summary>
         /// <param name="cCountryCode"></param>
         /// <returns></returns>
-        private static bool IsKnownISOCountryCode(string cCountryCode)
+        private static bool IsKnownISOCountryCodeNum3(string cCountryCode)
         {
             try
             {
                 for (int i = 0; i < ClassLoadDataFromFile._knownIsoCountryCodes.GetLength(0); i++)
                 {
                     if (ClassLoadDataFromFile._knownIsoCountryCodes[i, 3] == cCountryCode)
+                    {
+                        return true;
+                    }
+                }
+
+                // If the country code is not found, return false
+                cErrorMessage = $"{string.Format(CodeLang.ErrorGS1CountryInvalid_Text, cCountryCode)}";
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Error in IsKnownISOCountryCode: {ex.Message}");
+                cErrorMessage = $"{string.Format(CodeLang.ErrorGS1CountryInvalid_Text, cCountryCode)}";
+                return false;
+            }
+        }
+
+
+        /// <summary>
+        /// Check if the provided country code is a valid ISO numeric 3 country code by searching in the predefined list of known ISO country codes
+        /// </summary>
+        /// <param name="cCountryCode"></param>
+        /// <returns></returns>
+        private static bool IsKnownISOCountryCodeAlfa2(string cCountryCode)
+        {
+            try
+            {
+                for (int i = 0; i < ClassLoadDataFromFile._knownIsoCountryCodes.GetLength(0); i++)
+                {
+                    if (ClassLoadDataFromFile._knownIsoCountryCodes[i, 1] == cCountryCode)
                     {
                         return true;
                     }
