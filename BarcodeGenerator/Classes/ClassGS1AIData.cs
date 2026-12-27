@@ -332,7 +332,8 @@
             Format = "X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,28})",
             LengthMaximum = 28,
-            Mandatory = "01"
+            Mandatory = "01",
+            ListMandatoryAppIdAND = ["(01)"]
         };
 
         internal static GS1AIData Ai_240 { get; } = new()
@@ -1595,9 +1596,10 @@
             Format = "N..15",
             Pattern = @"(\d{1,15})",
             LengthMaximum = 15,
-            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Mandatory = "oneOf(01, 30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
             Invalid = "(3920-3929) OR (3930-3939)",     // 395n ?
             DataAttribute = true,
+            ListMandatoryAppIdAND = ["(01)"],
             ListMandatoryAppIdXOR = ["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"],
             ListInvalidAppId = ["(3920)", "(3921)", "(3922)", "(3923)", "(3924)", "(3925)", "(3926)", "(3927)", "(3928)", "(3929)", "(3930)", "(3931)", "(3932)", "(3933)", "(3934)", "(3935)", "(3936)", "(3937)", "(3938)", "(3939)"]
         };
@@ -1610,9 +1612,10 @@
             Format = "N3+N..15",
             Pattern = @"(\d{3})(\d{1,15})",
             LengthMaximum = 18,
-            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Mandatory = "oneOf(01, 30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
             Invalid = "(3930-3939)",
             DataAttribute = true,
+            ListMandatoryAppIdAND = ["(01)"],
             ListMandatoryAppIdXOR = ["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"],
             ListInvalidAppId = ["(3930)", "(3931)", "(3932)", "(3933)", "(3934)", "(3935)", "(3936)", "(3937)", "(3938)", "(3939)"]
         };
@@ -1638,9 +1641,10 @@
             Title = "PRICE/UoM",
             Format = "N6",
             Pattern = @"(\d{6})",
-            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Mandatory = "oneOf(01, 30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
             Invalid = "(3920-3929) OR (3930-3939) OR (3950-3955) OR 8005",
             DataAttribute = true,
+            ListMandatoryAppIdAND = ["(01)"],
             ListMandatoryAppIdXOR = ["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"],
             ListInvalidAppId = ["(3920)", "(3921)", "(3922)", "(3923)", "(3924)", "(3925)", "(3926)", "(3927)", "(3928)", "(3929)", "(3930)", "(3931)", "(3932)", "(3933)", "(3934)", "(3935)", "(3936)", "(3937)", "(3938)", "(3939)", "(3950)", "(3951)", "(3952)", "(3953)", "(3954)", "(3955)", "(8005)"]
         };
@@ -2812,7 +2816,9 @@
             Format = "X..50",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,50})",
             LengthMaximum = 50,
-            DataAttribute = true
+            Mandatory = "(00 OR 01)",
+            DataAttribute = true,
+            ListMandatoryAppIdOR = ["(00)", "(01)"]
         };
 
         internal static GS1AIData Ai_8010 { get; } = new()
@@ -2866,7 +2872,7 @@
             DataAttribute = true
         };
 
-    internal static GS1AIData Ai_8017 { get; } = new()
+        internal static GS1AIData Ai_8017 { get; } = new()
         {
             Ai = "8017",
             Description = "Global Service Relation Number to identify the relationship between an organisation offering services and the provider of services",
@@ -2916,8 +2922,8 @@
             Format = "X..25",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,25})",
             LengthMaximum = 25,
-            Mandatory = "415 AND 8007",
-            ListMandatoryAppIdAND = ["(415)", "(8007)"]
+            Mandatory = "415",
+            ListMandatoryAppIdAND = ["(415)"]
         };
 
         internal static GS1AIData Ai_8026 { get; } = new()
@@ -2945,8 +2951,8 @@
             Pattern = @"([0-9A-Za-z_-]{1,90})",
             LengthMaximum = 90,
             Mandatory = "oneOf((01 AND 21), (8006 AND 21), (8010 AND 8011), 8003, 8004, 8017, 8018, 00, 253, 255)",
-            DataAttribute = true
-            //ListMandatoryAppIdXOR = ["(21)", "(8006)", "(8010)", "(8003)", "(8004)", "(8017)", "(8018)", "(00)", "(253)", "(255)"]
+            DataAttribute = true,
+            ListMandatoryAppIdOR = ["(01)", "(21)", "(8006)", "(8010)", "(8011)", "(8003)", "(8004)", "(8017)", "(8018)", "(00)", "(253)", "(255)"]
         };
 
         internal static GS1AIData Ai_8040 { get; } = new()
