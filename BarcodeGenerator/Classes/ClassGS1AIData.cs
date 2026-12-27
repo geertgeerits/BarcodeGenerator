@@ -172,6 +172,7 @@
             Mandatory = "oneOf(01, 8006)",
             Invalid = "235",
             ListMandatoryAppIdXOR = ["(01)", "(8006)"],
+            ListInvalidAppId = ["(235)"]
         };
 
         internal static GS1AIData Ai_22 { get; } = new()
@@ -606,7 +607,9 @@
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
             LengthMaximum = 20,
-            DataAttribute = true
+            Invalid = "421",
+            DataAttribute = true,
+            ListInvalidAppId = ["(421)"]
         };
 
         internal static GS1AIData Ai_421 { get; } = new()
@@ -619,8 +622,10 @@
             LengthMaximum = 12,
             Invalid = "4307",
             DataAttribute = true,
-            ListMandatoryAppIdXOR = ["(01)", "(02)"]    // ?
+            ListMandatoryAppIdXOR = ["(01)", "(02)"],    // ?
+            ListInvalidAppId = ["(4307)"]
         };
+
 
         internal static GS1AIData Ai_422 { get; } = new()
         {
@@ -1591,7 +1596,7 @@
             Pattern = @"(\d{1,15})",
             LengthMaximum = 15,
             Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
-            Invalid = "(3920-3929) OR (3930-3939)",
+            Invalid = "(3920-3929) OR (3930-3939)",     // 395n ?
             DataAttribute = true,
             ListMandatoryAppIdXOR = ["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"],
             ListInvalidAppId = ["(3920)", "(3921)", "(3922)", "(3923)", "(3924)", "(3925)", "(3926)", "(3927)", "(3928)", "(3929)", "(3930)", "(3931)", "(3932)", "(3933)", "(3934)", "(3935)", "(3936)", "(3937)", "(3938)", "(3939)"]
@@ -1993,7 +1998,8 @@
             Mandatory = "00",
             Invalid = "4331",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(00)"]
+            ListMandatoryAppIdAND = ["(00)"],
+            ListInvalidAppId = ["(4331)"]
         };
 
         internal static GS1AIData Ai_4331 { get; } = new()
@@ -2007,7 +2013,8 @@
             Mandatory = "00",
             Invalid = "4330",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(00)"]
+            ListMandatoryAppIdAND = ["(00)"],
+            ListInvalidAppId = ["(4330)"]
         };
 
         internal static GS1AIData Ai_4332 { get; } = new()
@@ -2021,7 +2028,8 @@
             Mandatory = "00",
             Invalid = "4333",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(00)"]
+            ListMandatoryAppIdAND = ["(00)"],
+            ListInvalidAppId = ["(4333)"]
         };
 
         internal static GS1AIData Ai_4333 { get; } = new()
@@ -2035,7 +2043,8 @@
             Mandatory = "00",
             Invalid = "4332",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(00)"]
+            ListMandatoryAppIdAND = ["(00)"],
+            ListInvalidAppId = ["(4332)"]
         };
 
         internal static GS1AIData Ai_7001 { get; } = new()
@@ -3034,6 +3043,11 @@ development of the GS1 Digital Link Standard: URI Syntax.
 Device Registration Identifier (HIDRI) [AI (8014)] are defined for the Master Unique Device 
 Identifier - Device Identifier (M-UDI-DI) restricted application, and as such are not permitted for 
 use in a GS1 Digital Link URI syntax.
+
+When multiple AIs are included, this is always done with an AND, OR or XOR logical operator between them: 
+- AND means that all element strings SHALL appear on the physical entity.
+- OR means that one or a combination of the element strings SHALL appear on the physical entity. 
+- XOR means that one of the element strings SHALL appear on the physical entity and the other element string SHALL NOT. 
 
 When deciding whether to use classes, structs, or records in C#, consider their intended usage, features,
 equality comparison, immutability, and performance characteristics.
