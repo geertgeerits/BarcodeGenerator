@@ -57,10 +57,10 @@
             Format = "N14",
             Pattern = @"\d{14}",
             CheckDigit = true,
-            Mandatory = "00 AND 37",
+            Mandatory = "37",
             Invalid = "01",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(00)", "(37)"],
+            ListMandatoryAppIdAND = ["(37)"],
             ListInvalidAppId = ["(01)"]
         };
 
@@ -96,9 +96,9 @@
             Title = "DUE DATE",
             Format = "N6",
             Pattern = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
-            Mandatory = "8020 AND 415",
+            Mandatory = "8020",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(8020)", "(415)"]
+            ListMandatoryAppIdAND = ["(8020)"]
         };
 
         internal static GS1AIData Ai_13 { get; } = new()
@@ -623,7 +623,6 @@
             LengthMaximum = 12,
             Invalid = "4307",
             DataAttribute = true,
-            ListMandatoryAppIdXOR = ["(01)", "(02)"],    // ?
             ListInvalidAppId = ["(4307)"]
         };
 
@@ -1566,10 +1565,10 @@
             Format = "N..15",
             Pattern = @"(\d{1,15})",
             LengthMaximum = 15,
-            Mandatory = "oneOf(255, (8020 AND 415))",
+            Mandatory = "oneOf(255, 8020)",
             Invalid = "(3900-3909) OR (3910-3919) OR (3940-3943) OR 8111",
             DataAttribute = true,
-            ListMandatoryAppIdOR = ["(255)", "(8020)", "(415)"],
+            ListMandatoryAppIdOR = ["(255)", "(8020)"],
             ListInvalidAppId = ["(3900)", "(3901)", "(3902)", "(3903)", "(3904)", "(3905)", "(3906)", "(3907)", "(3908)", "(3909)", "(3910)", "(3911)", "(3912)", "(3913)", "(3914)", "(3915)", "(3916)", "(3917)", "(3918)", "(3919)", "(3940)", "(3941)", "(3942)", "(3943)", "(8111)"]
         };
                 
@@ -1581,10 +1580,10 @@
             Format = "N3+N..15",
             Pattern = @"(\d{3})(\d{1,15})",
             LengthMaximum = 18,
-            Mandatory = "8020 AND 415",
+            Mandatory = "8020",
             Invalid = "(3910-3919)",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(8020)", "(415)"],
+            ListMandatoryAppIdAND = ["(8020)"],
             ListInvalidAppId = ["(3910)", "(3911)", "(3912)", "(3913)", "(3914)", "(3915)", "(3916)", "(3917)", "(3918)", "(3919)"]
         };
 
@@ -1612,10 +1611,9 @@
             Format = "N3+N..15",
             Pattern = @"(\d{3})(\d{1,15})",
             LengthMaximum = 18,
-            Mandatory = "oneOf(01, 30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
             Invalid = "(3930-3939)",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(01)"],
             ListMandatoryAppIdXOR = ["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"],
             ListInvalidAppId = ["(3930)", "(3931)", "(3932)", "(3933)", "(3934)", "(3935)", "(3936)", "(3937)", "(3938)", "(3939)"]
         };
@@ -1641,10 +1639,9 @@
             Title = "PRICE/UoM",
             Format = "N6",
             Pattern = @"(\d{6})",
-            Mandatory = "oneOf(01, 30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
+            Mandatory = "oneOf(30, (3100-3195), (3200-3295), (3500-3595), (3600-3695))",
             Invalid = "(3920-3929) OR (3930-3939) OR (3950-3955) OR 8005",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(01)"],
             ListMandatoryAppIdXOR = ["(30)", "(31nn)", "(32nn)", "(35nn)", "(36nn)"],
             ListInvalidAppId = ["(3920)", "(3921)", "(3922)", "(3923)", "(3924)", "(3925)", "(3926)", "(3927)", "(3928)", "(3929)", "(3930)", "(3931)", "(3932)", "(3933)", "(3934)", "(3935)", "(3936)", "(3937)", "(3938)", "(3939)", "(3950)", "(3951)", "(3952)", "(3953)", "(3954)", "(3955)", "(8005)"]
         };
@@ -1696,9 +1693,9 @@
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             LengthMaximum = 70,
-            Mandatory = "4302 AND 00",
+            Mandatory = "4302",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(4302)", "(00)"]
+            ListMandatoryAppIdAND = ["(4302)"]
         };
 
         internal static GS1AIData Ai_4304 { get; } = new()
@@ -1824,9 +1821,9 @@
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
             LengthMaximum = 70,
-            Mandatory = "4312 AND 00",
+            Mandatory = "4312",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(4312)", "(00)"]
+            ListMandatoryAppIdAND = ["(4312)"]
         };
 
         internal static GS1AIData Ai_4314 { get; } = new()
@@ -2226,10 +2223,9 @@
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
             LengthMaximum = 20,
-            Mandatory = "oneOf((7021 AND 01), (7021 AND 8006))",
+            Mandatory = "7021",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(7021)"],
-            ListMandatoryAppIdXOR = ["(01)", "(8006)"]
+            ListMandatoryAppIdAND = ["(7021)"]
         };
 
         internal static GS1AIData Ai_7023 { get; } = new()
@@ -2658,10 +2654,8 @@
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,90})",
             LengthMaximum = 90,
             Mandatory = "oneOf(8017, 8018)",
-            Invalid = "7253 OR 7254 OR 7255 OR 7259",
             DataAttribute = true,
-            ListMandatoryAppIdXOR = ["(8017)", "(8018)"],
-            ListInvalidAppId = ["(7253)", "(7254)", "(7255)", "(7259)"]
+            ListMandatoryAppIdXOR = ["(8017)", "(8018)"]
         };
 
         internal static GS1AIData Ai_7257 { get; } = new()
@@ -2699,10 +2693,10 @@
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,40})",
             LengthMaximum = 40,
             Mandatory = "8018",
-            Invalid = "7253 OR 7254 OR 7255 OR 7256",
+            Invalid = "7256",
             DataAttribute = true,
             ListMandatoryAppIdAND = ["(8018)"],
-            ListInvalidAppId = ["(7253)", "(7254)", "(7255)", "(7256)"]
+            ListInvalidAppId = ["(7256)"]
         };
 
         internal static GS1AIData Ai_8001 { get; } = new()
@@ -2790,9 +2784,9 @@
             Format = "X..34",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,34})",
             LengthMaximum = 34,
-            Mandatory = "8020 AND 415",
+            Mandatory = "415",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(8020)", "(415)"]
+            ListMandatoryAppIdAND = ["(415)"]
         };
 
         internal static GS1AIData Ai_8008 { get; } = new()
@@ -2935,10 +2929,10 @@
             Pattern = @"(\d{14})(\d{4})",
             CheckDigit = true,
             LengthMaximum = 18,
-            Mandatory = "00 AND 37",
+            Mandatory = "37",
             Invalid = "02 OR 8006",
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(00)", "(37)"],
+            ListMandatoryAppIdAND = ["(37)"],
             ListInvalidAppId = ["(02)", "(8006)"]
         };
 
