@@ -1177,4 +1177,7 @@ Voit muuttaa ympyrän sisällä olevan QR-koodin kokoa säätämällä asetusten
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>Arvon on oltava {0} tai {1}.</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>Kohdan {0} arvon on oltava {1}.</value>
+  </data>
 </root>

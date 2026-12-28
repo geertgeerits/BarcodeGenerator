@@ -1177,4 +1177,7 @@ Microsoft、Microsoft Store、Microsoft Store 徽标和 Windows 是 Microsoft Co
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>该值必须为{0}或{1}。</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>位置 {0} 处的值必须为 {1}。</value>
+  </data>
 </root>

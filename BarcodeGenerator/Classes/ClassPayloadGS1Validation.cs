@@ -812,7 +812,7 @@ namespace BarcodeGenerator
                 // Validate the value on digit 13 - winding direction(face out 0, face in 1, undefined 9)
                 if (cValue[12] != '0' && cValue[12] != '1' && cValue[12] != '9')
                 {
-                    cErrorMessage = $"{string.Format(CodeLang.ErrorGS1ValueMustBe_Text, "at position 13: 0, 1", 9)}";
+                    cErrorMessage = $"{string.Format(CodeLang.ErrorGS1ValueMustBeAtPosition_Text, 13, "0/1/9")}";
                     return false;
                 }
             }

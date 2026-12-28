@@ -1177,4 +1177,7 @@ Microsoft، Microsoft Store، Microsoft Store لوگو اور Windows Microsoft 
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>قدر {0} یا {1} ہونی چاہیے۔</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>پوزیشن {0} کی قدر {1} ہونی چاہیے۔</value>
+  </data>
 </root>

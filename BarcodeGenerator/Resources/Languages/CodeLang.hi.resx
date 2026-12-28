@@ -1174,4 +1174,7 @@ Microsoft, Microsoft Store, Microsoft Store लोगो और Windows, Microso
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>मान {0} या {1} होना चाहिए.</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>स्थिति {0} पर मान {1} होना चाहिए.</value>
+  </data>
 </root>

@@ -1178,4 +1178,7 @@
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>يجب أن تكون القيمة {0} أو {1}.</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>يجب أن تكون القيمة في الموضع {0} هي {1}.</value>
+  </data>
 </root>

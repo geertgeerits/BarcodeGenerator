@@ -1177,4 +1177,7 @@ Aby zmienić rozmiar kodu QR wewnątrz okręgu, dostosuj strefę ciszy w ustawie
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>Wartość musi być {0} lub {1}.</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>Wartość na pozycji {0} musi być {1}.</value>
+  </data>
 </root>

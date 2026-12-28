@@ -1175,4 +1175,7 @@ Microsoft, Microsoft Store, логотип Microsoft Store та Windows є то�
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>Значення має бути {0} або {1}.</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>Значення в позиції {0} має бути {1}.</value>
+  </data>
 </root>

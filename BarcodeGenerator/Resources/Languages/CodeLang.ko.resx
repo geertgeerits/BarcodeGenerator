@@ -1178,4 +1178,7 @@ Microsoft, Microsoft Store, Microsoft Store 로고 및 Windows는 Microsoft Corp
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>값은 {0} 또는 {1}이어야 합니다.</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>위치 {0}의 값은 {1}이어야 합니다.</value>
+  </data>
 </root>

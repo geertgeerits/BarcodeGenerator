@@ -1177,4 +1177,7 @@ Para cambiar el tamaño del código QR dentro del círculo, ajuste la zona de si
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>El valor debe ser {0} o {1}.</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>El valor en la posición {0} debe ser {1}.</value>
+  </data>
 </root>

@@ -1177,4 +1177,7 @@ Daire içindeki QR kodunun boyutunu değiştirmek için ayarlardan "sessiz bölg
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>Değer {0} veya {1} olmalıdır.</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>{0} konumundaki değer {1} olmalıdır.</value>
+  </data>
 </root>

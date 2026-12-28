@@ -1180,4 +1180,7 @@ Các ngôn ngữ được hỗ trợ bao gồm: tiếng Ả Rập, tiếng Benga
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>Giá trị phải là {0} hoặc {1}.</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>Giá trị tại vị trí {0} phải là {1}.</value>
+  </data>
 </root>

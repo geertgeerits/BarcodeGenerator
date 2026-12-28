@@ -1177,4 +1177,7 @@ Chcete-li změnit velikost QR kódu uvnitř kruhu, upravte v nastavení tzv. tic
   <data name="ErrorGS1ValueMustBe_Text" xml:space="preserve">
     <value>Hodnota musí být {0} nebo {1}.</value>
   </data>
+  <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
+    <value>Hodnota na pozici {0} musí být {1}.</value>
+  </data>
 </root>
