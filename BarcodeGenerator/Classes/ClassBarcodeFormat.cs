@@ -83,7 +83,7 @@ namespace BarcodeGenerator
                         string value = ClassPayloadGS1Validation.GetKnownGs1AppIDValue(kvp.Key);
                         string valueDate1 = string.Empty;
                         string valueDate2 = string.Empty;
-                        string countryName = string.Empty;
+                        string countryCode = string.Empty;
                         string currencyName = string.Empty;
 
                         // Get the known GS1 Application Identifier (AI) name from the language resource file and append it to the barcode result string
@@ -179,15 +179,38 @@ namespace BarcodeGenerator
                             }
 
                             // ISO Country Codes
-                            // If the value is an ISO country code, format it as a country name in the current culture format
-                            if (kvp.Key is "421" or "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
+                            // If the value is an ISO country code, format it as a country code in the current culture format
+                            if (kvp.Key is "421" or "422" or "424" or "426" or "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
                             {
-                                countryName = ClassPayloadGS1Validation.GetKnownISOCountryAlpha3(kvp.Value[..3]);
+                                countryCode = ClassPayloadGS1Validation.GetKnownISOCountryAlpha3(kvp.Value[..3]);
 
-                                if (countryName != string.Empty)
+                                if (countryCode != string.Empty)
                                 {
-                                    barcodeResult += $" ({countryName} {kvp.Value[3..]})";
+                                    barcodeResult += $" ({countryCode}) {kvp.Value[3..]}";
                                 }
+                            }
+
+                            // If the value is an ISO country code, format it as a country code in the current culture format
+                            if (kvp.Key is "423" or "425")
+                            {
+                                // Check if the 1 to 5 country codes are a known ISO country code
+                                string cCode = string.Empty;
+
+                                for (int i = 0; i < kvp.Value.Length; i += 3)
+                                {
+                                    countryCode = ClassPayloadGS1Validation.GetKnownISOCountryAlpha3(kvp.Value.Substring(i, 3));
+
+                                    if (countryCode != string.Empty)
+                                    {
+                                        cCode = $"{cCode} {countryCode}";
+                                    }
+                                    else
+                                    {
+                                        cCode = $"{cCode} {kvp.Value.Substring(i, 3)}";
+                                    }
+                                }
+
+                                barcodeResult += $" ({cCode.Trim()})";
                             }
 
                             // ISO Currency Codes

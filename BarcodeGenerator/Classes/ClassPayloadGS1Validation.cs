@@ -866,7 +866,7 @@ namespace BarcodeGenerator
                     return false;
                 }
 
-                // Check if the 1 to 5 countries codes are a known ISO country code
+                // Check if the 1 to 5 country codes are a known ISO country code
                 for (int i = 0; i < cValue.Length; i += 3)
                 {
                     if (!IsKnownISOCountryCodeNum3(cValue.Substring(i, 3)))
@@ -876,7 +876,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // X2 - Alpha-2 codes from ISO 3166 country codes
+            // X2 - Alpha-2 country code from ISO 3166 country codes
             else if (cKey is "4307" or "4317")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthCharacters_Text, 2)}";
@@ -886,7 +886,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // N3+N..15 - Three-digit code of the numerical ISO currency code - amountISOCode, priceISOCode
+            // N3+N..15 - Three-digit country code of the numerical ISO currency code - amountISOCode, priceISOCode
             else if (cKey is "3910" or "3911" or "3912" or "3913" or "3914" or "3915" or "3916" or "3917" or "3918" or "3919"
                 or "3930" or "3931" or "3932" or "3933" or "3934" or "3935" or "3936" or "3937" or "3938" or "3939")
             {
