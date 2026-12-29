@@ -1,6 +1,6 @@
 ﻿/* Program .....: BarcodeGenerator.sln
  * Author ......: Geert Geerits - E-mail: geertgeerits@gmail.com
- * Copyright ...: (C) 2022-2026
+ * Copyright ...: (C) 2022-2027
  * Version .....: 1.0.55
  * Date ........: 2026-12-29 (YYYY-MM-DD)
  * Language ....: Microsoft Visual Studio 2026: .NET 11.0 MAUI C# 15.0

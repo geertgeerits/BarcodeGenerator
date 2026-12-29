@@ -118,7 +118,7 @@ namespace BarcodeGenerator
                                 }
                             }
 
-                            // 6 DIGIT [4 DIGIT] (date/time YYMMDD[hhmm])
+                            // 6 DIGIT [4 DIGIT] (date/time YYMMDD[hhmm]) - Do not use 'else if' because the key 7011 can also be 6 DIGIT (date YYMMDD) and the value can be 10 DIGIT (date/time YYMMDDhhmm)
                             if (kvp.Key == "7011" && kvp.Value.Length == 10)
                             {
                                 valueDate1 += $" {kvp.Value[6..10].Insert(2, ":")}";
@@ -191,7 +191,7 @@ namespace BarcodeGenerator
                             }
 
                             // If the value is an ISO country code, format it as a country code in the current culture format
-                            if (kvp.Key is "423" or "425")
+                            else if (kvp.Key is "423" or "425")
                             {
                                 // Check if the 1 to 5 country codes are a known ISO country code
                                 string cCode = string.Empty;
@@ -215,7 +215,7 @@ namespace BarcodeGenerator
 
                             // ISO Currency Codes
                             // If the value is an ISO currency code, format it as a currency name in the current culture format
-                            if (kvp.Key is "3910" or "3911" or "3912" or "3913" or "3914" or "3915" or "3916" or "3917" or "3918" or "3919"
+                            else if (kvp.Key is "3910" or "3911" or "3912" or "3913" or "3914" or "3915" or "3916" or "3917" or "3918" or "3919"
                                 or "3930" or "3931" or "3932" or "3933" or "3934" or "3935" or "3936" or "3937" or "3938" or "3939")
                             {
                                 currencyName = ClassPayloadGS1Validation.GetKnownISOCurrency(kvp.Value[..3]);
