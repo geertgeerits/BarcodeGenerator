@@ -828,7 +828,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // N3+X..9 or N3+X..27 - Three-digit code of the numerical international standard ISO 3166
+            // N3+X..9 or N3+X..27 - Three-digit country code of the numerical international standard ISO 3166
             else if (cKey is "421" or "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 4, data.LengthMaximum)}";
@@ -839,7 +839,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // N3 - Three-digit code of the numerical international standard ISO 3166
+            // N3 - Three-digit country code of the numerical international standard ISO 3166
             else if (cKey is "422" or "424" or "426")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 3)}";
@@ -850,7 +850,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // N3+N..12 - Three-digit code of the numerical international standard ISO 3166 (1 to 5 country codes) 
+            // N3+N..12 - Three-digit country code of the numerical international standard ISO 3166 (1 to 5 country codes) 
             else if (cKey is "423" or "425")
             {
                 // Check if the length of the value is 3, 6, 9, 12, or 15 digits
@@ -876,7 +876,7 @@ namespace BarcodeGenerator
                 }
             }
 
-            // X2 - Alpha-2 codes from ISO 3166 Country Codes
+            // X2 - Alpha-2 codes from ISO 3166 country codes
             else if (cKey is "4307" or "4317")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthCharacters_Text, 2)}";
@@ -1099,19 +1099,19 @@ namespace BarcodeGenerator
         }
 
         /// <summary>
-        /// Get the name of the country for a country code and return the value from the predefined list of known numeric country code
+        /// Get the Alpha-3 code of the country for a Num-3 country code and return the value from the predefined list of known numeric country code
         /// </summary>
-        /// <param name="cCountryCodeNum"></param>
+        /// <param name="cCountryCodeNum3"></param>
         /// <returns></returns>
-        internal static string GetKnownISOCountry(string cCountryCodeNum)
+        internal static string GetKnownISOCountryAlpha3(string cCountryCodeNum3)
         {
             try
             {
                 for (int i = 0; i < ClassLoadDataFromFile._knownIsoCountryCodes.GetLength(0); i++)
                 {
-                    if (ClassLoadDataFromFile._knownIsoCountryCodes[i, 3] == cCountryCodeNum)
+                    if (ClassLoadDataFromFile._knownIsoCountryCodes[i, 3] == cCountryCodeNum3)
                     {
-                        return ClassLoadDataFromFile._knownIsoCountryCodes[i, 0];
+                        return ClassLoadDataFromFile._knownIsoCountryCodes[i, 2];
                     }
                 }
 

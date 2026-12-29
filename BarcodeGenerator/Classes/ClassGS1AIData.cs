@@ -1,7 +1,7 @@
 ﻿namespace BarcodeGenerator
 {
     // Using a class for GS1 AI data because the type contains nested GS1AIData values.
-    // https://ref.gs1.org/ai/
+    // https://ref.gs1.org/ai/ - https://github.com/gs1/gs1-syntax-dictionary
     internal sealed class GS1AIData
     {
         internal required string Ai { get; init; }
