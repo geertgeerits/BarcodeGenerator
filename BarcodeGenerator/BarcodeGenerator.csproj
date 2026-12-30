@@ -127,7 +127,6 @@
 		<PackageReference Include="ZXing.Net.Maui.Controls" Version="0.10.4" />
 		<PackageReference Include="BarcodeScanning.Native.Maui" Version="3.1.0" />
 		<PackageReference Include="Sentry.Maui" Version="7.1.1" />
-		<!--<PackageReference Include="ZXingCpp" Version="0.5.5" />-->
 		<!--<PackageReference Include="Solidsoft.Reply.Gs1DigitalLinkLib" Version="1.1.6" />-->
 		<!--<PackageReference Include="TagDataTranslation" Version="4.0.0" />-->
 
@@ -265,47 +264,6 @@
 		<PackageCertificateThumbprint>A2A5128B9B944FFA55672C9F6958E595EFA4432A</PackageCertificateThumbprint>
 		<UserSecretsId>d4cf5b66-4b97-4887-9482-906fca7fd570</UserSecretsId>
 	</PropertyGroup>
-	
-	<!--Buttons do not work after linking is enabled in iOS Release builds #150 - Does not work in xCode 26.1 -->
-	<!--<PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-ios'">
-		<MauiLinkerDescriptor>Linker.xml</MauiLinkerDescriptor>
-	</PropertyGroup>-->
-
-	<!--Buttons do not work after linking is enabled in iOS Release builds #150.
-	Compiling time increases significantly to 1864,5 seconds instead of 250 seconds.
-	The size of the app increases significantly from 24.3 MB to 74.8 MB.
-	And there are many errors like: Missing purpose string in Info.plist.
-	Your app’s code references one or more APIs that access sensitive user data,
-	or the app has one or more entitlements that permit such access.
-	Access that I not use in the app-->
-	<!--<PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-ios'">
-		<MtouchLink>None</MtouchLink>
-	</PropertyGroup>-->
-
-	<!--!!!BUG!!! Android Camera RequestZoomFactor does not work in Release-Mode #171 since .NET10
-		Seems to be solved since 2026-07-31 ???
-		Add the following to the csproj until the trimming bug is fixed.
-		This disables trimming for Xamarin.AndroidX.Camera.Core (and variants) so the API remains available.
-	    This solution is not working anymore since the app version 1.0.52
-		https://github.com/afriscic/BarcodeScanning.Native.Maui/issues/171-->
-	<!--<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
-		<TrimmerRootAssembly Include="Xamarin.AndroidX.Camera.Core" RootMode="All" />
-	</ItemGroup>-->
-
-	<!--Does also not work-->
-	<!--<ItemGroup>
-		<AndroidLinkerDescriptor Include="Platforms\Android\LinkerConfig.xml" />
-	</ItemGroup>-->
-
-	<!--This solution does also not work anymore since the app version 1.0.52-->
-	<!--<ItemGroup>
-		<TrimmerRootDescriptor Include="Platforms\Android\ILLink.Descriptors.xml" Condition="Exists('Platforms\Android\ILLink.Descriptors.xml')" />
-	</ItemGroup>-->
-
-	<!--<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
-	   --><!--Remove the native DLL from publish if it conflicts--><!-- 
-	  <None Remove="$(UserProfile)\.nuget\packages\ZXingCpp\0.5.5\runtimes\win-x64\native\ZXing.dll" />
-	</ItemGroup>-->
 
 	<!--Error (active)	NETSDK1152	Found multiple publish output files with the same relative path:
 	C:\nuget\zxing.net\0.16.11\lib\net9.0\zxing.dll, C:\nuget\zxingcpp\0.5.5\runtimes\win-x64\native\ZXing.dll.-->
@@ -320,31 +278,5 @@
 	<ItemGroup>
 	  <None Remove="KeyboardAwareBehavior.cs" />
 	</ItemGroup>
-	
-	<!--<ItemGroup>
-	  <Folder Include="Platforms\Android\Resources\xml\" />
-	</ItemGroup>-->
 
-	<!--System.MissingMethodException - Method not found: void AndroidX.Core.View.Accessibility.AccessibilityNodeInfoCompat.set_Checked(bool)-->
-	<!--<ItemGroup Condition="'$(TargetFramework)' == 'net11.0-android'">
-	  <PackageReference Include="Xamarin.AndroidX.Core">
-	    <Version>1.18.0</Version>
-	  </PackageReference>
-	</ItemGroup>-->
-	
-	<!--<PropertyGroup>
-		--><!-- Disable Fast Deployment to avoid mixed assemblies on device during debug --><!--
-		<AndroidEnableFastDeployment>false</AndroidEnableFastDeployment>
-	</PropertyGroup>-->
-	
-	<!--<ItemGroup>
-		<Reference Include="ZXingCpp">
-			<HintPath>..\..\..\..\nuget\ZXingCpp\0.5.5\lib\net5.0\ZXingCpp.dll</HintPath>
-		</Reference>
-	</ItemGroup>-->
-
-	<!--<PropertyGroup>
-		<TargetFramework>net11.0-ios27.0</TargetFramework>
-		<NoWarn>$(NoWarn);XCODE_27_0_PREVIEW</NoWarn>
-	</PropertyGroup>-->
 </Project>

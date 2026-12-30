@@ -880,7 +880,7 @@ namespace BarcodeGenerator
             else if (cKey is "4307" or "4317")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthCharacters_Text, 2)}";
-                if (cValue.Length != 2 || !ValueIsInCharacterSubset(cValue, _UPPERALPHA) || !IsKnownISOCountryCodeAlfa2(cValue))
+                if (cValue.Length != 2 || !ValueIsInCharacterSubset(cValue, _UPPERALPHA) || !IsKnownISOCountryCodeAlpha2(cValue))
                 {
                     return false;
                 }
@@ -1074,7 +1074,7 @@ namespace BarcodeGenerator
         /// </summary>
         /// <param name="cCountryCode"></param>
         /// <returns></returns>
-        private static bool IsKnownISOCountryCodeAlfa2(string cCountryCode)
+        private static bool IsKnownISOCountryCodeAlpha2(string cCountryCode)
         {
             try
             {
