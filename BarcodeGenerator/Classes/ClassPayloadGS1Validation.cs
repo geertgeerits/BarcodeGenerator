@@ -523,7 +523,6 @@ namespace BarcodeGenerator
             else if (cKey is "421" or "7030" or "7031" or "7032" or "7033" or "7034" or "7035" or "7036" or "7037" or "7038" or "7039")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenCharacters_Text, 4, data.LengthMaximum)}";
-
                 if (cValue.Length < 4 || cValue.Length > data.LengthMaximum || !ValueIsDigit(cValue[..3]) || !IsKnownISOCountryCodeNum3(cValue[..3]))
                 {
                     return false;
@@ -534,7 +533,6 @@ namespace BarcodeGenerator
             else if (cKey is "422" or "424" or "426")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, 3)}";
-
                 if (cValue.Length != 3 || !ValueIsDigit(cValue) || !IsKnownISOCountryCodeNum3(cValue))
                 {
                     return false;
@@ -546,13 +544,7 @@ namespace BarcodeGenerator
             {
                 // Check if the length of the value is 3, 6, 9, 12, or 15 digits
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthDigits_Text, "3/6/9/12/15")}";
-                if (cValue.Length is not 3 and not 6 and not 9 and not 12 and not 15)
-                {
-                    return false;
-                }
-
-                // Check if the value is all digits
-                if (!ValueIsDigit(cValue))
+                if (cValue.Length is not 3 and not 6 and not 9 and not 12 and not 15 || !ValueIsDigit(cValue))
                 {
                     return false;
                 }
@@ -582,7 +574,6 @@ namespace BarcodeGenerator
                 or "3930" or "3931" or "3932" or "3933" or "3934" or "3935" or "3936" or "3937" or "3938" or "3939")
             {
                 cErrorMessage = $"{string.Format(CodeLang.ErrorLengthBetweenDigits_Text, 4, data.LengthMaximum)}";
-
                 if (cValue.Length < 4 || cValue.Length > data.LengthMaximum || !ValueIsDigit(cValue) || !IsKnownISOCurrencyCode(cValue[..3]))
                 {
                     return false;
@@ -645,7 +636,7 @@ namespace BarcodeGenerator
                 return false;
             }
 
-            // Check if the GS1 identifier has any application identifiers that are allowed to appear only once
+            // Check if the GS1 identifier has any application identifiers from the list 'listAllowedOnce' appearing more than once
             if (!CountOccurrencesAppId(gs1Identifier))
             {
                 return false;
@@ -1235,7 +1226,7 @@ namespace BarcodeGenerator
         }
 
         /// <summary>
-        /// Check if the GS1 identifier has any application identifiers that are allowed to appear only once
+        /// Check if the GS1 identifier has any application identifiers from the list 'listAllowedOnce' appearing more than once
         /// </summary>
         /// <param name="gs1Identifier"></param>
         /// <returns></returns>
