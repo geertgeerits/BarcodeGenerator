@@ -821,7 +821,7 @@ namespace BarcodeGenerator
             }
 
             // Scanning Micro QR code and Rectangular QR code are not yet supported by the Android, iOS and Windows native libraries,
-            // but can be implemented with the SkiaSharp.QrCode decoder
+            // but can be implemented with the FeatherQR.SkiaSharp decoder
             // Decode the Micro QR code from the selected image file
             string cResult;
             

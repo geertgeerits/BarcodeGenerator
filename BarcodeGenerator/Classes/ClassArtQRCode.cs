@@ -1,11 +1,11 @@
 ﻿// https://github.com/guitarrapc/FeatherQR
-// https://github.com/guitarrapc/FeatherQR/blob/main/docs/migration.md
-// https://www.nuget.org/packages/SkiaSharp.QrCode/1.2.0#show-readme-container
+// https://github.com/guitarrapc/FeatherQR/blob/2.0.0/docs/migration.md
+// https://www.nuget.org/packages/FeatherQR.SkiaSharp/2.0.0
 
 using CommunityToolkit.Maui.Extensions;
+using FeatherQR;
+using FeatherQR.SkiaSharp;
 using SkiaSharp;
-using SkiaSharp.QrCode;
-using SkiaSharp.QrCode.Image;
 
 namespace BarcodeGenerator
 {
@@ -173,7 +173,7 @@ namespace BarcodeGenerator
                     logo = DecodeAndOrientBitmap(fgBytes);
                     if (logo != null)
                     {
-                        icon = IconData.FromImage(logo, iconSizePercent: (int)ClassBarcodes.nQRCodeImageSizePercent, iconBorderWidth: ClassBarcodes.nQRCodeImageSizeBorder);
+                        icon = IconData.FromImage(logo, IconSize.Percent((int)ClassBarcodes.nQRCodeImageSizePercent, borderPixels: ClassBarcodes.nQRCodeImageSizeBorder, maxCoreOccupancyPercent: 100));
                     }
                 }
             }
@@ -190,43 +190,53 @@ namespace BarcodeGenerator
             // Create a rMQR code with custom styling
             if (ClassBarcodes.cQRCodeType == ClassBarcodes.cBarcode_ART_RMQR_CODE)
             {
-                rmqrData = new RmQRCodeImageBuilder(text)
-                    .WithErrorCorrection(RmQREccLevel.H)
-                    .WithColors(codeColor: SKColor.Parse(ClassBarcodes.cCodeColorFgArtQRCode),
-                                backgroundColor: SKColor.Parse(ClassBarcodes.cCodeColorBgArtQRCode),
-                                clearColor: SKColors.Transparent)
-                    .WithGradient(gradient)
-                    .WithQuietZone(ClassBarcodes.nQRCodeQuietZoneSize2);
-
-                // Apply symbol height, the width is selected automatically
-                rmqrData = ClassBarcodes.nQRCodeSizeModulesHeight switch
+                rmqrData = new RmQRCodeImageBuilder(text, RmQREccLevel.H, new RmQRCodeGeneratorOptions
                 {
-                    7 => rmqrData.WithHeight(RmQRHeight.H7),
-                    11 => rmqrData.WithHeight(RmQRHeight.H11),
-                    13 => rmqrData.WithHeight(RmQRHeight.H13),
-                    15 => rmqrData.WithHeight(RmQRHeight.H15),
-                    17 => rmqrData.WithHeight(RmQRHeight.H17),
-                    _ => rmqrData.WithHeight(RmQRHeight.H9),
-                };
+                    QuietZoneSize = ClassBarcodes.nQRCodeQuietZoneSize2,
+                    Segmentation = RmQRSegmentation.Single,
+                    Height = ClassBarcodes.nQRCodeSizeModulesHeight switch
+                    {
+                        7 => RmQRHeight.H7,
+                        11 => RmQRHeight.H11,
+                        13 => RmQRHeight.H13,
+                        15 => RmQRHeight.H15,
+                        17 => RmQRHeight.H17,
+                        _ => RmQRHeight.H9,
+                    },
+                })
+                    .WithColors(SKColor.Parse(ClassBarcodes.cCodeColorFgArtQRCode), SKColor.Parse(ClassBarcodes.cCodeColorBgArtQRCode))
+                    .WithClearColor(SKColors.Transparent)
+                    .WithGradient(gradient)
+                    .WithFillCanvas();
 
                 // Apply module shape if a non-default shape is selected
                 rmqrData = ClassBarcodes.cQRCodeModuleShape switch
                 {
-                    "Rounded" => rmqrData.WithModuleShape(RoundedRectangleModuleShape.Default, sizePercent: ClassBarcodes.nQRCodeModuleSizePercent / 100.0f),
-                    "Circle" => rmqrData.WithModuleShape(CircleModuleShape.Default, sizePercent: ClassBarcodes.nQRCodeModuleSizePercent / 100.0f),
-                    _ => rmqrData.WithModuleShape(RectangleModuleShape.Default, sizePercent: ClassBarcodes.nQRCodeModuleSizePercent / 100.0f),
+                    "Rounded" => rmqrData.WithModuleShape(RoundedRectangleModuleShape.Default, moduleScalePercent: ClassBarcodes.nQRCodeModuleSizePercent),
+                    "Circle" => rmqrData.WithModuleShape(CircleModuleShape.Default, moduleScalePercent: ClassBarcodes.nQRCodeModuleSizePercent),
+                    _ => rmqrData.WithModuleShape(RectangleModuleShape.Default, moduleScalePercent: ClassBarcodes.nQRCodeModuleSizePercent),
+                };
+
+                rmqrData = ClassBarcodes.cQRCodeModuleShape switch
+                {
+                    "Rounded" => rmqrData.WithFinderPatternShape(RoundedRectangleFinderPatternShape.Default),
+                    "Circle" => rmqrData.WithFinderPatternShape(CircleFinderPatternShape.Default),
+                    _ => rmqrData.WithFinderPatternShape(RectangleFinderPatternShape.Default),
                 };
             }
 
             // Create a Micro QR code with custom styling
             else if (ClassBarcodes.cQRCodeType == ClassBarcodes.cBarcode_ART_MICRO_QR_CODE)
             {
-                microQrData = new MicroQRCodeImageBuilder(text)
-                    .WithErrorCorrection(MicroQREccLevel.M)
-                    .WithColors(codeColor: SKColor.Parse(ClassBarcodes.cCodeColorFgArtQRCode),
-                                backgroundColor: SKColor.Parse(ClassBarcodes.cCodeColorBgArtQRCode),
-                                clearColor: SKColors.Transparent)
-                    .WithGradient(gradient);
+                microQrData = new MicroQRCodeImageBuilder(text, MicroQREccLevel.M, new MicroQRCodeGeneratorOptions
+                {
+                    QuietZoneSize = ClassBarcodes.bBarcodeWithCircle ? ClassBarcodes.nQRCodeQuietZoneSizeCircle : ClassBarcodes.nQRCodeQuietZoneSize2,
+                    Segmentation = MicroQRSegmentation.Single,
+                })
+                    .WithColors(SKColor.Parse(ClassBarcodes.cCodeColorFgArtQRCode), SKColor.Parse(ClassBarcodes.cCodeColorBgArtQRCode))
+                    .WithClearColor(SKColors.Transparent)
+                    .WithGradient(gradient)
+                    .WithFillCanvas();
 
                 // Only apply size if the user has not selected a variable size (to avoid overriding the variable size setting)
                 if (!ClassBarcodes.bQRCodeSizeVariable)
@@ -237,27 +247,32 @@ namespace BarcodeGenerator
                 // Apply module shape if a non-default shape is selected
                 microQrData = ClassBarcodes.cQRCodeModuleShape switch
                 {
-                    "Rounded" => microQrData.WithModuleShape(RoundedRectangleModuleShape.Default, sizePercent: ClassBarcodes.nQRCodeModuleSizePercent / 100.0f),
-                    "Circle" => microQrData.WithModuleShape(CircleModuleShape.Default, sizePercent: ClassBarcodes.nQRCodeModuleSizePercent / 100.0f),
-                    _ => microQrData.WithModuleShape(RectangleModuleShape.Default, sizePercent: ClassBarcodes.nQRCodeModuleSizePercent / 100.0f),
+                    "Rounded" => microQrData.WithModuleShape(RoundedRectangleModuleShape.Default, moduleScalePercent: ClassBarcodes.nQRCodeModuleSizePercent),
+                    "Circle" => microQrData.WithModuleShape(CircleModuleShape.Default, moduleScalePercent: ClassBarcodes.nQRCodeModuleSizePercent),
+                    _ => microQrData.WithModuleShape(RectangleModuleShape.Default, moduleScalePercent: ClassBarcodes.nQRCodeModuleSizePercent),
                 };
 
-                // Apply quiet zone size based on whether the QR code is drawn with a circle or not
-                microQrData = ClassBarcodes.bBarcodeWithCircle
-                    ? microQrData.WithQuietZone(ClassBarcodes.nQRCodeQuietZoneSizeCircle)
-                    : microQrData.WithQuietZone(ClassBarcodes.nQRCodeQuietZoneSize2); ;
+                microQrData = ClassBarcodes.cQRCodeModuleShape switch
+                {
+                    "Rounded" => microQrData.WithFinderPatternShape(RoundedRectangleFinderPatternShape.Default),
+                    "Circle" => microQrData.WithFinderPatternShape(CircleFinderPatternShape.Default),
+                    _ => microQrData.WithFinderPatternShape(RectangleFinderPatternShape.Default),
+                };
             }
 
             // Create a standard QR code with custom styling
             else
             {
-                standardQrData = new QRCodeImageBuilder(text)
-                    .WithErrorCorrection(ECCLevel.H)
-                    .WithColors(codeColor: SKColor.Parse(ClassBarcodes.cCodeColorFgArtQRCode),
-                                backgroundColor: SKColor.Parse(ClassBarcodes.cCodeColorBgArtQRCode),
-                                clearColor: SKColors.Transparent)
+                standardQrData = new QRCodeImageBuilder(text, QREccLevel.H, new QRCodeGeneratorOptions
+                {
+                    QuietZoneSize = ClassBarcodes.bBarcodeWithCircle ? ClassBarcodes.nQRCodeQuietZoneSizeCircle : ClassBarcodes.nQRCodeQuietZoneSize,
+                    Segmentation = QRSegmentation.Single,
+                })
+                    .WithColors(SKColor.Parse(ClassBarcodes.cCodeColorFgArtQRCode), SKColor.Parse(ClassBarcodes.cCodeColorBgArtQRCode))
+                    .WithClearColor(SKColors.Transparent)
                     .WithGradient(gradient)
-                    .WithIcon(icon);
+                    .WithIcon(icon)
+                    .WithFillCanvas();
 
                 // Only apply size if the user has not selected a variable size (to avoid overriding the variable size setting)
                 if (!ClassBarcodes.bQRCodeSizeVariable)
@@ -268,9 +283,9 @@ namespace BarcodeGenerator
                 // Apply module shape if a non-default shape is selected
                 standardQrData = ClassBarcodes.cQRCodeModuleShape switch
                 {
-                    "Rounded" => standardQrData.WithModuleShape(RoundedRectangleModuleShape.Default, sizePercent: ClassBarcodes.nQRCodeModuleSizePercent / 100.0f),
-                    "Circle" => standardQrData.WithModuleShape(CircleModuleShape.Default, sizePercent: ClassBarcodes.nQRCodeModuleSizePercent / 100.0f),
-                    _ => standardQrData.WithModuleShape(RectangleModuleShape.Default, sizePercent: ClassBarcodes.nQRCodeModuleSizePercent / 100.0f),
+                    "Rounded" => standardQrData.WithModuleShape(RoundedRectangleModuleShape.Default, moduleScalePercent: ClassBarcodes.nQRCodeModuleSizePercent),
+                    "Circle" => standardQrData.WithModuleShape(CircleModuleShape.Default, moduleScalePercent: ClassBarcodes.nQRCodeModuleSizePercent),
+                    _ => standardQrData.WithModuleShape(RectangleModuleShape.Default, moduleScalePercent: ClassBarcodes.nQRCodeModuleSizePercent),
                 };
 
                 // Apply finder pattern shape independently from module shape
@@ -281,11 +296,6 @@ namespace BarcodeGenerator
                     "RoundedCircle" => standardQrData.WithFinderPatternShape(RoundedRectangleCircleFinderPatternShape.Default),
                     _ => standardQrData.WithFinderPatternShape(RectangleFinderPatternShape.Default),
                 };
-
-                // Apply quiet zone size based on whether the QR code is drawn with a circle or not
-                standardQrData = ClassBarcodes.bBarcodeWithCircle
-                    ? standardQrData.WithQuietZone(ClassBarcodes.nQRCodeQuietZoneSizeCircle)
-                    : standardQrData.WithQuietZone(ClassBarcodes.nQRCodeQuietZoneSize); ;
 
                 // Apply a version if the user has selected a specific version (to avoid overriding the variable version setting)
                 //int nQRCodeVersion = -1;    // Default to -1 (automatic version selection) else 1 to 40 (specific version)
@@ -375,12 +385,8 @@ namespace BarcodeGenerator
                 }
             }
 
-            // Dispose of the logo and icon to free resources
+            // Dispose of the logo bitmap to free resources
             logo?.Dispose();
-            if (icon is IDisposable d)
-            {
-                d.Dispose();
-            }
 
             // If a background image was selected, composite the QR code on top of the background on a background thread
             if (fileBackground != null)

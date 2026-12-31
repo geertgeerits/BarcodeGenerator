@@ -15,7 +15,7 @@
  *                NuGet Package: ZXingCpp by Axxel - https://github.com/zxing-cpp/zxing-cpp ; https://www.nuget.org/packages/ZXingCpp#readme-body-tab ;https://www.nuget.org/packages/ZXingCpp
  *                NuGet Package: QRCoder by Raffael Herrmann, Shane Krueger - https://github.com/Shane32/QRCoder - https://github.com/Shane32/QRCoder/wiki
  *                NuGet Package: SkiaSharp by Microsoft - https://github.com/mono/SkiaSharp
- *                NuGet Package: SkiaSharp.QrCode by Ikiru Yoshizaki - https://github.com/guitarrapc/FeatherQR - https://github.com/guitarrapc/FeatherQR/releases
+ *                NuGet Package: FeatherQR.SkiaSharp by guitarrapc - https://github.com/guitarrapc/FeatherQR
  *                NuGet Package: BarcodeScanner.Native.Maui by Alen Friščić - https://github.com/afriscic/BarcodeScanning.Native.Maui
  *                //NuGet Package: Solidsoft.Reply.Gs1DigitalLinkLib by cnayoung - https://github.com/Solidsoft-Reply/Gs1DigitalLinkLib
  *                NuGet Package: Sentry.Maui - https://sentry.io ; https://geerits.sentry.io/issues/ ; https://www.youtube.com/watch?v=9-50zH8fqYA
@@ -889,12 +889,12 @@ namespace BarcodeGenerator
                 // For testing crashes - DivideByZeroException
                 //int divByZero = 51 / int.Parse("0");
 
-                // Generate the Art QR code using the ClassArtQRCode class, which uses the SkiaSharp.QrCode library
+                // Generate the Art QR code using the ClassArtQRCode class, which uses FeatherQR
                 if (selectedName == ClassBarcodes.cBarcode_ART_QR_CODE || selectedName == ClassBarcodes.cBarcode_ART_MICRO_QR_CODE || selectedName == ClassBarcodes.cBarcode_ART_RMQR_CODE)
                 {
                     ClassBarcodes.cQRCodeType = selectedName;
 
-                    // Generate the Art QR code using the ClassArtQRCode class, which uses the SkiaSharp.QrCode library
+                    // Generate the Art QR code using the ClassArtQRCode class, which uses FeatherQR
                     ImageSource? qrImage = await ClassArtQRCode.GenerateArtQrCodeAsync(cTextToCode);
                     imgQrCodeImage.Source = qrImage;
 
@@ -914,7 +914,7 @@ namespace BarcodeGenerator
                     }
                 }
 
-                // Generate the QR code with an image using the SkiaSharp.QrCode library
+                // Generate the QR code with an image using FeatherQR
                 else if (selectedName == ClassBarcodes.cBarcode_QR_CODE_IMAGE)
                 {
                     ClassBarcodes.cQRCodeType = selectedName;
@@ -929,7 +929,7 @@ namespace BarcodeGenerator
                     }
                 }
 
-                // Generate the QR code using the SkiaSharp.QrCode library
+                // Generate the QR code using FeatherQR
                 else if (selectedName == ClassBarcodes.cBarcode_QR_CODE)
                 {
                     ClassBarcodes.cQRCodeType = selectedName;
@@ -950,7 +950,7 @@ namespace BarcodeGenerator
                     }
                 }
 
-                // Generate the Micro QR code using the SkiaSharp.QrCode library
+                // Generate the Micro QR code using FeatherQR
                 else if (selectedName == ClassBarcodes.cBarcode_MICRO_QR_CODE)
                 {
                     ClassBarcodes.cQRCodeType = selectedName;
@@ -971,7 +971,7 @@ namespace BarcodeGenerator
                     }
                 }
 
-                // Generate the rMQR code using the SkiaSharp.QrCode library
+                // Generate the rMQR code using FeatherQR
                 else if (selectedName == ClassBarcodes.cBarcode_RMQR_CODE)
                 {
                     ClassBarcodes.cQRCodeType = selectedName;

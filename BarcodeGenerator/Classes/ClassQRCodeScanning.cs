@@ -1,9 +1,10 @@
 ﻿// Scanning Micro QR code and Rectangular QR code are not yet supported by the Android, iOS and Windows native libraries,
-// but can be implemented with the SkiaSharp.QrCode decoder.
-// https://www.nuget.org/packages/SkiaSharp.QrCode/1.2.0#decoders
+// but can be implemented with the FeatherQR.SkiaSharp decoder.
+// https://www.nuget.org/packages/FeatherQR.SkiaSharp/2.0.0
 
+using FeatherQR;
+using FeatherQR.SkiaSharp;
 using SkiaSharp;
-using SkiaSharp.QrCode;
 
 namespace BarcodeGenerator
 {

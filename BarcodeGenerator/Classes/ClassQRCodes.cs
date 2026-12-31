@@ -1,10 +1,8 @@
 ﻿// https://github.com/guitarrapc/FeatherQR
 
+using FeatherQR;
+using FeatherQR.SkiaSharp;
 using SkiaSharp;
-using SkiaSharp.QrCode;
-using SkiaSharp.QrCode.Image;
-//using FeatherQR;
-//using FeatherQR.SkiaSharp;
 
 namespace BarcodeGenerator
 {
@@ -31,20 +29,20 @@ namespace BarcodeGenerator
             try
             {
                 // Generate the QR code
-                QRCodeImageBuilder QrData = new QRCodeImageBuilder(text)
-                    .WithErrorCorrection(ECCLevel.M)
-                    .WithColors(codeColor: ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorFg), backgroundColor: ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorBg), clearColor: SKColors.Transparent);
+                QRCodeImageBuilder QrData = new QRCodeImageBuilder(text, QREccLevel.M, new QRCodeGeneratorOptions
+                {
+                    QuietZoneSize = ClassBarcodes.bBarcodeWithCircle ? ClassBarcodes.nQRCodeQuietZoneSizeCircle : ClassBarcodes.nQRCodeQuietZoneSize,
+                    Segmentation = QRSegmentation.Single,
+                })
+                    .WithColors(ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorFg), ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorBg))
+                    .WithClearColor(SKColors.Transparent)
+                    .WithFillCanvas();
 
                 // Only apply size if the user has not selected a variable size (to avoid overriding the variable size setting)
                 if (!ClassBarcodes.bQRCodeSizeVariable)
                 {
                     QrData = QrData.WithSize(ClassBarcodes.nQRCodeSizePixels, ClassBarcodes.nQRCodeSizePixels);
                 }
-
-                // Apply quiet zone size based on whether the QR code is drawn with a circle or not
-                QrData = ClassBarcodes.bBarcodeWithCircle
-                    ? QrData.WithQuietZone(ClassBarcodes.nQRCodeQuietZoneSizeCircle)
-                    : QrData.WithQuietZone(ClassBarcodes.nQRCodeQuietZoneSize);
 
                 // Generate the QR code as a PNG byte array and SVG string
                 byte[] pngBytes = QrData.ToByteArray();
@@ -85,20 +83,20 @@ namespace BarcodeGenerator
             try
             {
                 // Generate the Micro QR code
-                MicroQRCodeImageBuilder QrData = new MicroQRCodeImageBuilder(text)
-                    .WithErrorCorrection(MicroQREccLevel.M)
-                    .WithColors(codeColor: ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorFg), backgroundColor: ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorBg), clearColor: SKColors.Transparent);
+                MicroQRCodeImageBuilder QrData = new MicroQRCodeImageBuilder(text, MicroQREccLevel.M, new MicroQRCodeGeneratorOptions
+                {
+                    QuietZoneSize = ClassBarcodes.bBarcodeWithCircle ? ClassBarcodes.nQRCodeQuietZoneSizeCircle : ClassBarcodes.nQRCodeQuietZoneSize2,
+                    Segmentation = MicroQRSegmentation.Single,
+                })
+                    .WithColors(ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorFg), ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorBg))
+                    .WithClearColor(SKColors.Transparent)
+                    .WithFillCanvas();
 
                 // Only apply size if the user has not selected a variable size (to avoid overriding the variable size setting)
                 if (!ClassBarcodes.bQRCodeSizeVariable)
                 {
                     QrData = QrData.WithSize(ClassBarcodes.nQRCodeSizePixels, ClassBarcodes.nQRCodeSizePixels);
                 }
-
-                // Apply quiet zone size based on whether the QR code is drawn with a circle or not
-                QrData = ClassBarcodes.bBarcodeWithCircle
-                    ? QrData.WithQuietZone(ClassBarcodes.nQRCodeQuietZoneSizeCircle)
-                    : QrData.WithQuietZone(ClassBarcodes.nQRCodeQuietZoneSize2);
 
                 // Generate the QR code as a PNG byte array and SVG string
                 byte[] pngBytes = QrData.ToByteArray();
@@ -139,21 +137,23 @@ namespace BarcodeGenerator
             try
             {
                 // Generate the rMQR code as a PNG byte array
-                RmQRCodeImageBuilder QrData = new RmQRCodeImageBuilder(text)
-                    .WithErrorCorrection(RmQREccLevel.M)
-                    .WithColors(codeColor: ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorFg), backgroundColor: ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorBg), clearColor: SKColors.Transparent)
-                    .WithQuietZone(ClassBarcodes.nQRCodeQuietZoneSize2);
-
-                // Apply symbol height, the width is selected automatically
-                QrData = ClassBarcodes.nQRCodeSizeModulesHeight switch
+                RmQRCodeImageBuilder QrData = new RmQRCodeImageBuilder(text, RmQREccLevel.M, new RmQRCodeGeneratorOptions
                 {
-                    7 => QrData.WithHeight(RmQRHeight.H7),
-                    11 => QrData.WithHeight(RmQRHeight.H11),
-                    13 => QrData.WithHeight(RmQRHeight.H13),
-                    15 => QrData.WithHeight(RmQRHeight.H15),
-                    17 => QrData.WithHeight(RmQRHeight.H17),
-                    _ => QrData.WithHeight(RmQRHeight.H9),
-                };
+                    QuietZoneSize = ClassBarcodes.nQRCodeQuietZoneSize2,
+                    Segmentation = RmQRSegmentation.Single,
+                    Height = ClassBarcodes.nQRCodeSizeModulesHeight switch
+                    {
+                        7 => RmQRHeight.H7,
+                        11 => RmQRHeight.H11,
+                        13 => RmQRHeight.H13,
+                        15 => RmQRHeight.H15,
+                        17 => RmQRHeight.H17,
+                        _ => RmQRHeight.H9,
+                    },
+                })
+                    .WithColors(ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorFg), ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorBg))
+                    .WithClearColor(SKColors.Transparent)
+                    .WithFillCanvas();
 
                 // Generate the QR code as a PNG byte array and SVG string
                 byte[] pngBytes = QrData.ToByteArray();

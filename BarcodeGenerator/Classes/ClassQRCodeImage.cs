@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Maui.Extensions;
+using FeatherQR;
+using FeatherQR.SkiaSharp;
 using SkiaSharp;
-using SkiaSharp.QrCode;
-using SkiaSharp.QrCode.Image;
 
 namespace BarcodeGenerator
 {
@@ -33,10 +33,14 @@ namespace BarcodeGenerator
 
             try
             {
-                standardQrData = new QRCodeImageBuilder(text)
-                    .WithErrorCorrection(ECCLevel.H)
-                    .WithColors(codeColor: ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorFg), backgroundColor: ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorBg), clearColor: SKColors.Transparent)
-                    .WithQuietZone(ClassBarcodes.nQRCodeQuietZoneSize);
+                standardQrData = new QRCodeImageBuilder(text, QREccLevel.H, new QRCodeGeneratorOptions
+                {
+                    QuietZoneSize = ClassBarcodes.nQRCodeQuietZoneSize,
+                    Segmentation = QRSegmentation.Single,
+                })
+                    .WithColors(ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorFg), ClassColors.SkColorFromHex(ClassBarcodes.cCodeColorBg))
+                    .WithClearColor(SKColors.Transparent)
+                    .WithFillCanvas();
 
                 // Only apply size if the user has not selected a variable size (to avoid overriding the variable size setting)
                 if (!ClassBarcodes.bQRCodeSizeVariable)

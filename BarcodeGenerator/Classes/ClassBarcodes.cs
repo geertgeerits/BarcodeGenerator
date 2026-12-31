@@ -297,7 +297,7 @@
         }
 
         /// <summary>
-        /// Put the generator barcode formats in a List string using the ZXing, QRCoder and SkiaSharp.QrCode library for all platforms
+        /// Put the generator barcode formats in a List string using the ZXing, QRCoder and FeatherQR libraries for all platforms
         /// </summary>
         /// <returns></returns>
         internal static List<string> GetFormatCodeListGenerator_ZX() => [.. new List<string>
@@ -330,7 +330,7 @@
             .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)];
 
         /// <summary>
-        /// Put the generator barcode formats in a List string using the ZXing, QRCoder and SkiaSharp.QrCode library for Windows
+        /// Put the generator barcode formats in a List string using the ZXing, QRCoder and FeatherQR libraries for Windows
         /// </summary>
         /// <returns></returns>
         internal static List<string> GetFormatCodeListGenerator_ZX_Windows() => [.. new List<string>
@@ -829,7 +829,7 @@
    https://www.bing.com/search?q=list+of+qr+code+versions&form=ANNTH1&refig=2576c2e7f9064eadf2fc0e43b8c0e8d6&pc=U531&adppc=EDGEESS
    _____________________________________________________________________________________________________________ */
 
-/*RmQRHeight is an enum from the SkiaSharp.QrCode library that selects a fixed Rectangular Micro QR (rMQR) symbol height in modules. RmQRHeight.H9 means "9 modules high" — the generator fixes the height to 9 modules and automatically chooses a compatible width (within the allowed widths for that height).
+/*RmQRHeight is an enum from FeatherQR that selects a fixed Rectangular Micro QR (rMQR) symbol height in modules. RmQRHeight.H9 means "9 modules high" — the generator fixes the height to 9 modules and automatically chooses a compatible width (within the allowed widths for that height).
 Other enum members (from the library) are:
 
 •	H7 = 7
