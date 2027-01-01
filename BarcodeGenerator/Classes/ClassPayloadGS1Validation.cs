@@ -104,11 +104,14 @@ namespace BarcodeGenerator
             {
                 Debug.WriteLine($"AI: {kvp.Key}, Value: {kvp.Value}, Value length: {kvp.Value.Length}");
 
+                // Get the GS1 application identifier data for validation based on the provided key
+                GS1AIData aiData = GetGS1ApplicationIdentifierData(kvp.Key);
+
                 // For validation without the validation in 'IsValidGS1IdentifierPart2Async',
                 // comment out the line below and uncomment 'bIsValid = true;'. This is useful for testing and debugging purposes.
                 // To enable the validation in 'IsValidGS1IdentifierPart2Async', uncomment the line below
                 // and comment out 'bIsValid = true;'.
-                bIsValid &= await IsValidGS1IdentifierPart2Async(editor, kvp.Key, kvp.Value);
+                bIsValid &= await IsValidGS1IdentifierPart2Async(aiData, editor, kvp.Key, kvp.Value);
                 //bIsValid = true;
 
                 // If the GS1 identifier is not valid, display an error message and return false to indicate that the validation failed
@@ -116,7 +119,7 @@ namespace BarcodeGenerator
                 {
                     await Application.Current!.Windows[0].Page!.DisplayAlertAsync(
                         CodeLang.ErrorTitle_Text,
-                        $"{CodeLang.GS1ApplicationIdentifier_Text} {kvp.Key} - {GetKnownGs1AppIDValue(kvp.Key)} - {GetKnownGs1ValuePattern(kvp.Key)}\n\n{GetKnownGs1AppIDValueFromLangResource(kvp.Key)}.\n\n{cErrorMessage}",
+                        $"{CodeLang.GS1ApplicationIdentifier_Text} {kvp.Key} - {aiData.Title} - {aiData.Format}\n\n{GetKnownGs1AppIDValueFromLangResource(kvp.Key)}.\n\n{cErrorMessage}",
                         CodeLang.ButtonClose_Text);
 
                     _ = editor.Focus();
@@ -145,14 +148,11 @@ namespace BarcodeGenerator
         }
 
         /// <summary>
-        /// Load the GS1 application identifier data for validation based on the provided key and value
+        /// Get the GS1 application identifier data for validation based on the provided key and value
         /// </summary>
-        /// <param name="editor">The editor associated with the identifier data.</param>
         /// <param name="cKey">The GS1 application identifier.</param>
-        /// <param name="cValue">The value associated with the application identifier.</param>
-        /// <returns>A task that represents the asynchronous operation. The task result is <see langword="true"/> when the
-        /// identifier value is valid; otherwise, <see langword="false"/>.</returns>
-        private static async Task<bool> IsValidGS1IdentifierPart2Async(Editor editor, string cKey, string cValue)
+        /// <returns>The <see cref="GS1AIData"/> associated with the provided key.</returns>
+        internal static GS1AIData GetGS1ApplicationIdentifierData(string cKey)
         {
             GS1AIData aiData = cKey switch
             {
@@ -384,12 +384,10 @@ namespace BarcodeGenerator
                 "8043" => GS1AIData.Ai_8043,
                 "8110" => GS1AIData.Ai_8110,
                 "8111" => GS1AIData.Ai_8111,
-                "8112" => GS1AIData.Ai_8112,
-                _ => GS1AIData.Ai_01
+                _ => GS1AIData.Ai_8112
             };
 
-            // Validate the GS1 identifier value for the specified application identifier
-            return await IsValidGS1IdentifierPart3Async(aiData, editor, cKey, cValue);
+            return aiData;
         }
 
         /// <summary>
@@ -400,7 +398,7 @@ namespace BarcodeGenerator
         /// <param name="cKey"></param>
         /// <param name="cValue"></param>
         /// <returns></returns>
-        private static async Task<bool> IsValidGS1IdentifierPart3Async(GS1AIData data, Editor editor, string cKey, string cValue)
+        private static async Task<bool> IsValidGS1IdentifierPart2Async(GS1AIData data, Editor editor, string cKey, string cValue)
         {
             // Variables
             string gs1Identifier = editor.Text;
@@ -409,7 +407,7 @@ namespace BarcodeGenerator
             // Check if the key in the GS1 identifier exists in the array of valid keys
             if (!IsKnownGs1AppID(cKey))
             {
-                cErrorMessage = CodeLang.ErrorGS1AppIDInvalid_Text;
+                cErrorMessage = CodeLang.ErrorGS1IdentifierInvalid_Text;
                 return false;
             }
 
@@ -700,16 +698,16 @@ namespace BarcodeGenerator
             return value ?? string.Empty;
         }
 
-        /// <summary>
-        /// Get the pattern of the provided application identifier(AI) and return the value from the predefined list of known
-        /// GS1 Application Identifiers (AIs). If the AI is not found, return an empty string.
-        /// </summary>
-        /// <param name="cAppId"></param>
-        /// <returns></returns>
-        internal static string GetKnownGs1ValuePattern(string cAppId)
-        {
-            return ClassLoadDataFromFile._knownGs1ValuePatterns.TryGetValue(cAppId, out string? value) ? value : string.Empty;
-        }
+        ///// <summary>
+        ///// Get the pattern of the provided application identifier(AI) and return the value from the predefined list of known
+        ///// GS1 Application Identifiers (AIs). If the AI is not found, return an empty string.
+        ///// </summary>
+        ///// <param name="cAppId"></param>
+        ///// <returns></returns>
+        //internal static string GetKnownGs1ValuePattern(string cAppId)
+        //{
+        //    return ClassLoadDataFromFile._knownGs1ValuePatterns.TryGetValue(cAppId, out string? value) ? value : string.Empty;
+        //}
 
         /// <summary>
         /// Get the length of the IBAN code for a country code and return the value from the predefined list of known country codes

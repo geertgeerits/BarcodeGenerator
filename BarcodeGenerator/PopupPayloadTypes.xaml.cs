@@ -461,9 +461,11 @@ namespace BarcodeGenerator
                     ? appIdMatches[appIdMatches.Count - 1].Groups[1].Value
                     : string.Empty;
 
+                GS1AIData cData = ClassPayloadGS1Validation.GetGS1ApplicationIdentifierData(cAppId);
+
                 await Application.Current!.Windows[0].Page!.DisplayAlertAsync(
                     CodeLang.GS1ApplicationIdentifier_Text,
-                    $"{cAppId} - {ClassPayloadGS1Validation.GetKnownGs1AppIDValue(cAppId)} - {ClassPayloadGS1Validation.GetKnownGs1ValuePattern(cAppId)}\n\n{ClassPayloadGS1Validation.GetKnownGs1AppIDValueFromLangResource(cAppId)}",
+                    $"{cAppId} - {cData.Title} - {cData.Format}\n\n{ClassPayloadGS1Validation.GetKnownGs1AppIDValueFromLangResource(cAppId)}",
                     CodeLang.ButtonClose_Text);
             }
         }
