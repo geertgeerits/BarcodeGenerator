@@ -9,15 +9,15 @@ namespace BarcodeGenerator
         private static readonly string _DIGIT = "0123456789";
         private static readonly string _UPPERALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         private static readonly string _LOWERALPHA = "abcdefghijklmnopqrstuvwxyz";
-        private static readonly string _YSYMBOL = "-#/";
-        private static readonly string _ZSYMBOL = "-_=";
+        //private static readonly string _YSYMBOL = "-#/";
+        //private static readonly string _ZSYMBOL = "-_=";
         private static readonly string _XSYMBOL = "\"-._!%&+,/*[]';:<>=?";
 
         // 39-character subset of ISO/IEC 646 (for GS1 identifiers) - YCHAR = DIGIT / UPPERALPHA / YSYMBOL 
-        private static readonly string _YCHAR_39CharacterSubset = _DIGIT + _UPPERALPHA + _YSYMBOL;
+        //private static readonly string _YCHAR_39CharacterSubset = _DIGIT + _UPPERALPHA + _YSYMBOL;
 
         // 64-character subset of ISO/IEC 646 (for GS1 identifiers) - ZCHAR = DIGIT / UPPERALPHA / LOWERALPHA / ZSYMBOL
-        private static readonly string _ZCHAR_64CharacterSubset = _DIGIT + _UPPERALPHA + _LOWERALPHA + _ZSYMBOL;
+        //private static readonly string _ZCHAR_64CharacterSubset = _DIGIT + _UPPERALPHA + _LOWERALPHA + _ZSYMBOL;
 
         // 82-character subset of ISO/IEC 646 (for GS1 identifiers) - XCHAR = DIGIT / UPPERALPHA / LOWERALPHA / XSYMBOL
         private static readonly string _XCHAR_82CharacterSubset = _DIGIT + _UPPERALPHA + _LOWERALPHA + _XSYMBOL;
@@ -35,11 +35,11 @@ namespace BarcodeGenerator
         internal static string cErrorMessage = string.Empty;
 
         // App IDs that are allowed to appear only once in the GS1 identifier
-        private static readonly List<string> listAllowedOnce = [ "(310", "(320", "(356", "(357", "(311", "(321", "(322", "(323",
-            "(312", "(324", "(325", "(326", "(313", "(327", "(328", "(329", "(314", "(350", "(351", "(352", "(315", "(316", "(360",
-            "(361", "(364", "(365", "(366", "(337", "(330", "(340", "(331", "(341", "(342", "(343", "(332", "(344", "(345", "(346",
-            "(333", "(347", "(348", "(349", "(334", "(353", "(354", "(355", "(335", "(336", "(362", "(363", "(367", "(368", "(369",
-            "(390", "(391", "(392", "(393", "(394", "(395" ];
+        //private static readonly List<string> listAllowedOnce = [ "(310", "(320", "(356", "(357", "(311", "(321", "(322", "(323",
+        //    "(312", "(324", "(325", "(326", "(313", "(327", "(328", "(329", "(314", "(350", "(351", "(352", "(315", "(316", "(360",
+        //    "(361", "(364", "(365", "(366", "(337", "(330", "(340", "(331", "(341", "(342", "(343", "(332", "(344", "(345", "(346",
+        //    "(333", "(347", "(348", "(349", "(334", "(353", "(354", "(355", "(335", "(336", "(362", "(363", "(367", "(368", "(369",
+        //    "(390", "(391", "(392", "(393", "(394", "(395" ];
 
         /// <summary>
         /// Splits the GS1 identifier into key-value pairs, where the key is surrounded by and left parenthesis and
@@ -636,11 +636,11 @@ namespace BarcodeGenerator
                 return false;
             }
 
-            // Check if the GS1 identifier has any application identifiers from the list 'listAllowedOnce' appearing more than once
-            if (!CountOccurrencesAppId(gs1Identifier))
-            {
-                return false;
-            }
+            //// Check if the GS1 identifier has any application identifiers from the list 'listAllowedOnce' appearing more than once
+            //if (!CountOccurrencesAppId(gs1Identifier))
+            //{
+            //    return false;
+            //}
 
             return true;
         }
@@ -969,67 +969,67 @@ namespace BarcodeGenerator
             return bIsValid;
         }
 
-        /// <summary>
-        /// Validates whether a string represents a date in the `yyMMdd` format using the invariant culture.
-        /// </summary>
-        /// <remarks>Parsing uses `DateTime.TryParseExact` with `DateTimeStyles.None`. When validation
-        /// fails, `cErrorMessage` is set to `CodeLang.ErrorGS1DateInvalid_Text`.</remarks>
-        /// <param name="input">Text to validate as a date in `yyMMdd` format.</param>
-        /// <param name="format">The date format to validate against.</param>
-        /// <returns>`true` if `input` is a valid date in `yyMMdd` format; otherwise, `false`.</returns>
-        private static bool IsDate(string input, string format)
-        {
-            if (string.IsNullOrWhiteSpace(input))
-            {
-                return false;
-            }
+        ///// <summary>
+        ///// Validates whether a string represents a date in the `yyMMdd` format using the invariant culture.
+        ///// </summary>
+        ///// <remarks>Parsing uses `DateTime.TryParseExact` with `DateTimeStyles.None`. When validation
+        ///// fails, `cErrorMessage` is set to `CodeLang.ErrorGS1DateInvalid_Text`.</remarks>
+        ///// <param name="input">Text to validate as a date in `yyMMdd` format.</param>
+        ///// <param name="format">The date format to validate against.</param>
+        ///// <returns>`true` if `input` is a valid date in `yyMMdd` format; otherwise, `false`.</returns>
+        //private static bool IsDate(string input, string format)
+        //{
+        //    if (string.IsNullOrWhiteSpace(input))
+        //    {
+        //        return false;
+        //    }
 
-            // Try parsing with exact format "yyMMdd"
-            bool bIsValid = DateTime.TryParseExact(
-                input,
-                format,
-                CultureInfo.InvariantCulture,
-                DateTimeStyles.None,
-                out _ // discard parsed DateTime
-            );
+        //    // Try parsing with exact format "yyMMdd"
+        //    bool bIsValid = DateTime.TryParseExact(
+        //        input,
+        //        format,
+        //        CultureInfo.InvariantCulture,
+        //        DateTimeStyles.None,
+        //        out _ // discard parsed DateTime
+        //    );
 
-            if (!bIsValid)
-            {
-                cErrorMessage = CodeLang.ErrorGS1DateInvalid_Text;
-            }
+        //    if (!bIsValid)
+        //    {
+        //        cErrorMessage = CodeLang.ErrorGS1DateInvalid_Text;
+        //    }
 
-            return bIsValid;
-        }
+        //    return bIsValid;
+        //}
 
-        /// <summary>
-        /// Validate if a string is a time in the specified format
-        /// </summary>
-        /// <param name="input"></param>
-        /// <param name="format"></param>
-        /// <returns></returns>
-        private static bool IsTime(string input, string format)
-        {
-            if (string.IsNullOrWhiteSpace(input))
-            {
-                return false;
-            }
+        ///// <summary>
+        ///// Validate if a string is a time in the specified format
+        ///// </summary>
+        ///// <param name="input"></param>
+        ///// <param name="format"></param>
+        ///// <returns></returns>
+        //private static bool IsTime(string input, string format)
+        //{
+        //    if (string.IsNullOrWhiteSpace(input))
+        //    {
+        //        return false;
+        //    }
 
-            // Try parsing with exact format "HHmm"
-            bool bIsValid = DateTime.TryParseExact(
-                input,
-                format,
-                CultureInfo.InvariantCulture,
-                DateTimeStyles.None,
-                out _ // discard parsed DateTime
-            );
+        //    // Try parsing with exact format "HHmm"
+        //    bool bIsValid = DateTime.TryParseExact(
+        //        input,
+        //        format,
+        //        CultureInfo.InvariantCulture,
+        //        DateTimeStyles.None,
+        //        out _ // discard parsed DateTime
+        //    );
 
-            if (!bIsValid)
-            {
-                cErrorMessage = CodeLang.ErrorGS1TimeInvalid_Text;
-            }
+        //    if (!bIsValid)
+        //    {
+        //        cErrorMessage = CodeLang.ErrorGS1TimeInvalid_Text;
+        //    }
 
-            return bIsValid;
-        }
+        //    return bIsValid;
+        //}
 
         /// <summary>
         /// Pad the value left with leading zeros
@@ -1225,36 +1225,36 @@ namespace BarcodeGenerator
             return false;
         }
 
-        /// <summary>
-        /// Check if the GS1 identifier has any application identifiers from the list 'listAllowedOnce' appearing more than once
-        /// </summary>
-        /// <param name="gs1Identifier"></param>
-        /// <returns></returns>
-        private static bool CountOccurrencesAppId(string gs1Identifier)
-        {
-            foreach (string appId in listAllowedOnce)
-            {
-                if (gs1Identifier.Contains(appId))
-                {
-                    int count = 0;
-                    int minIndex = gs1Identifier.IndexOf(appId, StringComparison.OrdinalIgnoreCase);
+        ///// <summary>
+        ///// Check if the GS1 identifier has any application identifiers from the list 'listAllowedOnce' appearing more than once
+        ///// </summary>
+        ///// <param name="gs1Identifier"></param>
+        ///// <returns></returns>
+        //private static bool CountOccurrencesAppId(string gs1Identifier)
+        //{
+        //    foreach (string appId in listAllowedOnce)
+        //    {
+        //        if (gs1Identifier.Contains(appId))
+        //        {
+        //            int count = 0;
+        //            int minIndex = gs1Identifier.IndexOf(appId, StringComparison.OrdinalIgnoreCase);
 
-                    while (minIndex != -1)
-                    {
-                        count++;
-                        minIndex = gs1Identifier.IndexOf(appId, minIndex + appId.Length, StringComparison.OrdinalIgnoreCase);
-                    }
+        //            while (minIndex != -1)
+        //            {
+        //                count++;
+        //                minIndex = gs1Identifier.IndexOf(appId, minIndex + appId.Length, StringComparison.OrdinalIgnoreCase);
+        //            }
 
-                    if (count > 1)
-                    {
-                        cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDAllowedOnce_Text, $"{appId}n)")}";
-                        return false;
-                    }
-                }
-            }
+        //            if (count > 1)
+        //            {
+        //                cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDAllowedOnce_Text, $"{appId}n)")}";
+        //                return false;
+        //            }
+        //        }
+        //    }
 
-            return true;
-        }
+        //    return true;
+        //}
     }
 }
 
