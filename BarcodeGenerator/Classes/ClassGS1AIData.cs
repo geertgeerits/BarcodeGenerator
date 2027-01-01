@@ -2784,9 +2784,9 @@
             Format = "X..34",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,34})",
             LengthMaximum = 34,
-            Mandatory = "415",
+            Mandatory = "8020 AND 415",        // ???
             DataAttribute = true,
-            ListMandatoryAppIdAND = ["(415)"]
+            ListMandatoryAppIdAND = ["(8020)", "(415)"]
         };
 
         internal static GS1AIData Ai_8008 { get; } = new()
