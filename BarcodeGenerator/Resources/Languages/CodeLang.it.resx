@@ -1180,4 +1180,7 @@ Per modificare le dimensioni del codice QR all'interno del cerchio, regola la zo
   <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
     <value>Il valore nella posizione {0} deve essere {1}.</value>
   </data>
+  <data name="ErrorGS1AppIDNotFound_Text" xml:space="preserve">
+    <value>Identificativo dell'applicazione {0} non trovato.</value>
+  </data>
 </root>

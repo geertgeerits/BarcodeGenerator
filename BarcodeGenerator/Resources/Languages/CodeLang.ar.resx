@@ -1181,4 +1181,7 @@
   <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
     <value>يجب أن تكون القيمة في الموضع {0} هي {1}.</value>
   </data>
+  <data name="ErrorGS1AppIDNotFound_Text" xml:space="preserve">
+    <value>لم يتم العثور على مُعرِّف التطبيق {0}.</value>
+  </data>
 </root>

@@ -1178,4 +1178,7 @@ Microsoft, Microsoft Store, Microsoft Store লোগো এবং Windows হ�
   <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
     <value>{0} অবস্থানে মান অবশ্যই {1} হতে হবে।</value>
   </data>
+  <data name="ErrorGS1AppIDNotFound_Text" xml:space="preserve">
+    <value>অ্যাপ্লিকেশন শনাক্তকারী {0} খুঁজে পাওয়া যায়নি।</value>
+  </data>
 </root>

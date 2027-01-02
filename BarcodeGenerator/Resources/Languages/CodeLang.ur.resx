@@ -1180,4 +1180,7 @@ Microsoft، Microsoft Store، Microsoft Store لوگو اور Windows Microsoft 
   <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
     <value>پوزیشن {0} کی قدر {1} ہونی چاہیے۔</value>
   </data>
+  <data name="ErrorGS1AppIDNotFound_Text" xml:space="preserve">
+    <value>ایپلیکیشن شناخت کنندہ {0} نہیں ملا۔</value>
+  </data>
 </root>

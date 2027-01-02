@@ -1181,4 +1181,7 @@ Microsoft、Microsoft Store、Microsoft Store 標誌和 Windows 是 Microsoft Co
   <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
     <value>位置 {0} 處的值必須為 {1}。</value>
   </data>
+  <data name="ErrorGS1AppIDNotFound_Text" xml:space="preserve">
+    <value>找不到應用程式識別碼 {0}。</value>
+  </data>
 </root>

@@ -1180,4 +1180,7 @@ Pas de 'quiet zone' (vrije ruimte) in de instellingen aan om de grootte van de Q
   <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
     <value>De waarde op positie {0} moet {1} zijn.</value>
   </data>
+  <data name="ErrorGS1AppIDNotFound_Text" xml:space="preserve">
+    <value>Applicatie-identificatie {0} niet gevonden.</value>
+  </data>
 </root>

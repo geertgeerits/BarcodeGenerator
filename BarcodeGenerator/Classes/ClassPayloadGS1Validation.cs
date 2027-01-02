@@ -401,7 +401,7 @@ namespace BarcodeGenerator
             // Check if the key in the GS1 identifier exists in the array of valid keys
             if (!IsKnownGs1AppID(cKey))
             {
-                cErrorMessage = CodeLang.ErrorGS1IdentifierInvalid_Text;
+                cErrorMessage = $"{string.Format(CodeLang.ErrorGS1AppIDNotFound_Text, cKey)}";
                 return false;
             }
 

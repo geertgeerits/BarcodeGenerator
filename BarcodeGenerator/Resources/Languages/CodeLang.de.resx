@@ -1179,4 +1179,7 @@ Um die Größe des QR-Codes innerhalb des Kreises zu ändern, passen Sie die Ruh
   <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
     <value>Der Wert an Position {0} muss {1} sein.</value>
   </data>
+  <data name="ErrorGS1AppIDNotFound_Text" xml:space="preserve">
+    <value>Anwendungskennung {0} nicht gefunden.</value>
+  </data>
 </root>

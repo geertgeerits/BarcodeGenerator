@@ -5,7 +5,7 @@
     internal sealed class GS1AIData
     {
         internal required string Ai { get; init; }
-        internal required string Description { get; init; }
+        internal required string Description { get; init; }  // When the application language is set to a different language during runtime, the description language changes only after a complete restart of the application.
         internal required string Title { get; init; }
         internal required string Format { get; init; }
         internal required string Pattern { get; init; }
@@ -25,7 +25,7 @@
         internal static GS1AIData Ai_00 { get; } = new()
         {
             Ai = "00",
-            Description = GS1AppIdLang._00,     //"Serial Shipping Container Code",
+            Description = GS1AppIdLang._00,     // Serial Shipping Container Code
             Title = "SSCC",
             Format = "N18",
             Pattern = @"\d{18}",
@@ -3035,7 +3035,7 @@
         internal static GS1AIData Ai_XXXX { get; } = new()
         {
             Ai = "XXXX",
-            Description = CodeLang.ErrorGS1IdentifierInvalid_Text,  // Invalid GS1 Application Identifier
+            Description = "",                        // GS1 Application identifier not found
             Title = "",
             Format = "",
             Pattern = @"\d{0}"

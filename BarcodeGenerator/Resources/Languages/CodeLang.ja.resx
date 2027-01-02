@@ -1194,4 +1194,7 @@ Microsoft、Microsoft Store、Microsoft Storeロゴ、およびWindowsは、Micr
   <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
     <value>位置{0}の値は{1}でなければなりません。</value>
   </data>
+  <data name="ErrorGS1AppIDNotFound_Text" xml:space="preserve">
+    <value>アプリケーション識別子 {0} が見つかりません。</value>
+  </data>
 </root>

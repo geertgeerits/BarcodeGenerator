@@ -1151,6 +1151,15 @@ namespace BarcodeGenerator.Resources.Languages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Application identifier {0} not found..
+        /// </summary>
+        internal static string ErrorGS1AppIDNotFound_Text {
+            get {
+                return ResourceManager.GetString("ErrorGS1AppIDNotFound_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to GS1 application identifiers are not in the correct order..
         /// </summary>
         internal static string ErrorGS1AppIDOrderInvalid_Text {

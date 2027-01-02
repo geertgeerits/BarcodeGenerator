@@ -1180,4 +1180,7 @@ Para alterar o tamanho do código QR dentro do círculo, ajuste a zona de silên
   <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
     <value>O valor na posição {0} deve ser {1}.</value>
   </data>
+  <data name="ErrorGS1AppIDNotFound_Text" xml:space="preserve">
+    <value>Identificador de aplicativo {0} não encontrado.</value>
+  </data>
 </root>

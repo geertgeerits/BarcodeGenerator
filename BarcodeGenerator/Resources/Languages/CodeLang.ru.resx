@@ -1180,4 +1180,7 @@ Microsoft, Microsoft Store, логотип Microsoft Store и Windows являю
   <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
     <value>Значение в позиции {0} должно быть {1}.</value>
   </data>
+  <data name="ErrorGS1AppIDNotFound_Text" xml:space="preserve">
+    <value>Идентификатор приложения {0} не найден.</value>
+  </data>
 </root>

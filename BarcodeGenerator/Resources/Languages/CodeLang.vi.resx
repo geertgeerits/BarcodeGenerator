@@ -1183,4 +1183,7 @@ Các ngôn ngữ được hỗ trợ bao gồm: tiếng Ả Rập, tiếng Benga
   <data name="ErrorGS1ValueMustBeAtPosition_Text" xml:space="preserve">
     <value>Giá trị tại vị trí {0} phải là {1}.</value>
   </data>
+  <data name="ErrorGS1AppIDNotFound_Text" xml:space="preserve">
+    <value>Không tìm thấy định danh ứng dụng {0}.</value>
+  </data>
 </root>
