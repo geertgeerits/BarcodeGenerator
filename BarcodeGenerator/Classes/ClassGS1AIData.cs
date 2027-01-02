@@ -3031,6 +3031,15 @@
             LengthMaximum = 70,
             DataAttribute = true
         };
+
+        internal static GS1AIData Ai_XXXX { get; } = new()
+        {
+            Ai = "XXXX",
+            Description = CodeLang.ErrorGS1IdentifierInvalid_Text,
+            Title = "",
+            Format = "",
+            Pattern = @"\d{0}"
+        };
     }
 }
 

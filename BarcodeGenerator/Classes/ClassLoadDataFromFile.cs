@@ -3,16 +3,16 @@
     internal class ClassLoadDataFromFile
     {
         // Dictionary to hold GS1 Application Identifiers (AI) and their corresponding values
-        internal static readonly Dictionary<string, string> dicGs1 = new();
+        internal static readonly Dictionary<string, string> dicGs1 = [];
 
         // Add once in the class - central place for all supported GS1 Application Identifiers (AI) (keys and data attributes)
-        internal static readonly Dictionary<string, string> _knownGs1AppIDs = new();
+        internal static readonly List<string> _knownGs1AppIDs = [];
 
         // Add once in the class - central place for all supported GS1 Application Identifiers (AI) and their value patterns (keys and regex patterns)
-        internal static readonly Dictionary<string, string> _knownGs1ValuePatterns = new();
+        internal static readonly Dictionary<string, string> _knownGs1ValuePatterns = [];
 
         // Add once in the class - central place for all supported IBAN data (country and length)
-        internal static readonly Dictionary<string, int> _knownIbanData = new();
+        internal static readonly Dictionary<string, int> _knownIbanData = [];
 
         // Add once in the class - central place for all supported ISO country codes (country name; country code A2; country code A3; country code N3)
         internal static readonly string[,] _knownIsoCountryCodes = new string[249, 4];
@@ -37,21 +37,8 @@
                     continue;
                 }
 
-                string[] parts = line.Split(';', 3, StringSplitOptions.TrimEntries);
-                if (parts.Length != 3 || string.IsNullOrWhiteSpace(parts[0]))
-                {
-                    continue;
-                }
-
-                if (_knownGs1AppIDs.TryAdd(parts[0], parts[1]))
-                {
-                    Debug.WriteLine($"Added GS1 Application Identifier: {parts[0]} = {parts[1]}");
-                }
-
-                if (_knownGs1ValuePatterns.TryAdd(parts[0], parts[2]))
-                {
-                    Debug.WriteLine($"Added GS1 Value Pattern: {parts[0]} = {parts[2]}");
-                }
+                _knownGs1AppIDs.Add(line);
+                Debug.WriteLine($"Added GS1 Application Identifier: {line}");
             }
         }
 

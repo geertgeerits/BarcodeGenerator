@@ -80,7 +80,10 @@ namespace BarcodeGenerator
                     {
                         Debug.WriteLine($"dicGs1 kvp Key and Value: {kvp.Key} - {kvp.Value}");
 
-                        string value = ClassPayloadGS1Validation.GetKnownGs1AppIDValue(kvp.Key);
+                        // Retrieve the GS1 Application Identifier data for the extracted application identifier
+                        GS1AIData cData = ClassPayloadGS1Validation.GetGS1ApplicationIdentifierData(kvp.Key);
+
+                        // Initialize variables for the title, value dates, country code, and currency name
                         string valueDate1 = string.Empty;
                         string valueDate2 = string.Empty;
                         string countryCode = string.Empty;
@@ -171,7 +174,7 @@ namespace BarcodeGenerator
                             string decodedValue = HttpUtility.UrlDecode(kvp.Value);
 
                             // Format the GS1 digital link key-value pairs in a readable format and append them to the barcode result string
-                            barcodeResult += $"\n- {kvp.Key} {value}, {description}\n  = {decodedValue}";
+                            barcodeResult += $"\n- {kvp.Key} {cData.Title}, {description}\n  = {decodedValue}";
 
                             if (valueDate1 != string.Empty)
                             {
@@ -186,7 +189,7 @@ namespace BarcodeGenerator
 
                                 if (countryCode != string.Empty)
                                 {
-                                    barcodeResult += $" ({countryCode}) {kvp.Value[3..]}";
+                                    barcodeResult += $" ({countryCode} {kvp.Value[3..]})";
                                 }
                             }
 

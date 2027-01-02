@@ -453,16 +453,20 @@ namespace BarcodeGenerator
         {
             if (ClassPayloadTypes.cPayloadType == ClassPayloadTypes.cPayloadType_GS1DIGITALLINK)
             {
+                // Extract the GS1 Application Identifier from the input text using a regular expression that matches the pattern of an application identifier enclosed in parentheses
                 System.Text.RegularExpressions.MatchCollection appIdMatches = System.Text.RegularExpressions.Regex.Matches(
                 edtPayloadTypeGS1Identifier.Text ?? string.Empty,
                 @"\(([0-9]{2,4})\)");
 
+                // If matches are found, retrieve the last matched application identifier; otherwise, set it to an empty string
                 string cAppId = appIdMatches.Count > 0
                     ? appIdMatches[appIdMatches.Count - 1].Groups[1].Value
                     : string.Empty;
 
+                // Retrieve the GS1 Application Identifier data for the extracted application identifier
                 GS1AIData cData = ClassPayloadGS1Validation.GetGS1ApplicationIdentifierData(cAppId);
 
+                // Display an alert dialog with the GS1 Application Identifier information, including the identifier, title, format, and description
                 await Application.Current!.Windows[0].Page!.DisplayAlertAsync(
                     CodeLang.GS1ApplicationIdentifier_Text,
                     $"{cAppId} - {cData.Title} - {cData.Format}\n\n{ClassPayloadGS1Validation.GetKnownGs1AppIDValueFromLangResource(cAppId)}",
