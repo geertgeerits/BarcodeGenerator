@@ -25,7 +25,7 @@
         internal static GS1AIData Ai_00 { get; } = new()
         {
             Ai = "00",
-            Description = "Serial Shipping Container Code",
+            Description = GS1AppIdLang._00,     //"Serial Shipping Container Code",
             Title = "SSCC",
             Format = "N18",
             Pattern = @"\d{18}",
@@ -37,7 +37,7 @@
         internal static GS1AIData Ai_01 { get; } = new()
         {
             Ai = "01",
-            Description = "Global Trade Item Number",
+            Description = GS1AppIdLang._01,     // Global Trade Item Number
             Title = "GTIN",
             Format = "N14",
             Pattern = @"\d{14}",
@@ -52,7 +52,7 @@
         internal static GS1AIData Ai_02 { get; } = new()
         {
             Ai = "02",
-            Description = "Identification of trade items contained in a logistic unit",
+            Description = GS1AppIdLang._02,     // Identification of trade items contained in a logistic unit
             Title = "CONTENT",
             Format = "N14",
             Pattern = @"\d{14}",
@@ -67,7 +67,7 @@
         internal static GS1AIData Ai_10 { get; } = new()
         {
             Ai = "10",
-            Description = "Batch or lot number",
+            Description = GS1AppIdLang._10,     // Batch or lot number
             Title = "BATCH/LOT",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -80,7 +80,7 @@
         internal static GS1AIData Ai_11 { get; } = new()
         {
             Ai = "11",
-            Description = "Production date (YYMMDD)",
+            Description = GS1AppIdLang._11,     // Production date (YYMMDD)
             Title = "PROD DATE",
             Format = "N6",
             Pattern = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
@@ -92,7 +92,7 @@
         internal static GS1AIData Ai_12 = new()
         {
             Ai = "12",
-            Description = "Due date for amount on payment slip (YYMMDD)",
+            Description = GS1AppIdLang._12,     // Due date for amount on payment slip (YYMMDD)
             Title = "DUE DATE",
             Format = "N6",
             Pattern = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
@@ -104,7 +104,7 @@
         internal static GS1AIData Ai_13 { get; } = new()
         {
             Ai = "13",
-            Description = "Packaging date (YYMMDD)",
+            Description = GS1AppIdLang._13,     // Packaging date (YYMMDD)
             Title = "PACK DATE",
             Format = "N6",
             Pattern = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
@@ -116,7 +116,7 @@
         internal static GS1AIData Ai_15 { get; } = new()
         {
             Ai = "15",
-            Description = "Best before date (YYMMDD)",
+            Description = GS1AppIdLang._15,     // Best before date (YYMMDD)
             Title = "BEST BEFORE or BEST BY",
             Format = "N6",
             Pattern = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
@@ -128,7 +128,7 @@
         internal static GS1AIData Ai_16 { get; } = new()
         {
             Ai = "16",
-            Description = "Sell by date (YYMMDD)",
+            Description = GS1AppIdLang._16,     // Sell by date (YYMMDD)
             Title = "SELL BY",
             Format = "N6",
             Pattern = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
@@ -140,7 +140,7 @@
         internal static GS1AIData Ai_17 { get; } = new()
         {
             Ai = "17",
-            Description = "Expiration date (YYMMDD)",
+            Description = GS1AppIdLang._17,     // Expiration date (YYMMDD)
             Title = "USE BY or EXPIRY",
             Format = "N6",
             Pattern = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
@@ -152,7 +152,7 @@
         internal static GS1AIData Ai_20 { get; } = new()
         {
             Ai = "20",
-            Description = "Internal product variant",
+            Description = GS1AppIdLang._20,     // Internal product variant
             Title = "VARIANT",
             Format = "N2",
             Pattern = @"(\d{2})",
@@ -164,7 +164,7 @@
         internal static GS1AIData Ai_21 { get; } = new()
         {
             Ai = "21",
-            Description = "Serial number",
+            Description = GS1AppIdLang._21,     // Serial number
             Title = "SERIAL",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -178,7 +178,7 @@
         internal static GS1AIData Ai_22 { get; } = new()
         {
             Ai = "22",
-            Description = "Consumer product variant",
+            Description = GS1AppIdLang._22,     // Consumer product variant
             Title = "CPV",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -190,7 +190,7 @@
         internal static GS1AIData Ai_30 { get; } = new()
         {
             Ai = "30",
-            Description = "Variable count of items (variable measure trade item)",
+            Description = GS1AppIdLang._30,     // Variable count of items (variable measure trade item)
             Title = "VAR. COUNT",
             Format = "N..8",
             Pattern = @"(\d{0,8})",
@@ -203,7 +203,7 @@
         internal static GS1AIData Ai_37 { get; } = new()
         {
             Ai = "37",
-            Description = "Count of trade items or trade item pieces contained in a logistic unit",
+            Description = GS1AppIdLang._37,     // Count of trade items or trade item pieces contained in a logistic unit
             Title = "COUNT",
             Format = "N..8",
             Pattern = @"(\d{1,8})",
@@ -217,7 +217,7 @@
         internal static GS1AIData Ai_90 { get; } = new()
         {
             Ai = "90",
-            Description = "Information mutually agreed between trading partners",
+            Description = GS1AppIdLang._90,     // Information mutually agreed between trading partners
             Title = "INTERNAL",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -228,7 +228,7 @@
         internal static GS1AIData Ai_91 { get; } = new()
         {
             Ai = "91",
-            Description = "Company internal information",
+            Description = GS1AppIdLang._91,     // Company internal information
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
@@ -239,7 +239,7 @@
         internal static GS1AIData Ai_92 { get; } = new()
         {
             Ai = "92",
-            Description = "Company internal information",
+            Description = GS1AppIdLang._91,     // Company internal information
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
@@ -250,7 +250,7 @@
         internal static GS1AIData Ai_93 { get; } = new()
         {
             Ai = "93",
-            Description = "Company internal information",
+            Description = GS1AppIdLang._91,     // Company internal information
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
@@ -261,7 +261,7 @@
         internal static GS1AIData Ai_94 { get; } = new()
         {
             Ai = "94",
-            Description = "Company internal information",
+            Description = GS1AppIdLang._91,     // Company internal information
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
@@ -272,7 +272,7 @@
         internal static GS1AIData Ai_95 { get; } = new()
         {
             Ai = "95",
-            Description = "Company internal information",
+            Description = GS1AppIdLang._91,     // Company internal information
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
@@ -283,7 +283,7 @@
         internal static GS1AIData Ai_96 { get; } = new()
         {
             Ai = "96",
-            Description = "Company internal information",
+            Description = GS1AppIdLang._91,     // Company internal information
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
@@ -294,7 +294,7 @@
         internal static GS1AIData Ai_97 { get; } = new()
         {
             Ai = "97",
-            Description = "Company internal information",
+            Description = GS1AppIdLang._91,     // Company internal information
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
@@ -305,7 +305,7 @@
         internal static GS1AIData Ai_98 { get; } = new()
         {
             Ai = "98",
-            Description = "Company internal information",
+            Description = GS1AppIdLang._91,     // Company internal information
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
@@ -316,7 +316,7 @@
         internal static GS1AIData Ai_99 { get; } = new()
         {
             Ai = "99",
-            Description = "Company internal information",
+            Description = GS1AppIdLang._91,     // Company internal information
             Title = "INTERNAL",
             Format = "X..90",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,90})",
@@ -327,7 +327,7 @@
         internal static GS1AIData Ai_235 { get; } = new()
         {
             Ai = "235",
-            Description = "Third Party Controlled, Serialised Extension of Global Trade Item Number",
+            Description = GS1AppIdLang._235,     // Third Party Controlled, Serialised Extension of Global Trade Item Number
             Title = "TPX",
             Format = "X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,28})",
@@ -339,7 +339,7 @@
         internal static GS1AIData Ai_240 { get; } = new()
         {
             Ai = "240",
-            Description = "Additional product identification assigned by the manufacturer",
+            Description = GS1AppIdLang._240,     // Additional product identification assigned by the manufacturer
             Title = "ADDITIONAL ID",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -352,7 +352,7 @@
         internal static GS1AIData Ai_241 { get; } = new()
         {
             Ai = "241",
-            Description = "Customer part number",
+            Description = GS1AppIdLang._241,     // Customer part number
             Title = "CUST. PART No.",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -365,7 +365,7 @@
         internal static GS1AIData Ai_242 { get; } = new()
         {
             Ai = "242",
-            Description = "Made-to-Order variation number",
+            Description = GS1AppIdLang._242,     // Made-to-Order variation number
             Title = "MTO VARIANT",
             Format = "N..6",
             Pattern = @"(\d{1,6})",
@@ -378,7 +378,7 @@
         internal static GS1AIData Ai_243 { get; } = new()
         {
             Ai = "243",
-            Description = "Packaging component number",
+            Description = GS1AppIdLang._243,     // Packaging component number
             Title = "PCN",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -391,7 +391,7 @@
         internal static GS1AIData Ai_250 { get; } = new()
         {
             Ai = "250",
-            Description = "Secondary serial number",
+            Description = GS1AppIdLang._250,     // Secondary serial number
             Title = "SECONDARY SERIAL",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -405,7 +405,7 @@
         internal static GS1AIData Ai_251 { get; } = new()
         {
             Ai = "251",
-            Description = "Reference to source entity",
+            Description = GS1AppIdLang._251,     // Reference to source entity
             Title = "REF. TO SOURCE",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -418,7 +418,7 @@
         internal static GS1AIData Ai_253 { get; } = new()
         {
             Ai = "253",
-            Description = "Global Document Type Identifier)",
+            Description = GS1AppIdLang._253,     // Global Document Type Identifier
             Title = "GDTI",
             Format = "N13[+X..17]",
             Pattern = @"(\d{13})([!%-?A-Z_a-z\x22]{0,17})",
@@ -431,7 +431,7 @@
         internal static GS1AIData Ai_254 { get; } = new()
         {
             Ai = "254",
-            Description = "Global Location Number extension component",
+            Description = GS1AppIdLang._254,     // Global Location Number extension component
             Title = "GLN EXTENSION COMPONENT",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -443,7 +443,7 @@
         internal static GS1AIData Ai_255 { get; } = new()
         {
             Ai = "255",
-            Description = "Global Coupon Number",
+            Description = GS1AppIdLang._255,     // Global Coupon Number
             Title = "GCN",
             Format = "N13[+N..12]",
             Pattern = @"(\d{13})(\d{0,12})",
@@ -458,7 +458,7 @@
         internal static GS1AIData Ai_400 { get; } = new()
         {
             Ai = "400",
-            Description = "Customer purchase order number",
+            Description = GS1AppIdLang._400,     // Customer purchase order number
             Title = "ORDER NUMBER",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -469,7 +469,7 @@
         internal static GS1AIData Ai_401 { get; } = new()
         {
             Ai = "401",
-            Description = "Global Identification Number for Consignment",
+            Description = GS1AppIdLang._401,     // Global Identification Number for Consignment
             Title = "GINC",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -481,7 +481,7 @@
         internal static GS1AIData Ai_402 { get; } = new()
         {
             Ai = "402",
-            Description = "Global Shipment Identification Number",
+            Description = GS1AppIdLang._402,     // Global Shipment Identification Number
             Title = "GSIN",
             Format = "N17",
             Pattern = @"(\d{17})",
@@ -494,7 +494,7 @@
         internal static GS1AIData Ai_403 { get; } = new()
         {
             Ai = "403",
-            Description = "Routing code",
+            Description = GS1AppIdLang._403,     // Routing code
             Title = "ROUTE",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -507,7 +507,7 @@
         internal static GS1AIData Ai_410 { get; } = new()
         {
             Ai = "410",
-            Description = "Ship to / Deliver to Global Location Number",
+            Description = GS1AppIdLang._410,     // Ship to / Deliver to Global Location Number
             Title = "SHIP TO LOC",
             Format = "N13",
             Pattern = @"(\d{13})",
@@ -518,7 +518,7 @@
         internal static GS1AIData Ai_411 { get; } = new()
         {
             Ai = "411",
-            Description = "Bill to / Invoice to Global Location Number",
+            Description = GS1AppIdLang._411,     // Bill to / Invoice to Global Location Number
             Title = "BILL TO",
             Format = "N13",
             Pattern = @"(\d{13})",
@@ -529,7 +529,7 @@
         internal static GS1AIData Ai_412 { get; } = new()
         {
             Ai = "412",
-            Description = "Purchased from Global Location Number",
+            Description = GS1AppIdLang._412,     // Purchased from Global Location Number
             Title = "PURCHASE FROM",
             Format = "N13",
             Pattern = @"(\d{13})",
@@ -540,7 +540,7 @@
         internal static GS1AIData Ai_413 { get; } = new()
         {
             Ai = "413",
-            Description = "Ship for / Deliver for Global Location Number",
+            Description = GS1AppIdLang._413,     // Ship for / Deliver for Global Location Number
             Title = "SHIP FOR LOC",
             Format = "N13",
             Pattern = @"(\d{13})",
@@ -551,7 +551,7 @@
         internal static GS1AIData Ai_414 { get; } = new()
         {
             Ai = "414",
-            Description = "Identification of a physical location - Global Location Number",
+            Description = GS1AppIdLang._414,     // Identification of a physical location - Global Location Number
             Title = "LOC No.",
             Format = "N13",
             Pattern = @"(\d{13})",
@@ -564,7 +564,7 @@
         internal static GS1AIData Ai_415 { get; } = new()
         {
             Ai = "415",
-            Description = "Global Location Number of the invoicing party",
+            Description = GS1AppIdLang._415,     // Global Location Number of the invoicing party
             Title = "PAY TO",
             Format = "N13",
             Pattern = @"(\d{13})",
@@ -579,7 +579,7 @@
         internal static GS1AIData Ai_416 { get; } = new()
         {
             Ai = "416",
-            Description = "Global Location Number of the production or service location",
+            Description = GS1AppIdLang._416,     // Global Location Number of the production or service location
             Title = "PROD/SERV LOC",
             Format = "N13",
             Pattern = @"(\d{13})",
@@ -590,7 +590,7 @@
         internal static GS1AIData Ai_417 { get; } = new()
         {
             Ai = "417",
-            Description = "Party Global Location Number",
+            Description = GS1AppIdLang._417,     // Party Global Location Number
             Title = "PARTY",
             Format = "N13",
             Pattern = @"(\d{13})",
@@ -603,7 +603,7 @@
         internal static GS1AIData Ai_420 { get; } = new()
         {
             Ai = "420",
-            Description = "Ship to / Deliver to postal code within a single postal authority",
+            Description = GS1AppIdLang._420,     // Ship to / Deliver to postal code within a single postal authority
             Title = "SHIP TO POST",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -616,7 +616,7 @@
         internal static GS1AIData Ai_421 { get; } = new()
         {
             Ai = "421",
-            Description = "Ship to / Deliver to postal code with ISO country code",
+            Description = GS1AppIdLang._421,     // Ship to / Deliver to postal code with ISO country code
             Title = "SHIP TO POST",
             Format = "N3+X..9",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,9})",
@@ -630,7 +630,7 @@
         internal static GS1AIData Ai_422 { get; } = new()
         {
             Ai = "422",
-            Description = "Country of origin of a trade item",
+            Description = GS1AppIdLang._422,     // Country of origin of a trade item
             Title = "BILL TO POST",
             Format = "N3",
             Pattern = @"(\d{3})",
@@ -644,7 +644,7 @@
         internal static GS1AIData Ai_423 { get; } = new()
         {
             Ai = "423",
-            Description = "Country of initial processing",
+            Description = GS1AppIdLang._423,     // Country of initial processing
             Title = "COUNTRY - INITIAL PROCESS",
             Format = "N3+N..12",
             Pattern = @"((?:\d{3}){1,5})",
@@ -659,7 +659,7 @@
         internal static GS1AIData Ai_424 { get; } = new()
         {
             Ai = "424",
-            Description = "Country of processing",
+            Description = GS1AppIdLang._424,     // Country of processing
             Title = "COUNTRY - PROCESS",
             Format = "N3",
             Pattern = @"(\d{3})",
@@ -673,7 +673,7 @@
         internal static GS1AIData Ai_425 { get; } = new()
         {
             Ai = "425",
-            Description = "Country of disassembly",
+            Description = GS1AppIdLang._425,     // Country of disassembly
             Title = "COUNTRY - DISASSEMBLY",
             Format = "N3+N..12",
             Pattern = @"((?:\d{3}){1,5})",
@@ -688,7 +688,7 @@
         internal static GS1AIData Ai_426 { get; } = new()
         {
             Ai = "426",
-            Description = "Country covering full process chain",
+            Description = GS1AppIdLang._426,     // Country covering full process chain
             Title = "COUNTRY - FULL PROCESS",
             Format = "N3",
             Pattern = @"(\d{3})",
@@ -700,7 +700,7 @@
         internal static GS1AIData Ai_427 { get; } = new()
         {
             Ai = "427",
-            Description = "Country subdivision of origin code for a trade item",
+            Description = GS1AppIdLang._427,     // Country subdivision of origin code for a trade item
             Title = "ORIGIN SUBDIVISION",
             Format = "X..3",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,3})",
@@ -714,7 +714,7 @@
         internal static GS1AIData Ai_710 { get; } = new()
         {
             Ai = "710",
-            Description = "National Healthcare Reimbursement Number - Germany PZN",
+            Description = GS1AppIdLang._710,     // National Healthcare Reimbursement Number - Germany PZN
             Title = "NHRN PZN",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -727,7 +727,7 @@
         internal static GS1AIData Ai_711 { get; } = new()
         {
             Ai = "711",
-            Description = "National Healthcare Reimbursement Number - France CIP",
+            Description = GS1AppIdLang._711,     // National Healthcare Reimbursement Number - France CIP
             Title = "NHRN CIP",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -740,7 +740,7 @@
         internal static GS1AIData Ai_712 { get; } = new()
         {
             Ai = "712",
-            Description = "National Healthcare Reimbursement Number - Spain CN",
+            Description = GS1AppIdLang._712,     // National Healthcare Reimbursement Number - Spain CN
             Title = "NHRN CN",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -753,7 +753,7 @@
         internal static GS1AIData Ai_713 { get; } = new()
         {
             Ai = "713",
-            Description = "National Healthcare Reimbursement Number - Brasil DRN",
+            Description = GS1AppIdLang._713,     // National Healthcare Reimbursement Number - Brasil DRN
             Title = "NHRN DRN",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -766,7 +766,7 @@
         internal static GS1AIData Ai_714 { get; } = new()
         {
             Ai = "714",
-            Description = "National Healthcare Reimbursement Number - Portugal AIM",
+            Description = GS1AppIdLang._714,     // National Healthcare Reimbursement Number - Portugal AIM
             Title = "NHRN AIC",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -779,7 +779,7 @@
         internal static GS1AIData Ai_715 { get; } = new()
         {
             Ai = "715",
-            Description = "National Healthcare Reimbursement Number - United States of America NDC",
+            Description = GS1AppIdLang._715,     // National Healthcare Reimbursement Number - United States of America NDC
             Title = "NHRN NDC",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -792,7 +792,7 @@
         internal static GS1AIData Ai_716 { get; } = new()
         {
             Ai = "716",
-            Description = "National Healthcare Reimbursement Number - Italy AIC",
+            Description = GS1AppIdLang._716,     // National Healthcare Reimbursement Number - Italy AIC
             Title = "NHRN AIC",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -805,7 +805,7 @@
         internal static GS1AIData Ai_717 { get; } = new()
         {
             Ai = "717",
-            Description = "National Healtcare Reimbursement Number – Costa Rica Sanitary Register Number",
+            Description = GS1AppIdLang._717,     // National Healtcare Reimbursement Number – Costa Rica Sanitary Register Number
             Title = "NHRN SRN",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -818,7 +818,7 @@
         internal static GS1AIData Ai_3100 { get; } = new()
         {
             Ai = "3100",
-            Description = "Net weight, kilograms (variable measure trade item)",
+            Description = GS1AppIdLang._3100,     // Net weight, kilograms (variable measure trade item)
             Title = "NET WEIGHT (kg)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -832,7 +832,7 @@
         internal static GS1AIData Ai_3110 { get; } = new()
         {
             Ai = "3110",
-            Description = "Length or first dimension, metres (variable measure trade item)",
+            Description = GS1AppIdLang._3110,     // Length or first dimension, metres (variable measure trade item)
             Title = "LENGTH (m)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -846,7 +846,7 @@
         internal static GS1AIData Ai_3120 { get; } = new()
         {
             Ai = "3120",
-            Description = "Width, diameter, or second dimension, metres (variable measure trade item)",
+            Description = GS1AppIdLang._3120,     // Width, diameter, or second dimension, metres (variable measure trade item)
             Title = "WIDTH (m)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -860,7 +860,7 @@
         internal static GS1AIData Ai_3130 { get; } = new()
         {
             Ai = "3130",
-            Description = "Depth, thickness, height, or third dimension, metres (variable measure trade item)",
+            Description = GS1AppIdLang._3130,     // Depth, thickness, height, or third dimension, metres (variable measure trade item)
             Title = "HEIGHT (m)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -874,7 +874,7 @@
         internal static GS1AIData Ai_3140 { get; } = new()
         {
             Ai = "3140",
-            Description = "Area, square metres (variable measure trade item)",
+            Description = GS1AppIdLang._3140,     // Area, square metres (variable measure trade item)
             Title = "AREA (m²)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -888,7 +888,7 @@
         internal static GS1AIData Ai_3150 { get; } = new()
         {
             Ai = "3150",
-            Description = "Net volume, litres (variable measure trade item)",
+            Description = GS1AppIdLang._3150,     // Net volume, litres (variable measure trade item)
             Title = "NET VOLUME (l)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -902,7 +902,7 @@
         internal static GS1AIData Ai_3160 { get; } = new()
         {
             Ai = "3160",
-            Description = "Net volume, cubic metres (variable measure trade item)",
+            Description = GS1AppIdLang._3160,     // Net volume, cubic metres (variable measure trade item)
             Title = "NET VOLUME (m³)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -916,7 +916,7 @@
         internal static GS1AIData Ai_3200 { get; } = new()
         {
             Ai = "3200",
-            Description = "Net weight, pounds (variable measure trade item)",
+            Description = GS1AppIdLang._3200,     // Net weight, pounds (variable measure trade item)
             Title = "NET WEIGHT (lb)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -930,7 +930,7 @@
         internal static GS1AIData Ai_3210 { get; } = new()
         {
             Ai = "3210",
-            Description = "Length or first dimension, inches (variable measure trade item)",
+            Description = GS1AppIdLang._3210,     // Length or first dimension, inches (variable measure trade item)
             Title = "LENGTH (in)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -944,7 +944,7 @@
         internal static GS1AIData Ai_3220 { get; } = new()
         {
             Ai = "3220",
-            Description = "Length or first dimension, feet (variable measure trade item)",
+            Description = GS1AppIdLang._3220,     // Length or first dimension, feet (variable measure trade item)
             Title = "LENGTH (ft)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -958,7 +958,7 @@
         internal static GS1AIData Ai_3230 { get; } = new()
         {
             Ai = "3230",
-            Description = "Length or first dimension, yards (variable measure trade item)",
+            Description = GS1AppIdLang._3230,     // Length or first dimension, yards (variable measure trade item)
             Title = "LENGTH (yd)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -972,7 +972,7 @@
         internal static GS1AIData Ai_3240 { get; } = new()
         {
             Ai = "3240",
-            Description = "Width, diameter, or second dimension, inches (variable measure trade item)",
+            Description = GS1AppIdLang._3240,     // Width, diameter, or second dimension, inches (variable measure trade item)
             Title = "WIDTH (in)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -986,7 +986,7 @@
         internal static GS1AIData Ai_3250 { get; } = new()
         {
             Ai = "3250",
-            Description = "Width, diameter, or second dimension, feet (variable measure trade item)",
+            Description = GS1AppIdLang._3250,     // Width, diameter, or second dimension, feet (variable measure trade item)
             Title = "WIDTH (ft)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1000,7 +1000,7 @@
         internal static GS1AIData Ai_3260 { get; } = new()
         {
             Ai = "3260",
-            Description = "Width, diameter, or second dimension, yards (variable measure trade item)",
+            Description = GS1AppIdLang._3260,     // Width, diameter, or second dimension, yards (variable measure trade item)
             Title = "WIDTH (yd)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1014,7 +1014,7 @@
         internal static GS1AIData Ai_3270 { get; } = new()
         {
             Ai = "3270",
-            Description = "Depth, thickness, height, or third dimension, inches (variable measure trade item)",
+            Description = GS1AppIdLang._3270,     // Depth, thickness, height, or third dimension, inches (variable measure trade item)
             Title = "HEIGHT (in)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1028,7 +1028,7 @@
         internal static GS1AIData Ai_3280 { get; } = new()
         {
             Ai = "3280",
-            Description = "Depth, thickness, height, or third dimension, feet (variable measure trade item)",
+            Description = GS1AppIdLang._3280,     // Depth, thickness, height, or third dimension, feet (variable measure trade item)
             Title = "HEIGHT (ft)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1042,7 +1042,7 @@
         internal static GS1AIData Ai_3290 { get; } = new()
         {
             Ai = "3290",
-            Description = "Depth, thickness, height, or third dimension, yards (variable measure trade item)",
+            Description = GS1AppIdLang._3290,     // Depth, thickness, height, or third dimension, yards (variable measure trade item)
             Title = "HEIGHT (yd)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1056,7 +1056,7 @@
         internal static GS1AIData Ai_3300 { get; } = new()
         {
             Ai = "3300",
-            Description = "Logistic weight, kilograms",
+            Description = GS1AppIdLang._3300,     // Logistic weight, kilograms
             Title = "GROSS WEIGHT (kg)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1070,7 +1070,7 @@
         internal static GS1AIData Ai_3310 { get; } = new()
         {
             Ai = "3310",
-            Description = "Length or first dimension, metres",
+            Description = GS1AppIdLang._3310,     // Length or first dimension, metres
             Title = "LENGTH (m), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1084,7 +1084,7 @@
         internal static GS1AIData Ai_3320 { get; } = new()
         {
             Ai = "3320",
-            Description = "Width, diameter, or second dimension, metres",
+            Description = GS1AppIdLang._3320,     // Width, diameter, or second dimension, metres
             Title = "WIDTH (m), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1098,7 +1098,7 @@
         internal static GS1AIData Ai_3330 { get; } = new()
         {
             Ai = "3330",
-            Description = "Depth, thickness, height, or third dimension, metres",
+            Description = GS1AppIdLang._3330,     // Depth, thickness, height, or third dimension, metres
             Title = "HEIGHT (m), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1112,7 +1112,7 @@
         internal static GS1AIData Ai_3340 { get; } = new()
         {
             Ai = "3340",
-            Description = "Area, square metres",
+            Description = GS1AppIdLang._3340,     // Area, square metres
             Title = "AREA (m2), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1126,7 +1126,7 @@
         internal static GS1AIData Ai_3350 { get; } = new()
         {
             Ai = "3350",
-            Description = "Logistic volume, litres",
+            Description = GS1AppIdLang._3350,     // Logistic volume, litres
             Title = "VOLUME (l), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1140,7 +1140,7 @@
         internal static GS1AIData Ai_3360 { get; } = new()
         {
             Ai = "3360",
-            Description = "Logistic volume, cubic metres",
+            Description = GS1AppIdLang._3360,     // Logistic volume, cubic metres
             Title = "VOLUME (m3), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1154,7 +1154,7 @@
         internal static GS1AIData Ai_3370 { get; } = new()
         {
             Ai = "3370",
-            Description = "Kilograms per square metre",
+            Description = GS1AppIdLang._3370,     // Kilograms per square metre
             Title = "KG PER m²",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1168,7 +1168,7 @@
         internal static GS1AIData Ai_3400 { get; } = new()
         {
             Ai = "3400",
-            Description = "Logistic weight, pounds",
+            Description = GS1AppIdLang._3400,     // Logistic weight, pounds
             Title = "GROSS WEIGHT (lb)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1182,7 +1182,7 @@
         internal static GS1AIData Ai_3410 { get; } = new()
         {
             Ai = "3410",
-            Description = "Length or first dimension, inches",
+            Description = GS1AppIdLang._3410,     // Length or first dimension, inches
             Title = "LENGTH (in), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1196,7 +1196,7 @@
         internal static GS1AIData Ai_3420 { get; } = new()
         {
             Ai = "3420",
-            Description = "Length or first dimension, feet",
+            Description = GS1AppIdLang._3420,     // Length or first dimension, feet
             Title = "LENGTH (ft), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1210,7 +1210,7 @@
         internal static GS1AIData Ai_3430 { get; } = new()
         {
             Ai = "3430",
-            Description = "Length or first dimension, yards",
+            Description = GS1AppIdLang._3430,     // Length or first dimension, yards
             Title = "LENGTH (yd), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1224,7 +1224,7 @@
         internal static GS1AIData Ai_3440 { get; } = new()
         {
             Ai = "3440",
-            Description = "Width, diameter, or second dimension, inches",
+            Description = GS1AppIdLang._3440,     // Width, diameter, or second dimension, inches
             Title = "WIDTH (in), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1238,7 +1238,7 @@
         internal static GS1AIData Ai_3450 { get; } = new()
         {
             Ai = "3450",
-            Description = "Width, diameter, or second dimension, feet",
+            Description = GS1AppIdLang._3450,     // Width, diameter, or second dimension, feet
             Title = "WIDTH (ft), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1252,7 +1252,7 @@
         internal static GS1AIData Ai_3460 { get; } = new()
         {
             Ai = "3460",
-            Description = "Width, diameter, or second dimension, yard",
+            Description = GS1AppIdLang._3460,     // Width, diameter, or second dimension, yard
             Title = "WIDTH (yd), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1266,7 +1266,7 @@
         internal static GS1AIData Ai_3470 { get; } = new()
         {
             Ai = "3470",
-            Description = "Depth, thickness, height, or third dimension, inches",
+            Description = GS1AppIdLang._3470,     // Depth, thickness, height, or third dimension, inches
             Title = "HEIGHT (in), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1280,7 +1280,7 @@
         internal static GS1AIData Ai_3480 { get; } = new()
         {
             Ai = "3480",
-            Description = "Depth, thickness, height, or third dimension, feet",
+            Description = GS1AppIdLang._3480,     // Depth, thickness, height, or third dimension, feet
             Title = "HEIGHT (ft), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1294,7 +1294,7 @@
         internal static GS1AIData Ai_3490 { get; } = new()
         {
             Ai = "3490",
-            Description = "Depth, thickness, height, or third dimension, yards",
+            Description = GS1AppIdLang._3490,     // Depth, thickness, height, or third dimension, yards
             Title = "HEIGHT (yd), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1308,7 +1308,7 @@
         internal static GS1AIData Ai_3500 { get; } = new()
         {
             Ai = "3500",
-            Description = "Area, square inches (variable measure trade item)",
+            Description = GS1AppIdLang._3500,     // Area, square inches (variable measure trade item)
             Title = "AREA (in²)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1322,7 +1322,7 @@
         internal static GS1AIData Ai_3510 { get; } = new()
         {
             Ai = "3510",
-            Description = "Area, square feet (variable measure trade item)",
+            Description = GS1AppIdLang._3510,     // Area, square feet (variable measure trade item)
             Title = "AREA (ft²)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1336,7 +1336,7 @@
         internal static GS1AIData Ai_3520 { get; } = new()
         {
             Ai = "3520",
-            Description = "Area, square yards (variable measure trade item)",
+            Description = GS1AppIdLang._3520,     // Area, square yards (variable measure trade item)
             Title = "AREA (yd²)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1350,7 +1350,7 @@
         internal static GS1AIData Ai_3530 { get; } = new()
         {
             Ai = "3530",
-            Description = "Area, square inches",
+            Description = GS1AppIdLang._3530,     // Area, square inches (variable measure trade item)
             Title = "AREA (in²), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1364,7 +1364,7 @@
         internal static GS1AIData Ai_3540 { get; } = new()
         {
             Ai = "3540",
-            Description = "Area, square feet",
+            Description = GS1AppIdLang._3540,     // Area, square feet (variable measure trade item)
             Title = "AREA (ft²), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1378,7 +1378,7 @@
         internal static GS1AIData Ai_3550 { get; } = new()
         {
             Ai = "3550",
-            Description = "Area, square yards",
+            Description = GS1AppIdLang._3550,     // Area, square yards (variable measure trade item)
             Title = "AREA (yd²), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1392,7 +1392,7 @@
         internal static GS1AIData Ai_3560 { get; } = new()
         {
             Ai = "3560",
-            Description = "Net weight, troy ounces (variable measure trade item)",
+            Description = GS1AppIdLang._3560,     // Net weight, troy ounces (variable measure trade item)
             Title = "NET WEIGHT (troy oz)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1406,7 +1406,7 @@
         internal static GS1AIData Ai_3570 { get; } = new()
         {
             Ai = "3570",
-            Description = "Net weight (or volume), ounces (variable measure trade item)",
+            Description = GS1AppIdLang._3570,     // Net weight (or volume), ounces (variable measure trade item)
             Title = "NET VOLUME (oz)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1420,7 +1420,7 @@
         internal static GS1AIData Ai_3600 { get; } = new()
         {
             Ai = "3600",
-            Description = "Net volume, quarts (variable measure trade item)",
+            Description = GS1AppIdLang._3600,     // Net volume, quarts (variable measure trade item)
             Title = "NET VOLUME (qt)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1434,7 +1434,7 @@
         internal static GS1AIData Ai_3610 { get; } = new()
         {
             Ai = "3610",
-            Description = "Net volume, gallons U.S. (variable measure trade item)",
+            Description = GS1AppIdLang._3610,     // Net volume, gallons U.S. (variable measure trade item)
             Title = "NET VOLUME (gal.)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1448,7 +1448,7 @@
         internal static GS1AIData Ai_3620 { get; } = new()
         {
             Ai = "3620",
-            Description = "Logistic volume, quarts",
+            Description = GS1AppIdLang._3620,     // Logistic volume, quarts
             Title = "VOLUME (qt), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1462,7 +1462,7 @@
         internal static GS1AIData Ai_3630 { get; } = new()
         {
             Ai = "3630",
-            Description = "Logistic volume, gallons U.S.",
+            Description = GS1AppIdLang._3630,     // Logistic volume, gallons U.S.
             Title = "VOLUME (gal.), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1476,7 +1476,7 @@
         internal static GS1AIData Ai_3640 { get; } = new()
         {
             Ai = "3640",
-            Description = "Net volume, cubic inches (variable measure trade item)",
+            Description = GS1AppIdLang._3640,     // Net volume, cubic inches (variable measure trade item)
             Title = "NET VOLUME (in³)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1490,7 +1490,7 @@
         internal static GS1AIData Ai_3650 { get; } = new()
         {
             Ai = "3650",
-            Description = "Net volume, cubic feet (variable measure trade item)",
+            Description = GS1AppIdLang._3650,     // Net volume, cubic feet (variable measure trade item)
             Title = "NET VOLUME (ft³)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1504,7 +1504,7 @@
         internal static GS1AIData Ai_3660 { get; } = new()
         {
             Ai = "3660",
-            Description = "Net volume, cubic yards (variable measure trade item)",
+            Description = GS1AppIdLang._3660,     // Net volume, cubic yards (variable measure trade item)
             Title = "NET VOLUME (yd³)",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1518,7 +1518,7 @@
         internal static GS1AIData Ai_3670 { get; } = new()
         {
             Ai = "3670",
-            Description = "Logistic volume, cubic inches",
+            Description = GS1AppIdLang._3670,     // Logistic volume, cubic inches
             Title = "VOLUME (in³), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1532,7 +1532,7 @@
         internal static GS1AIData Ai_3680 { get; } = new()
         {
             Ai = "3680",
-            Description = "Logistic volume, cubic feet",
+            Description = GS1AppIdLang._3680,     // Logistic volume, cubic feet
             Title = "VOLUME (ft³), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1546,7 +1546,7 @@
         internal static GS1AIData Ai_3690 { get; } = new()
         {
             Ai = "3690",
-            Description = "Logistic volume, cubic yards",
+            Description = GS1AppIdLang._3690,     // Logistic volume, cubic yards
             Title = "VOLUME (yd³), log",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1560,7 +1560,7 @@
         internal static GS1AIData Ai_3900 { get; } = new()
         {
             Ai = "3900",
-            Description = "Amount payable or coupon value - Single monetary area",
+            Description = GS1AppIdLang._3900,     // Amount payable or coupon value - Single monetary area
             Title = "AMOUNT",
             Format = "N..15",
             Pattern = @"(\d{1,15})",
@@ -1575,7 +1575,7 @@
         internal static GS1AIData Ai_3910 { get; } = new()
         {
             Ai = "3910",
-            Description = "Amount payable and ISO currency code",
+            Description = GS1AppIdLang._3910,     // Amount payable and ISO currency code
             Title = "AMOUNT",
             Format = "N3+N..15",
             Pattern = @"(\d{3})(\d{1,15})",
@@ -1590,7 +1590,7 @@
         internal static GS1AIData Ai_3920 { get; } = new()
         {
             Ai = "3920",
-            Description = "Amount payable for a variable measure trade item – Single monetary area",
+            Description = GS1AppIdLang._3920,     // Amount payable for a variable measure trade item – Single monetary area
             Title = "PRICE",
             Format = "N..15",
             Pattern = @"(\d{1,15})",
@@ -1606,7 +1606,7 @@
         internal static GS1AIData Ai_3930 { get; } = new()
         {
             Ai = "3930",
-            Description = "Amount payable for a variable measure trade item and ISO currency code",
+            Description = GS1AppIdLang._3930,     // Amount payable for a variable measure trade item and ISO currency code
             Title = "PRICE",
             Format = "N3+N..15",
             Pattern = @"(\d{3})(\d{1,15})",
@@ -1621,7 +1621,7 @@
         internal static GS1AIData Ai_3940 { get; } = new()
         {
             Ai = "3940",
-            Description = "Percentage discount of a coupon",
+            Description = GS1AppIdLang._3940,     // Percentage discount of a coupon
             Title = "PRCNT OFF",
             Format = "N4",
             Pattern = @"(\d{4})",
@@ -1635,7 +1635,7 @@
         internal static GS1AIData Ai_3950 { get; } = new()
         {
             Ai = "3950",
-            Description = "Amount Payable per unit of measure single monetary area (variable measure trade item)",
+            Description = GS1AppIdLang._3950,     // Amount Payable per unit of measure single monetary area (variable measure trade item)
             Title = "PRICE/UoM",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1649,7 +1649,7 @@
         internal static GS1AIData Ai_4300 { get; } = new()
         {
             Ai = "4300",
-            Description = "Ship-to / Deliver-to Company name",
+            Description = GS1AppIdLang._4300,     // Ship-to / Deliver-to Company name
             Title = "SHIP TO COMP",
             Format = "X..35",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
@@ -1662,7 +1662,7 @@
         internal static GS1AIData Ai_4301 { get; } = new()
         {
             Ai = "4301",
-            Description = "Ship-to / Deliver-to contact name",
+            Description = GS1AppIdLang._4301,     // Ship-to / Deliver-to contact name
             Title = "SHIP TO NAME",
             Format = "X..35",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
@@ -1675,7 +1675,7 @@
         internal static GS1AIData Ai_4302 { get; } = new()
         {
             Ai = "4302",
-            Description = "Ship-to / Deliver-to address line 1",
+            Description = GS1AppIdLang._4302,     // Ship-to / Deliver-to address line 1
             Title = "SHIP TO ADD1",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
@@ -1688,7 +1688,7 @@
         internal static GS1AIData Ai_4303 { get; } = new()
         {
             Ai = "4303",
-            Description = "Ship-to / Deliver-to address line 2",
+            Description = GS1AppIdLang._4303,     // Ship-to / Deliver-to address line 2
             Title = "SHIP TO ADD2",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
@@ -1701,7 +1701,7 @@
         internal static GS1AIData Ai_4304 { get; } = new()
         {
             Ai = "4304",
-            Description = "Ship-to / Deliver-to suburb",
+            Description = GS1AppIdLang._4304,     // Ship-to / Deliver-to suburb
             Title = "SHIP TO SUB",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
@@ -1714,7 +1714,7 @@
         internal static GS1AIData Ai_4305 { get; } = new()
         {
             Ai = "4305",
-            Description = "Ship-to / Deliver-to locality",
+            Description = GS1AppIdLang._4305,     // Ship-to / Deliver-to locality
             Title = "SHIP TO LOC",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
@@ -1727,7 +1727,7 @@
         internal static GS1AIData Ai_4306 { get; } = new()
         {
             Ai = "4306",
-            Description = "Ship-to / Deliver-to region",
+            Description = GS1AppIdLang._4306,     // Ship-to / Deliver-to region
             Title = "SHIP TO REG",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
@@ -1740,7 +1740,7 @@
         internal static GS1AIData Ai_4307 { get; } = new()
         {
             Ai = "4307",
-            Description = "Ship-to / Deliver-to country code",
+            Description = GS1AppIdLang._4307,     // Ship-to / Deliver-to country code
             Title = "SHIP TO COUNTRY",
             Format = "X2",
             Pattern = @"([A-Z0-9]{2})",
@@ -1752,7 +1752,7 @@
         internal static GS1AIData Ai_4308 { get; } = new()
         {
             Ai = "4308",
-            Description = "Ship-to / Deliver-to telephone number",
+            Description = GS1AppIdLang._4308,     // Ship-to / Deliver-to telephone number
             Title = "SHIP TO PHONE",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -1765,7 +1765,7 @@
         internal static GS1AIData Ai_4309 { get; } = new()
         {
             Ai = "4309",
-            Description = "Ship-to / Deliver-to GEO location",
+            Description = GS1AppIdLang._4309,     // Ship-to / Deliver-to GEO location
             Title = "SHIP TO GEO",
             Format = "N20",
             Pattern = @"(\d{20})",
@@ -1777,7 +1777,7 @@
         internal static GS1AIData Ai_4310 { get; } = new()
         {
             Ai = "4310",
-            Description = "Return-to company name",
+            Description = GS1AppIdLang._4310,     // Return-to company name
             Title = "RTN TO COMP",
             Format = "X..35",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
@@ -1790,7 +1790,7 @@
         internal static GS1AIData Ai_4311 { get; } = new()
         {
             Ai = "4311",
-            Description = "Return-to contact",
+            Description = GS1AppIdLang._4311,     // Return-to contact
             Title = "RTN TO NAME",
             Format = "X..35",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
@@ -1803,7 +1803,7 @@
         internal static GS1AIData Ai_4312 { get; } = new()
         {
             Ai = "4312",
-            Description = "Return-to address line 1",
+            Description = GS1AppIdLang._4312,     // Return-to address line 1
             Title = "RTN TO ADD1",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
@@ -1816,7 +1816,7 @@
         internal static GS1AIData Ai_4313 { get; } = new()
         {
             Ai = "4313",
-            Description = "Return-to address line 2",
+            Description = GS1AppIdLang._4313,     // Return-to address line 2
             Title = "RTN TO ADD2",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
@@ -1829,7 +1829,7 @@
         internal static GS1AIData Ai_4314 { get; } = new()
         {
             Ai = "4314",
-            Description = "Return-to suburb",
+            Description = GS1AppIdLang._4314,     // Return-to suburb
             Title = "RTN TO SUB",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
@@ -1842,7 +1842,7 @@
         internal static GS1AIData Ai_4315 { get; } = new()
         {
             Ai = "4315",
-            Description = "Return-to locality",
+            Description = GS1AppIdLang._4315,     // Return-to locality
             Title = "RTN TO LOC",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
@@ -1855,7 +1855,7 @@
         internal static GS1AIData Ai_4316 { get; } = new()
         {
             Ai = "4316",
-            Description = "Return-to region",
+            Description = GS1AppIdLang._4316,     // Return-to region
             Title = "RTN TO REG",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
@@ -1868,7 +1868,7 @@
         internal static GS1AIData Ai_4317 { get; } = new()
         {
             Ai = "4317",
-            Description = "Return-to country code",
+            Description = GS1AppIdLang._4317,     // Return-to country code
             Title = "RTN TO COUNTRY",
             Format = "X2",
             Pattern = @"([A-Z0-9]{2})",
@@ -1880,7 +1880,7 @@
         internal static GS1AIData Ai_4318 { get; } = new()
         {
             Ai = "4318",
-            Description = "Return-to postal code",
+            Description = GS1AppIdLang._4318,     // Return-to postal code
             Title = "RTN TO POST",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -1893,7 +1893,7 @@
         internal static GS1AIData Ai_4319 { get; } = new()
         {
             Ai = "4319",
-            Description = "Return-to telephone number",
+            Description = GS1AppIdLang._4319,     // Return-to telephone number
             Title = "RTN TO PHONE",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -1906,7 +1906,7 @@
         internal static GS1AIData Ai_4320 { get; } = new()
         {
             Ai = "4320",
-            Description = "Service code description",
+            Description = GS1AppIdLang._4320,     // Service code description
             Title = "SRV DESCRIPTION",
             Format = "X..35",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,35})",
@@ -1919,7 +1919,7 @@
         internal static GS1AIData Ai_4321 { get; } = new()
         {
             Ai = "4321",
-            Description = "Dangerous goods flag",
+            Description = GS1AppIdLang._4321,     // Dangerous goods flag
             Title = "DANGEROUS GOODS",
             Format = "N1",
             Pattern = @"([01])",
@@ -1931,7 +1931,7 @@
         internal static GS1AIData Ai_4322 { get; } = new()
         {
             Ai = "4322",
-            Description = "Authority to leave",
+            Description = GS1AppIdLang._4322,     // Authority to leave
             Title = "AUTH LEAVE",
             Format = "N1",
             Pattern = @"([01])",
@@ -1943,7 +1943,7 @@
         internal static GS1AIData Ai_4323 { get; } = new()
         {
             Ai = "4323",
-            Description = "Signature required flag",
+            Description = GS1AppIdLang._4323,     // Signature required flag
             Title = "SIG REQUIRED",
             Format = "N1",
             Pattern = @"([01])",
@@ -1955,7 +1955,7 @@
         internal static GS1AIData Ai_4324 { get; } = new()
         {
             Ai = "4324",
-            Description = "Not before delivery date time (YYMMDDhhmm)",
+            Description = GS1AppIdLang._4324,     // Not before delivery date time (YYMMDDhhmm)
             Title = "TEMP INDICATOR",
             Format = "N10",
             Pattern = @"(\d{10})",
@@ -1967,7 +1967,7 @@
         internal static GS1AIData Ai_4325 { get; } = new()
         {
             Ai = "4325",
-            Description = "Not after delivery date time (YYMMDDhhmm)",
+            Description = GS1AppIdLang._4325,     // Not after delivery date time (YYMMDDhhmm)
             Title = "NAFT DEL DT",
             Format = "N10",
             Pattern = @"(\d{10})",
@@ -1979,7 +1979,7 @@
         internal static GS1AIData Ai_4326 { get; } = new()
         {
             Ai = "4326",
-            Description = "Release date (YYMMDD)",
+            Description = GS1AppIdLang._4326,     // Release date (YYMMDD)
             Title = "REL DATE",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -1991,7 +1991,7 @@
         internal static GS1AIData Ai_4330 { get; } = new()
         {
             Ai = "4330",
-            Description = "Maximum temperature in Fahrenheit",
+            Description = GS1AppIdLang._4330,     // Maximum temperature in Fahrenheit
             Title = "MAX TEMP F",
             Format = "N6+[-]",
             Pattern = @"(\d{6}[-]?)",
@@ -2006,7 +2006,7 @@
         internal static GS1AIData Ai_4331 { get; } = new()
         {
             Ai = "4331",
-            Description = "Maximum temperature in Celsius",
+            Description = GS1AppIdLang._4331,     // Maximum temperature in Celsius
             Title = "MAX TEMP C",
             Format = "N6+[-]",
             Pattern = @"(\d{6}[-]?)",
@@ -2021,7 +2021,7 @@
         internal static GS1AIData Ai_4332 { get; } = new()
         {
             Ai = "4332",
-            Description = "Minimum temperature in Fahrenheit",
+            Description = GS1AppIdLang._4332,     // Minimum temperature in Fahrenheit
             Title = "MIN TEMP F",
             Format = "N6+[-]",
             Pattern = @"(\d{6}[-]?)",
@@ -2036,7 +2036,7 @@
         internal static GS1AIData Ai_4333 { get; } = new()
         {
             Ai = "4333",
-            Description = "Minimum temperature in Celsius",
+            Description = GS1AppIdLang._4333,     // Minimum temperature in Celsius
             Title = "MIN TEMP C",
             Format = "N6+[-]",
             Pattern = @"(\d{6}[-]?)",
@@ -2051,7 +2051,7 @@
         internal static GS1AIData Ai_7001 { get; } = new()
         {
             Ai = "7001",
-            Description = "NATO Stock Number",
+            Description = GS1AppIdLang._7001,     // NATO Stock Number
             Title = "NSN",
             Format = "N13",
             Pattern = @"(\d{13})",
@@ -2063,7 +2063,7 @@
         internal static GS1AIData Ai_7002 { get; } = new()
         {
             Ai = "7002",
-            Description = "UNECE meat carcasses and cuts classification",
+            Description = GS1AppIdLang._7002,     // UNECE meat carcasses and cuts classification
             Title = "MEAT CUT",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -2076,7 +2076,7 @@
         internal static GS1AIData Ai_7003 { get; } = new()
         {
             Ai = "7003",
-            Description = "Expiration date and time (YYMMDDhhmm)",
+            Description = GS1AppIdLang._7003,     // Expiration date and time (YYMMDDhhmm)
             Title = "EXPIRY TIME",
             Format = "N10",
             Pattern = @"(\d{10})",
@@ -2088,7 +2088,7 @@
         internal static GS1AIData Ai_7004 { get; } = new()
         {
             Ai = "7004",
-            Description = "Active potency",
+            Description = GS1AppIdLang._7004,     // Active potency
             Title = "ACTIVE POTENCY",
             Format = "N..4",
             Pattern = @"(\d{0,4})",
@@ -2101,7 +2101,7 @@
         internal static GS1AIData Ai_7005 { get; } = new()
         {
             Ai = "7005",
-            Description = "Catch area",
+            Description = GS1AppIdLang._7005,     // Catch area
             Title = "CATCH AREA",
             Format = "X..12",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,12})",
@@ -2114,7 +2114,7 @@
         internal static GS1AIData Ai_7006 { get; } = new()
         {
             Ai = "7006",
-            Description = "First freeze date (YYMMDD)",
+            Description = GS1AppIdLang._7006,     // First freeze date (YYMMDD)
             Title = "FIRST FREEZE DATE",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -2126,7 +2126,7 @@
         internal static GS1AIData Ai_7007 { get; } = new()
         {
             Ai = "7007",
-            Description = "Harvest date (YYMMDD[YYMMDD])",
+            Description = GS1AppIdLang._7007,     // Harvest date (YYMMDD[YYMMDD])
             Title = "CATCH DATE",
             Format = "N6[+N6]",
             Pattern = @"(\d{6})(\d{6})?",
@@ -2139,7 +2139,7 @@
         internal static GS1AIData Ai_7008 { get; } = new()
         {
             Ai = "7008",
-            Description = "Species for fishery purposes",
+            Description = GS1AppIdLang._7008,     // Species for fishery purposes
             Title = "AQUATIC SPECIES",
             Format = "X..3",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,3})",
@@ -2152,7 +2152,7 @@
         internal static GS1AIData Ai_7009 { get; } = new()
         {
             Ai = "7009",
-            Description = "Fishing gear type",
+            Description = GS1AppIdLang._7009,     // Fishing gear type
             Title = "FISHING GEAR TYPE",
             Format = "X..10",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,10})",
@@ -2165,7 +2165,7 @@
         internal static GS1AIData Ai_7010 { get; } = new()
         {
             Ai = "7010",
-            Description = "Production method",
+            Description = GS1AppIdLang._7010,     // Production method
             Title = "PROD METHOD",
             Format = "X..2",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,2})",
@@ -2178,7 +2178,7 @@
         internal static GS1AIData Ai_7011 { get; } = new()
         {
             Ai = "7011",
-            Description = "Test by date (YYMMDD[hhmm])",
+            Description = GS1AppIdLang._7011,     // Test by date (YYMMDD[hhmm])
             Title = "TEST BY DATE",
             Format = "N6[+N4]",
             Pattern = @"(\d{6})(\d{4})?",
@@ -2191,7 +2191,7 @@
         internal static GS1AIData Ai_7020 { get; } = new()
         {
             Ai = "7020",
-            Description = "Refurbishment lot ID",
+            Description = GS1AppIdLang._7020,     // Refurbishment lot ID
             Title = "REFURB LOT",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -2205,7 +2205,7 @@
         internal static GS1AIData Ai_7021 { get; } = new()
         {
             Ai = "7021",
-            Description = "Functional status",
+            Description = GS1AppIdLang._7021,     // Functional status
             Title = "\tFUNC STAT",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -2218,7 +2218,7 @@
         internal static GS1AIData Ai_7022 { get; } = new()
         {
             Ai = "7022",
-            Description = "Revision status",
+            Description = GS1AppIdLang._7022,     // Revision status
             Title = "REV STAT",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -2231,7 +2231,7 @@
         internal static GS1AIData Ai_7023 { get; } = new()
         {
             Ai = "7023",
-            Description = "Global Individual Asset Identifier of an assembly",
+            Description = GS1AppIdLang._7023,     // Global Individual Asset Identifier of an assembly
             Title = "GIAI - ASSEMBLY",
             Format = "X..30",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -2242,7 +2242,7 @@
         internal static GS1AIData Ai_7030 { get; } = new()
         {
             Ai = "7030",
-            Description = "Number of processor with three-digit ISO country code",
+            Description = GS1AppIdLang._7030,     // Number of processor with three-digit ISO country code
             Title = "PROCESSOR # 0",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
@@ -2255,7 +2255,7 @@
         internal static GS1AIData Ai_7031 { get; } = new()
         {
             Ai = "7031",
-            Description = "Number of processor with three-digit ISO country code",
+            Description = GS1AppIdLang._7030,     // Number of processor with three-digit ISO country code
             Title = "PROCESSOR # 1",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
@@ -2268,7 +2268,7 @@
         internal static GS1AIData Ai_7032 { get; } = new()
         {
             Ai = "7032",
-            Description = "Number of processor with three-digit ISO country code",
+            Description = GS1AppIdLang._7030,     // Number of processor with three-digit ISO country code
             Title = "PROCESSOR # 2",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
@@ -2281,7 +2281,7 @@
         internal static GS1AIData Ai_7033 { get; } = new()
         {
             Ai = "7033",
-            Description = "Number of processor with three-digit ISO country code",
+            Description = GS1AppIdLang._7030,     // Number of processor with three-digit ISO country code
             Title = "PROCESSOR # 3",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
@@ -2294,7 +2294,7 @@
         internal static GS1AIData Ai_7034 { get; } = new()
         {
             Ai = "7034",
-            Description = "Number of processor with three-digit ISO country code",
+            Description = GS1AppIdLang._7030,     // Number of processor with three-digit ISO country code
             Title = "PROCESSOR # 4",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
@@ -2307,7 +2307,7 @@
         internal static GS1AIData Ai_7035 { get; } = new()
         {
             Ai = "7035",
-            Description = "Number of processor with three-digit ISO country code",
+            Description = GS1AppIdLang._7030,     // Number of processor with three-digit ISO country code
             Title = "PROCESSOR # 5",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
@@ -2320,7 +2320,7 @@
         internal static GS1AIData Ai_7036 { get; } = new()
         {
             Ai = "7036",
-            Description = "Number of processor with three-digit ISO country code",
+            Description = GS1AppIdLang._7030,     // Number of processor with three-digit ISO country code
             Title = "PROCESSOR # 6",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
@@ -2333,7 +2333,7 @@
         internal static GS1AIData Ai_7037 { get; } = new()
         {
             Ai = "7037",
-            Description = "Number of processor with three-digit ISO country code",
+            Description = GS1AppIdLang._7030,     // Number of processor with three-digit ISO country code
             Title = "PROCESSOR # 7",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
@@ -2346,7 +2346,7 @@
         internal static GS1AIData Ai_7038 { get; } = new()
         {
             Ai = "7038",
-            Description = "Number of processor with three-digit ISO country code",
+            Description = GS1AppIdLang._7030,     // Number of processor with three-digit ISO country code
             Title = "PROCESSOR # 8",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
@@ -2359,7 +2359,7 @@
         internal static GS1AIData Ai_7039 { get; } = new()
         {
             Ai = "7039",
-            Description = "Number of processor with three-digit ISO country code",
+            Description = GS1AppIdLang._7030,     // Number of processor with three-digit ISO country code
             Title = "PROCESSOR # 9",
             Format = "N3+X..27",
             Pattern = @"(\d{3})([!%-?A-Z_a-z\x22]{1,27})",
@@ -2372,7 +2372,7 @@
         internal static GS1AIData Ai_7040 { get; } = new()
         {
             Ai = "7040",
-            Description = "GS1 UIC with Extension 1 and Importer index",
+            Description = GS1AppIdLang._7040,     // GS1 UIC with Extension 1 and Importer index
             Title = "UIC+EXT",
             Format = "N1+X3",
             Pattern = @"(\d)([!%-?A-Z_a-z\x22])([!%-?A-Z_a-z\x22])([!%-?A-Z_a-z\x22])",
@@ -2383,7 +2383,7 @@
         internal static GS1AIData Ai_7041 { get; } = new()
         {
             Ai = "7041",
-            Description = "UN/CEFACT freight unit type",
+            Description = GS1AppIdLang._7041,     // UN/CEFACT freight unit type
             Title = "UFRGT UNIT TYPE",
             Format = "X..4",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,4})",
@@ -2395,7 +2395,7 @@
         internal static GS1AIData Ai_7230 { get; } = new()
         {
             Ai = "7230",
-            Description = "Certification reference",
+            Description = GS1AppIdLang._7230,     // Certification reference
             Title = "CERT # 0",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
@@ -2408,7 +2408,7 @@
         internal static GS1AIData Ai_7231 { get; } = new()
         {
             Ai = "7231",
-            Description = "Certification reference",
+            Description = GS1AppIdLang._7230,     // Certification reference
             Title = "CERT # 1",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
@@ -2421,7 +2421,7 @@
         internal static GS1AIData Ai_7232 { get; } = new()
         {
             Ai = "7232",
-            Description = "Certification reference",
+            Description = GS1AppIdLang._7230,     // Certification reference
             Title = "CERT # 2",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
@@ -2434,7 +2434,7 @@
         internal static GS1AIData Ai_7233 { get; } = new()
         {
             Ai = "7233",
-            Description = "Certification reference",
+            Description = GS1AppIdLang._7230,     // Certification reference
             Title = "CERT # 3",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
@@ -2447,7 +2447,7 @@
         internal static GS1AIData Ai_7234 { get; } = new()
         {
             Ai = "7234",
-            Description = "Certification reference",
+            Description = GS1AppIdLang._7230,     // Certification reference
             Title = "CERT # 4",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
@@ -2460,7 +2460,7 @@
         internal static GS1AIData Ai_7235 { get; } = new()
         {
             Ai = "7235",
-            Description = "Certification reference",
+            Description = GS1AppIdLang._7230,     // Certification reference
             Title = "CERT # 5",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
@@ -2473,7 +2473,7 @@
         internal static GS1AIData Ai_7236 { get; } = new()
         {
             Ai = "7236",
-            Description = "Certification reference",
+            Description = GS1AppIdLang._7230,     // Certification reference
             Title = "CERT # 6",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
@@ -2486,7 +2486,7 @@
         internal static GS1AIData Ai_7237 { get; } = new()
         {
             Ai = "7237",
-            Description = "Certification reference",
+            Description = GS1AppIdLang._7230,     // Certification reference
             Title = "CERT # 7",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
@@ -2499,7 +2499,7 @@
         internal static GS1AIData Ai_7238 { get; } = new()
         {
             Ai = "7238",
-            Description = "Certification reference",
+            Description = GS1AppIdLang._7230,     // Certification reference
             Title = "CERT # 8",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
@@ -2512,7 +2512,7 @@
         internal static GS1AIData Ai_7239 { get; } = new()
         {
             Ai = "7239",
-            Description = "Certification reference",
+            Description = GS1AppIdLang._7230,     // Certification reference
             Title = "CERT # 9",
             Format = "X2+X..28",
             Pattern = @"([!%-?A-Z_a-z\x22]{3,30})",
@@ -2525,7 +2525,7 @@
         internal static GS1AIData Ai_7240 { get; } = new()
         {
             Ai = "7240",
-            Description = "Protocol ID",
+            Description = GS1AppIdLang._7240,     // Protocol ID
             Title = "PROTOCOL",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -2538,7 +2538,7 @@
         internal static GS1AIData Ai_7241 { get; } = new()
         {
             Ai = "7241",
-            Description = "AIDC media type",
+            Description = GS1AppIdLang._7241,     // AIDC media type
             Title = "AIDC MEDIA TYPE",
             Format = "N2",
             Pattern = @"(\d{2})",
@@ -2550,7 +2550,7 @@
         internal static GS1AIData Ai_7242 { get; } = new()
         {
             Ai = "7242",
-            Description = "Version Control Number",
+            Description = GS1AppIdLang._7242,     // Version Control Number
             Title = "VCN",
             Format = "X..25",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,25})",
@@ -2563,7 +2563,7 @@
         internal static GS1AIData Ai_7250 { get; } = new()
         {
             Ai = "7250",
-            Description = "Date of birth (YYYYMMDD)",
+            Description = GS1AppIdLang._7250,     // Date of birth (YYYYMMDD)
             Title = "DOB",
             Format = "N8",
             Pattern = @"(\d{4}(?:0\d|1[0-2])(?:[0-2]\d|3[01]))",
@@ -2577,7 +2577,7 @@
         internal static GS1AIData Ai_7251 { get; } = new()
         {
             Ai = "7251",
-            Description = "Date and time of birth (YYYYMMDDhhmm)",
+            Description = GS1AppIdLang._7251,     // Date and time of birth (YYYYMMDDhhmm)
             Title = "DOB TIME",
             Format = "N12",
             Pattern = @"(\d{4}(?:0\d|1[0-2])(?:[0-2]\d|3[01])(?:[01]\d|2[0-3])(?:[0-5]\d))",
@@ -2591,7 +2591,7 @@
         internal static GS1AIData Ai_7252 { get; } = new()
         {
             Ai = "7252",
-            Description = "Biological sex",
+            Description = GS1AppIdLang._7252,     // Biological sex
             Title = "BIO SEX",
             Format = "N1",
             Pattern = @"(\d{1})",
@@ -2603,7 +2603,7 @@
         internal static GS1AIData Ai_7253 { get; } = new()
         {
             Ai = "7253",
-            Description = "Family name of person",
+            Description = GS1AppIdLang._7253,     // Family name of person
             Title = "FAMILY NAME",
             Format = "X..40",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,40})",
@@ -2618,7 +2618,7 @@
         internal static GS1AIData Ai_7254 { get; } = new()
         {
             Ai = "7254",
-            Description = "Given name of person",
+            Description = GS1AppIdLang._7254,     // Given name of person
             Title = "GIVEN NAME",
             Format = "X..40",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,40})",
@@ -2633,7 +2633,7 @@
         internal static GS1AIData Ai_7255 { get; } = new()
         {
             Ai = "7255",
-            Description = "Name suffix of person",
+            Description = GS1AppIdLang._7255,       // Name suffix of person
             Title = "SUFFIX",
             Format = "X..10",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,10})",
@@ -2648,7 +2648,7 @@
         internal static GS1AIData Ai_7256 { get; } = new()
         {
             Ai = "7256",
-            Description = "Full name of person",
+            Description = GS1AppIdLang._7256,     // Full name of person
             Title = "FULL NAME",
             Format = "X..90",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,90})",
@@ -2661,7 +2661,7 @@
         internal static GS1AIData Ai_7257 { get; } = new()
         {
             Ai = "7257",
-            Description = "Address of person",
+            Description = GS1AppIdLang._7257,     // Address of person
             Title = "PERSON ADDR",
             Format = "X..70",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,70})",
@@ -2674,7 +2674,7 @@
         internal static GS1AIData Ai_7258 { get; } = new()
         {
             Ai = "7258",
-            Description = "Baby birth sequence",
+            Description = GS1AppIdLang._7258,     // Baby birth sequence
             Title = "BIRTH SEQUENCE",
             Format = "N1+X1+N1",
             Pattern = @"(\d[/]\d)",
@@ -2687,7 +2687,7 @@
         internal static GS1AIData Ai_7259 { get; } = new()
         {
             Ai = "7259",
-            Description = "Baby of family name",
+            Description = GS1AppIdLang._7259,     // Baby of family name
             Title = "BABY",
             Format = "X..40",
             Pattern = @"((?:[!%-?A-Z_a-z\x22]|%[0-9A-Fa-f][0-9A-Fa-f]%[0-9A-Fa-f][0-9A-Fa-f]){1,40})",
@@ -2702,7 +2702,7 @@
         internal static GS1AIData Ai_8001 { get; } = new()
         {
             Ai = "8001",
-            Description = "Roll products (width, length, core diameter, direction, splices)",
+            Description = GS1AppIdLang._8001,     // Roll products (width, length, core diameter, direction, splices)
             Title = "DIMENSIONS",
             Format = "N14",
             Pattern = @"(\d{4})(\d{5})(\d{3})(\d{1})(\d{1})",
@@ -2714,7 +2714,7 @@
         internal static GS1AIData Ai_8002 { get; } = new()
         {
             Ai = "8002",
-            Description = "Cellular mobile telephone identifier",
+            Description = GS1AppIdLang._8002,     // Cellular mobile telephone identifier
             Title = "CMT No.",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -2725,7 +2725,7 @@
         internal static GS1AIData Ai_8003 { get; } = new()
         {
             Ai = "8003",
-            Description = "Global Returnable Asset Identifier",
+            Description = GS1AppIdLang._8003,     // Global Returnable Asset Identifier
             Title = "GRAI",
             Format = "N14[+X..16]",
             Pattern = @"(0)(\d{13})([!%-?A-Z_a-z\x22]{0,16})",
@@ -2738,7 +2738,7 @@
         internal static GS1AIData Ai_8004 { get; } = new()
         {
             Ai = "8004",
-            Description = "Global Individual Asset Identifier",
+            Description = GS1AppIdLang._8004,     // Global Individual Asset Identifier
             Title = "GIAI",
             Format = "X..30]",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,30})",
@@ -2751,7 +2751,7 @@
         internal static GS1AIData Ai_8005 { get; } = new()
         {
             Ai = "8005",
-            Description = "Price per unit of measure",
+            Description = GS1AppIdLang._8005,     // Price per unit of measure
             Title = "PRICE PER UNIT",
             Format = "N6",
             Pattern = @"(\d{6})",
@@ -2763,7 +2763,7 @@
         internal static GS1AIData Ai_8006 { get; } = new()
         {
             Ai = "8006",
-            Description = "Identification of an individual trade item piece",
+            Description = GS1AppIdLang._8006,     // Identification of an individual trade item piece
             Title = "ITIP",
             Format = "N14+N2+N2",
             Pattern = @"(\d{14})(\d{4})",
@@ -2779,7 +2779,7 @@
         internal static GS1AIData Ai_8007 { get; } = new()
         {
             Ai = "8007",
-            Description = "International Bank Account Number",
+            Description = GS1AppIdLang._8007,     // International Bank Account Number
             Title = "IBAN",
             Format = "X..34",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,34})",
@@ -2792,7 +2792,7 @@
         internal static GS1AIData Ai_8008 { get; } = new()
         {
             Ai = "8008",
-            Description = "Date and time of production (YYMMDDhh[mm[ss]])",
+            Description = GS1AppIdLang._8008,     // Date and time of production (YYMMDDhh[mm[ss]])
             Title = "PROD TIME",
             Format = "N8[+N..4]",
             Pattern = @"(\d{2}(?:0\d|1[0-2])(?:[0-2]\d|3[01])(?:[01]\d|2[0-3]))((?:[0-5]\d)(?:[0-5]\d)?)?",
@@ -2805,7 +2805,7 @@
         internal static GS1AIData Ai_8009 { get; } = new()
         {
             Ai = "8009",
-            Description = "Optically Readable Sensor Indicator",
+            Description = GS1AppIdLang._8009,     // Optically Readable Sensor Indicator
             Title = "OPTSEN",
             Format = "X..50",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,50})",
@@ -2818,7 +2818,7 @@
         internal static GS1AIData Ai_8010 { get; } = new()
         {
             Ai = "8010",
-            Description = "Component/Part Identifier",
+            Description = GS1AppIdLang._8010,     // Component/Part Identifier
             Title = "CPID",
             Format = "Y..30",
             Pattern = @"([A-Z0-9/#-]{5,30})",
@@ -2831,7 +2831,7 @@
         internal static GS1AIData Ai_8011 { get; } = new()
         {
             Ai = "8011",
-            Description = "Component/Part Identifier serial number",
+            Description = GS1AppIdLang._8011,     // Component/Part Identifier serial number
             Title = "CPID SERIAL",
             Format = "N..12",
             Pattern = @"(\d{1,12})",
@@ -2843,7 +2843,7 @@
         internal static GS1AIData Ai_8012 { get; } = new()
         {
             Ai = "8012",
-            Description = "Software version",
+            Description = GS1AppIdLang._8012,     // Software version
             Title = "VERSION",
             Format = "X..20",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,20})",
@@ -2856,7 +2856,7 @@
         internal static GS1AIData Ai_8013 { get; } = new()
         {
             Ai = "8013",
-            Description = "Global Model Number",
+            Description = GS1AppIdLang._8013,     // Global Model Number
             Title = "GMN",
             Format = "X..25",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,25})",
@@ -2869,7 +2869,7 @@
         internal static GS1AIData Ai_8017 { get; } = new()
         {
             Ai = "8017",
-            Description = "Global Service Relation Number to identify the relationship between an organisation offering services and the provider of services",
+            Description = GS1AppIdLang._8017,     // Global Service Relation Number to identify the relationship between an organisation offering services and the provider of services
             Title = "GSRN - PROVIDER",
             Format = "N18",
             Pattern = @"(\d{18})",
@@ -2884,7 +2884,7 @@
         internal static GS1AIData Ai_8018 { get; } = new()
         {
             Ai = "8018",
-            Description = "Global Service Relation Number to identify the relationship between an organisation offering services and the recipient of services",
+            Description = GS1AppIdLang._8018,     // Global Service Relation Number to identify the relationship between an organisation offering services and the recipient of services
             Title = "GSRN - RECIPIENT",
             Format = "N18",
             Pattern = @"(\d{18})",
@@ -2899,7 +2899,7 @@
         internal static GS1AIData Ai_8019 { get; } = new()
         {
             Ai = "8019",
-            Description = "Service Relation Instance Number",
+            Description = GS1AppIdLang._8019,     // Service Relation Instance Number
             Title = "SRIN",
             Format = "N..10",
             Pattern = @"(\d{1,10})",
@@ -2911,7 +2911,7 @@
         internal static GS1AIData Ai_8020 { get; } = new()
         {
             Ai = "8020",
-            Description = "Payment slip reference number",
+            Description = GS1AppIdLang._8020,     // Payment slip reference number
             Title = "REF No.",
             Format = "X..25",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,25})",
@@ -2923,7 +2923,7 @@
         internal static GS1AIData Ai_8026 { get; } = new()
         {
             Ai = "8026",
-            Description = "Identification of pieces of a trade item contained in a logistic unit",
+            Description = GS1AppIdLang._8026,     // Identification of pieces of a trade item contained in a logistic unit
             Title = "ITIP CONTENT",
             Format = "N14+N2+N2",
             Pattern = @"(\d{14})(\d{4})",
@@ -2939,7 +2939,7 @@
         internal static GS1AIData Ai_8030 { get; } = new()
         {
             Ai = "8030",
-            Description = "Digital Signature",
+            Description = GS1AppIdLang._8030,     // Digital Signature
             Title = "DIGSIG",
             Format = "Z..90",
             Pattern = @"([0-9A-Za-z_-]{1,90})",
@@ -2952,7 +2952,7 @@
         internal static GS1AIData Ai_8040 { get; } = new()
         {
             Ai = "8040",
-            Description = "International Mobile Equipment Identity",
+            Description = GS1AppIdLang._8040,     // International Mobile Equipment Identity
             Title = "IMEI",
             Format = "N15",
             Pattern = @"(\d{15})",
@@ -2964,7 +2964,7 @@
         internal static GS1AIData Ai_8041 { get; } = new()
         {
             Ai = "8041",
-            Description = "International Mobile Equipment Identity 2",
+            Description = GS1AppIdLang._8041,     // International Mobile Equipment Identity 2
             Title = "IMEI2",
             Format = "N15",
             Pattern = @"(\d{15})",
@@ -2976,7 +2976,7 @@
         internal static GS1AIData Ai_8042 { get; } = new()
         {
             Ai = "8042",
-            Description = "Embedded SIM",
+            Description = GS1AppIdLang._8042,     // Embedded SIM
             Title = "ESIM",
             Format = "N32",
             Pattern = @"(\d{32})",
@@ -2988,7 +2988,7 @@
         internal static GS1AIData Ai_8043 { get; } = new()
         {
             Ai = "8043",
-            Description = "Physical SIM",
+            Description = GS1AppIdLang._8043,     // Physical SIM
             Title = "PSIM",
             Format = "N18+[N1..N2]",
             Pattern = @"(\d{18,20})",
@@ -3001,7 +3001,7 @@
         internal static GS1AIData Ai_8110 { get; } = new()
         {
             Ai = "8110",
-            Description = "Coupon code identification for use in North America",
+            Description = GS1AppIdLang._8110,     // Coupon code identification for use in North America
             Title = "COUPON CODE",
             Format = "X..70",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,70})",
@@ -3012,7 +3012,7 @@
         internal static GS1AIData Ai_8111 { get; } = new()
         {
             Ai = "8111",
-            Description = "Loyalty points of a coupon",
+            Description = GS1AppIdLang._8111,     // Loyalty points of a coupon
             Title = "POINTS",
             Format = "N4",
             Pattern = @"(\d{4})",
@@ -3024,7 +3024,7 @@
         internal static GS1AIData Ai_8112 { get; } = new()
         {
             Ai = "8112",
-            Description = "Positive offer file coupon code identification for use in North America",
+            Description = GS1AppIdLang._8112,     // Positive offer file coupon code identification for use in North America
             Title = "POS OFFER COUPON",
             Format = "X..70",
             Pattern = @"([!%-?A-Z_a-z\x22]{1,70})",
@@ -3035,7 +3035,7 @@
         internal static GS1AIData Ai_XXXX { get; } = new()
         {
             Ai = "XXXX",
-            Description = CodeLang.ErrorGS1IdentifierInvalid_Text,
+            Description = CodeLang.ErrorGS1IdentifierInvalid_Text,  // Invalid GS1 Application Identifier
             Title = "",
             Format = "",
             Pattern = @"\d{0}"
